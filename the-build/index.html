@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeHub — The Build · relive the life</title>
+<meta name="description" content="Watch a LifeHub Wellness Home rise, from first light on bare earth to a life well lived at LifeHub Sidhaloor: a fully managed, science-led residential community.">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="assets/brand/favicon-512.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/craftsmen.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ================= NAV (hidden until scrolling begins) ================= -->
+<header class="nav" data-scrolled="false">
+  <a class="nav__brand" href="#top" aria-label="LifeHub — back to the start">
+    <img src="assets/brand/macaw-256.png" alt="" width="256" height="254">
+    <span class="nav__names"><span class="nav__word">LifeHub</span><span class="nav__tag">relive the life</span></span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#film" class="nav__link">The Build</a>
+    <a href="#ownership" class="nav__link">Ownership</a>
+    <a href="#sustainability" class="nav__link">Sustainability</a>
+    <a href="#craftsmen" class="nav__link">Craftsmen</a>
+  </nav>
+  <button class="nav__sound" type="button" aria-pressed="false" title="Ambient sound">
+    <span class="nav__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nav__sound-label">Sound off</span>
+  </button>
+  <a href="#contact" class="nav__cta"><span class="dot"></span>Plan a visit</a>
+</header>
+
+<main id="top">
+<!-- ================= THE FILM ================= -->
+<section class="film" id="film" aria-label="The Build — a scroll-driven film of a LifeHub Wellness Home being built">
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="fallback" aria-hidden="true">
+      <img src="assets/img/tea-hills-mist.jpg" alt="" data-ch="0">
+      <img src="assets/img/lake-mist-sunrise.jpg" alt="" data-ch="1">
+      <img src="assets/img/villa-pool-white.jpg" alt="" data-ch="2">
+      <img src="assets/img/pool-palms.jpg" alt="" data-ch="3">
+      <img src="assets/img/yoga-silhouette.jpg" alt="" data-ch="4">
+      <img src="assets/project/ecotel.png" alt="" data-ch="5">
+      <img src="assets/img/lake-mist-sunrise.jpg" alt="" data-ch="6">
+    </div>
+    <div class="grade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- intro / "pop-up" -->
+    <div class="hero">
+      <p class="hero__eyebrow" data-split>LifeHub Sidhaloor · a Wellness Home in seven chapters</p>
+      <h1 class="hero__title" data-split>A longer life<br>needs a better home.</h1>
+      <div class="hero__lockup">
+        <img src="assets/brand/macaw-512.png" alt="" width="512" height="507">
+        <span class="hero__word">LifeHub</span>
+        <span class="hero__tag">relive the life</span>
+      </div>
+      <hr class="grad-rule hero__rule">
+      <p class="hero__accent" data-split>Scroll to watch one rise — from first light on bare earth to a life well lived.</p>
+      <div class="hero__cue" aria-hidden="true"><span>Scroll to build</span><i></i></div>
+    </div>
+
+    <!-- chapter captions -->
+    <div class="caps">
+      <article class="cap cap--left" data-a=".09" data-b=".205" data-ch="1">
+        <p class="cap__kicker"><span>02</span> Setting out · first light</p>
+        <h2 class="cap__title" data-split>Drawn around a day, not a floor plan.</h2>
+        <p class="cap__body">Before a single brick, the lines go down: morning sun for the yoga deck, afternoon shade for the terrace, and a short walk to everything that keeps you well.</p>
+      </article>
+
+      <article class="cap cap--left cap--build" data-a=".215" data-b=".5" data-ch="2">
+        <p class="cap__kicker"><span>03</span> The build</p>
+        <h2 class="cap__title">Not <span class="strike">just a house</span>.<br><span data-split>A care plan with a roof.</span></h2>
+        <p class="cap__body">Plinth, frame, walls, glass and a hand-laid terracotta roof — a Wellness Home planned for daylight, cross-breeze and calm.</p>
+        <ol class="ticks" aria-label="Build stages">
+          <li data-at=".2">Plinth</li><li data-at=".245">Frame</li><li data-at=".31">Walls</li><li data-at=".375">Glass</li><li data-at=".42">Roof</li>
+        </ol>
+      </article>
+
+      <article class="cap cap--right" data-a=".51" data-b=".625" data-ch="3">
+        <p class="cap__kicker"><span>04</span> Landscape</p>
+        <h2 class="cap__title" data-split>Then we let nature move in.</h2>
+        <p class="cap__body">Shade trees, coconut palms, a lawn underfoot and a pool filling with morning light. Here, the garden is part of the prescription.</p>
+      </article>
+
+      <article class="cap cap--left cap--life" data-a=".635" data-b=".755" data-ch="4">
+        <p class="cap__kicker"><span>05</span> A day in it</p>
+        <h2 class="cap__title" data-split>Wellness, delivered to your door.</h2>
+        <ul class="day">
+          <li><b>6:00</b> Your coach is at the door — a walk, a stretch, some strength.</li>
+          <li><b>8:00</b> Pesarattu, sambar, curd and fruit from the community kitchen.</li>
+          <li><b>1:30</b> A power nap or quiet time. Nobody's counting.</li>
+          <li><b>5:30</b> Badminton, aqua Zumba or a long walk with your trainer.</li>
+          <li><b>7:30</b> Guided breathing as the light goes.</li>
+          <li><b>10:00</b> A regular bedtime. The rest is handled.</li>
+        </ul>
+        <p class="cap__body cap__body--small">Housekeeping, laundry and dining included. One doctor-guided plan that your dietitian, chef, physio and coach all work from.</p>
+      </article>
+
+      <article class="cap cap--top" data-a=".77" data-b=".885" data-ch="5">
+        <p class="cap__kicker"><span>06</span> The neighbourhood</p>
+        <h2 class="cap__title" data-split>One home. A whole neighbourhood built for healthspan.</h2>
+      </article>
+
+      <article class="cap cap--center cap--finale" data-a=".915" data-b="1.01" data-ch="6">
+        <p class="cap__kicker"><span>07</span> Home</p>
+        <h2 class="cap__title cap__title--xl" data-split>Come home to people who know you.</h2>
+        <hr class="grad-rule">
+        <p class="cap__accent">LifeHub Sidhaloor — <em>relive the life</em></p>
+      </article>
+    </div>
+
+    <div class="hotspots" aria-hidden="true"></div>
+
+    <!-- chapter rail -->
+    <aside class="rail" aria-label="Chapters">
+      <ol>
+        <li><button data-go="0.0"><i></i><span>First light</span></button></li>
+        <li><button data-go="0.13"><i></i><span>Setting out</span></button></li>
+        <li><button data-go="0.3"><i></i><span>The build</span></button></li>
+        <li><button data-go="0.555"><i></i><span>Landscape</span></button></li>
+        <li><button data-go="0.685"><i></i><span>A day in it</span></button></li>
+        <li><button data-go="0.84"><i></i><span>Neighbourhood</span></button></li>
+        <li><button data-go="0.975"><i></i><span>Home</span></button></li>
+      </ol>
+    </aside>
+
+    <!-- HUD -->
+    <div class="hud" aria-hidden="true">
+      <div class="hud__left">
+        <span class="hud__rec"></span>
+        <span class="hud__place">Sidhaloor · Plot 01</span>
+        <span class="hud__clock">04:45</span>
+      </div>
+      <div class="hud__chapter"><span class="hud__num">01</span><span class="hud__name">First light</span></div>
+      <div class="hud__bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE: what's taken care of ================= -->
+<section class="marquee" aria-label="What is taken care of">
+  <div class="marquee__track">
+    <span>Weekly nurse check-ins</span><span>Home sample collection</span><span>Meals on your schedule</span><span>A coach at your villa</span><span>One doctor-guided plan</span><span>Recovery support after surgery</span><span>Housekeeping &amp; laundry</span><span>Familiar faces on site</span>
+    <span aria-hidden="true">Weekly nurse check-ins</span><span aria-hidden="true">Home sample collection</span><span aria-hidden="true">Meals on your schedule</span><span aria-hidden="true">A coach at your villa</span><span aria-hidden="true">One doctor-guided plan</span><span aria-hidden="true">Recovery support after surgery</span><span aria-hidden="true">Housekeeping &amp; laundry</span><span aria-hidden="true">Familiar faces on site</span>
+  </div>
+</section>
+
+<!-- ================= OWNERSHIP ================= -->
+<section class="own" id="ownership">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>The ownership model</p>
+    <h2 class="h2" data-reveal>The home that helps pay for <span class="u">its own upkeep</span>.</h2>
+    <p class="lede" data-reveal>Most homes cost you more every year you live in them. LifeHub is designed the other way around: hospitality income on site works for the people who live there.</p>
+
+    <div class="own__grid">
+      <article class="own__card" data-reveal>
+        <span class="own__n">01</span>
+        <h3>Fully managed</h3>
+        <p>Housekeeping, laundry, dining and a coordinated care team, run by LifeHub's hospitality team around your schedule. You live; we keep house.</p>
+      </article>
+      <article class="own__card" data-reveal>
+        <span class="own__n">02</span>
+        <h3>Zero-maintenance target</h3>
+        <p>Net income from the Ecotel, guest stays, wellness packages and retreats goes to community upkeep. The more it covers, the closer your maintenance charge gets to zero.</p>
+        <p class="fine">An operating target tied to actual earnings, not a guarantee.</p>
+      </article>
+      <article class="own__card" data-reveal>
+        <span class="own__n">03</span>
+        <h3>Revenue-generating homes</h3>
+        <p>Away for a season? Opt into the managed rental programme, pick the dates your home is available, and share the net proceeds under agreed terms. Your own dates stay yours.</p>
+      </article>
+    </div>
+
+    <figure class="meter" aria-label="Illustration: how hospitality income offsets community upkeep">
+      <figcaption><span>Community upkeep budget</span><span class="meter__tag">Illustrative</span></figcaption>
+      <div class="meter__bar">
+        <div class="meter__inc"><span>Ecotel &amp; wellness income</span></div>
+        <div class="meter__res"><span>Residents' share</span></div>
+      </div>
+      <div class="meter__scale"><span>Year one</span><span class="meter__goal">Target → near zero</span></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= ECOTEL ================= -->
+<section class="stay">
+  <div class="wrap stay__grid">
+    <figure class="stay__img" data-reveal="wipe">
+      <img src="assets/project/ecotel.png" alt="Artist's impression of the LifeHub Ecotel: a stacked tower wrapped in planted balconies" loading="lazy">
+      <figcaption>Artist's impression · Ecotel</figcaption>
+    </figure>
+    <div class="stay__copy">
+      <p class="eyebrow" data-reveal>The Ecotel</p>
+      <h2 class="h2" data-reveal>Stay first.<br><em>Decide later.</em></h2>
+      <p class="lede" data-reveal>Before you choose a home, live the rhythm. The Ecotel on site lets you taste the food, meet the care team and wake up to the LifeHub day, and its income is what helps keep everyone's upkeep low.</p>
+      <a class="btn" href="#contact" data-reveal><span class="dot"></span>Ask about a stay</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUSTAINABILITY ================= -->
+<section class="sustain" id="sustainability">
+  <div class="sustain__bg" aria-hidden="true"><img src="assets/img/harvest-basket.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Sustainable LifeHub</p>
+    <h2 class="h2" data-reveal>Grown here. Powered here. <span class="u">Looked after</span> here.</h2>
+    <ul class="sustain__list">
+      <li data-reveal><b>Farm-to-fork</b><span>Dietitians and chefs plan seasonal crops with growers, so the meal on your table starts in the soil next door.</span></li>
+      <li data-reveal><b>Renewable power</b><span>Solar and conservation planned in, so essential services keep running when the grid doesn't.</span></li>
+      <li data-reveal><b>Water harvesting</b><span>Rain captured, water conserved, and the quality of what comes from the tap tracked.</span></li>
+      <li data-reveal><b>Composting</b><span>Food scraps go back to the soil instead of to landfill.</span></li>
+      <li data-reveal class="sustain__sdg"><b><span class="count" data-to="17">0</span> UN SDGs</b><span>One residential project, aiming to align its design and operations with all seventeen, measured rather than claimed.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CRAFTSMEN ================= -->
+<section class="crafts" id="craftsmen">
+  <div class="wrap crafts__wrap">
+    <div class="crafts__head cm__head-dim">
+      <div class="crafts__lockup" data-reveal>
+        <img src="assets/brand/macaw-256.png" alt="" width="256" height="254">
+        <span>LifeHub</span>
+      </div>
+      <h2 class="h2 crafts__title" data-reveal>The Craftsmen Behind LifeHub</h2>
+      <p class="lede" data-reveal>Six founders with decades of land, construction and delivery between them, now building homes around how long, and how well, you get to live.</p>
+    </div>
+    <div id="team"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="contact__bg" aria-hidden="true"><img src="assets/img/lake-mist-sunrise.jpg" alt="" loading="lazy"></div>
+  <div class="wrap contact__grid">
+    <div class="contact__copy">
+      <p class="eyebrow" data-reveal>Visit LifeHub Sidhaloor</p>
+      <h2 class="h2 contact__title" data-reveal>Come and watch it <span class="u">rise</span>.</h2>
+      <p class="lede" data-reveal>Book a site visit, ask about an Ecotel stay, or talk to us about a Wellness Home. We reply personally.</p>
+    </div>
+    <form class="form" data-reveal onsubmit="event.preventDefault(); this.classList.add('is-sent');">
+      <label><span>Your name</span><input name="name" autocomplete="name" placeholder="Full name" required></label>
+      <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label><span>Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …"></label>
+      <fieldset><legend>I'm interested in</legend>
+        <label class="chip"><input type="radio" name="why" value="visit" checked><span>A site visit</span></label>
+        <label class="chip"><input type="radio" name="why" value="ecotel"><span>An Ecotel stay</span></label>
+        <label class="chip"><input type="radio" name="why" value="home"><span>A Wellness Home</span></label>
+        <label class="chip"><input type="radio" name="why" value="other"><span>Something else</span></label>
+      </fieldset>
+      <button class="btn btn--solid" type="submit"><span class="dot"></span>Send</button>
+      <p class="form__done">Thank you. We'll be in touch shortly.</p>
+    </form>
+  </div>
+  <footer class="foot wrap">
+    <hr class="grad-rule">
+    <div class="foot__grid">
+      <div><p class="foot__h">India</p><p>#102, SN Ridge, Near HITEX<br>Izzathnagar, Hyderabad – 500 084</p></div>
+      <div><p class="foot__h">USA</p><p>9935-D Rea Rd., #163<br>Charlotte, NC 28277</p></div>
+      <div><p class="foot__h">Enquiries</p><p><a href="mailto:enquiries@lifehubglobal.com">enquiries@lifehubglobal.com</a><br><a href="https://www.lhri.us" rel="noopener">www.lhri.us</a></p></div>
+      <div class="foot__brand"><img src="assets/brand/macaw-256.png" alt="" width="256" height="254"><div><p class="foot__word">LifeHub</p><p class="foot__tag">relive the life</p><a href="https://www.lifehubglobal.com" rel="noopener">www.lifehubglobal.com</a></div></div>
+    </div>
+    <p class="foot__fine">Renders and the film are illustrative. Facilities, services and the maintenance model describe planned intentions and are subject to approvals and operating performance.</p>
+  </footer>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="js/craftsmen.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
