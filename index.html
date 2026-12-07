@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-entry="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeHub Sidhaloor — relive the life</title>
+<meta name="description" content="LifeHub Sidhaloor: a fully managed, science-led residential community where preventive care, five-star hospitality and private Wellness Homes are planned together.">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" href="assets/brand/favicon-512.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hills-warm-sunrise.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/craftsmen.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- fixed sky: its colours follow the sunrise as you scroll -->
+<div class="sky" aria-hidden="true"><div class="sky__sun"></div><div class="sky__grain"></div></div>
+
+<!-- ============ NAV (hidden until scroll begins) ============ -->
+<div class="nav-wrap" data-scrolled="false">
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__brand" href="#top" aria-label="LifeHub home">
+      <img loading="lazy" decoding="async" class="nav__mark" src="assets/brand/macaw-256.webp" alt="" width="64" height="64">
+      <span class="nav__names"><span class="nav__brandname">LifeHub</span><span class="nav__tagline">relive the life</span></span>
+    </a>
+    <div class="nav__links">
+      <a class="nav__link" href="#story">Our Story</a>
+      <a class="nav__link" href="#science">Science</a>
+      <a class="nav__link" href="#sidhaloor">Sidhaloor</a>
+      <a class="nav__link" href="#day">A Day Here</a>
+      <a class="nav__link" href="#ownership">Ownership</a>
+      <a class="nav__link" href="#institute">Institute</a>
+      <a class="nav__link" href="#craftsmen">Team</a>
+    </div>
+    <a class="btn btn--light nav__cta" href="#contact" data-intent="stay"><span class="btn__dot"></span>Ask about a stay</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="8" width="18" height="1.5" rx=".75"/><rect x="3" y="14.5" width="18" height="1.5" rx=".75"/></svg></button>
+  </nav>
+  <div class="nav__sheet" hidden>
+    <a href="#story">Our Story</a><a href="#science">Science</a><a href="#sidhaloor">Sidhaloor</a><a href="#day">A Day Here</a><a href="#ownership">Ownership</a><a href="#institute">Institute</a><a href="#craftsmen">Team</a><a href="#contact" data-intent="stay">Ask about a stay</a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO / the initial pop-up ============ -->
+<header class="hero">
+  <div class="hero__media" aria-hidden="true">
+    <img class="hero__img" src="assets/img/hills-warm-sunrise.webp" alt="" fetchpriority="high">
+    <video class="hero__video" muted loop playsinline preload="none" poster="assets/video/poster.webp" aria-hidden="true" tabindex="-1"></video>
+    <canvas class="hero__motes"></canvas>
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__grid">
+    <div class="hero__lede">
+      <h1 class="display hero__display" data-split="focus" data-entry-delay="0.15">
+        <span class="line">World's first</span>
+        <span class="line">longevity commune</span>
+      </h1>
+      <p class="accent hero__accent" data-split="wipe" data-entry-delay="0.55">A fully managed, science-led community for the years you want to live.</p>
+    </div>
+    <div class="hero__lockup" data-entry-block data-entry-delay="0.85">
+      <img loading="lazy" decoding="async" src="assets/brand/macaw-512.webp" alt="" width="256" height="254">
+      <span class="hero__wordmark">LifeHub</span>
+      <span class="hero__tagline">relive the life</span>
+    </div>
+    <div class="hero__close">
+      <hr class="rule-grad hero__rule">
+      <p class="accent hero__closer" data-split="wipe" data-entry-delay="1.1">Ready to add years to your life?</p>
+    </div>
+  </div>
+  <div class="hero__cue" aria-hidden="true"><span></span></div>
+</header>
+
+<!-- ============ STORY ============ -->
+<section class="section story" id="story" data-sky="#0b0f22,#1b1838">
+  <div class="container story__inner">
+    <h2 class="story__display" data-split="focus">Our Story</h2>
+    <p class="eyebrow story__sub" data-split="wipe">the real need behind LifeHub</p>
+    <span class="story__hair" aria-hidden="true"></span>
+    <div class="storybox" data-pop>
+      <img decoding="async" class="storybox__bg" src="assets/img/tea-hills-mist.webp" alt="" loading="lazy">
+      <div class="storybox__copy">
+        <p class="eyebrow">relive at LifeHub</p>
+        <h3 class="story__kicker" data-split="focus"><span class="line">Healthy longevity &amp;</span><span class="line">preventive care living</span></h3>
+        <p class="story__make" data-split="wipe">Make it yours.</p>
+        <p class="lead" data-reveal>Science-led care and thoughtful hospitality come together in a fully managed community, making preventive care part of everyday life and supporting longevity.</p>
+      </div>
+    </div>
+    <ol class="points" data-pop-group>
+      <li class="point"><span class="trio__no">01</span><h4>World's first</h4><p>Learn all aspects of LifeHub's new paradigm.</p></li>
+      <li class="point"><span class="trio__no">02</span><h4>Science-led</h4><p>The knowing and doing aspects of LifeHub.</p></li>
+      <li class="point"><span class="trio__no">03</span><h4>Fully managed</h4><p>Stress-free preventive wellness living at LifeHub.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ GALLERY (photos from the brochure: rounded, feathered, pop in left to right) ============ -->
+<section class="section gallery" id="life" data-sky="#121433,#1c1838">
+  <div class="container">
+    <div class="gallery__head">
+      <p class="eyebrow" data-split="wipe">life at LifeHub</p>
+      <h2 class="h1" data-split="wipe">Every part of the day, <span class="u-grad">looked after</span>.</h2>
+    </div>
+    <div class="gallery__grid" data-gallery>
+      <figure class="tile g-fam"><img decoding="async" src="assets/stock/g-family.webp" alt="Parents playing with their baby in a park at sunset" loading="lazy"><figcaption>Family wellness</figcaption></figure>
+      <figure class="tile g-chef"><img decoding="async" src="assets/stock/g-chef.webp" alt="A chef plating a fresh meal" loading="lazy"><figcaption>Chef &amp; dietitian, one menu</figcaption></figure>
+      <figure class="tile g-rest"><img decoding="async" src="assets/stock/g-rest.webp" alt="Relaxing in a hammock in the forest" loading="lazy"><figcaption>Rest &amp; recovery</figcaption></figure>
+      <figure class="tile g-coach"><img decoding="async" src="assets/stock/g-coach.webp" alt="A coach training a client outdoors" loading="lazy"><figcaption>A coach who comes to you</figcaption></figure>
+      <figure class="tile g-farm"><img decoding="async" src="assets/stock/g-farm.webp" alt="Fresh vegetables, pulses and fruit" loading="lazy"><figcaption>Farm to fork</figcaption></figure>
+      <figure class="tile g-move"><img decoding="async" src="assets/stock/g-move.webp" alt="Neighbours doing yoga together in a park" loading="lazy"><figcaption>Movement with neighbours</figcaption></figure>
+      <figure class="tile g-doc"><img decoding="async" src="assets/stock/g-doctor.webp" alt="A doctor checking a resident's blood pressure" loading="lazy"><figcaption>Doctor-guided reviews</figcaption></figure>
+      <figure class="tile g-work"><img decoding="async" src="assets/stock/g-work.webp" alt="Working at a desk facing the forest" loading="lazy"><figcaption>Work, in nature</figcaption></figure>
+      <figure class="tile g-lab"><img decoding="async" src="assets/stock/g-lab.webp" alt="Scientists studying plants in a laboratory" loading="lazy"><figcaption>Research you can understand</figcaption></figure>
+    </div>
+    <p class="caption gallery__note"><span class="mark">tap a photo</span><span>Stock photography for illustration.</span></p>
+  </div>
+</section>
+
+<!-- ============ THE GAP ============ -->
+<section class="section gap" id="gap" data-sky="#1d1430,#3d1f3c">
+  <div class="container">
+    <div class="gap__head">
+      <p class="eyebrow" data-split="wipe">why now</p>
+      <h2 class="h1" data-split="wipe">The gap between <span class="u-grad">good advice</span> and an ordinary day.</h2>
+      <p class="lead" data-reveal>Your doctor says move more, eat better, come back in three months. What happens in between is left to you. That's where most good intentions quietly fall apart.</p>
+    </div>
+    <ul class="stats">
+      <li class="stat" data-reveal><span class="stat__num" data-count="44">0</span><span class="stat__unit">%</span><p class="stat__label">of adults with hypertension don't know they have it.</p><p class="stat__src">World Health Organization</p></li>
+      <li class="stat" data-reveal><span class="stat__num" data-count="31">0</span><span class="stat__unit">%</span><p class="stat__label">of adults worldwide didn't move enough in 2022, up five points since 2010.</p><p class="stat__src">Global physical-activity estimates</p></li>
+      <li class="stat" data-reveal><span class="stat__num" data-count="82">0</span><span class="stat__unit">%</span><p class="stat__label">of urban respondents feel stressed. Only 1% rate their health as poor.</p><p class="stat__src">2,600 people · 16 cities</p></li>
+    </ul>
+    <div class="gaps">
+      <h3 class="h3 gaps__title" data-reveal>Modern lifestyle gaps, and how LifeHub closes each one</h3>
+      <ul class="gaps__list" data-reveal-group>
+        <li><i class="ico ico--steth" aria-hidden="true"></i><b>Check-ups slip</b><span>Weekly nurse check-ins, weekend doctor visits and home sample collection.</span></li>
+        <li><i class="ico ico--pill" aria-hidden="true"></i><b>Medication gets missed</b><span>Opt-in reminders, with a nurse following up on missed doses and refills.</span></li>
+        <li><i class="ico ico--clock" aria-hidden="true"></i><b>Meals at odd hours</b><span>Choose your meal times; the community kitchen delivers to your home.</span></li>
+        <li><i class="ico ico--leaf" aria-hidden="true"></i><b>Nutrition is hard to get right</b><span>A dietitian plans menus with the chef around your needs and tastes.</span></li>
+        <li><i class="ico ico--run" aria-hidden="true"></i><b>Exercise gets postponed</b><span>A coach or yoga teacher comes to your villa at an agreed time.</span></li>
+        <li><i class="ico ico--moon" aria-hidden="true"></i><b>Stress and poor sleep</b><span>A day that protects movement breaks, an earlier dinner and wind-down time.</span></li>
+        <li><i class="ico ico--link" aria-hidden="true"></i><b>Care arrives in pieces</b><span>With your consent, everyone works from one doctor-guided plan.</span></li>
+        <li><i class="ico ico--heart" aria-hidden="true"></i><b>Recovery is left to family</b><span>Nursing, meals and physiotherapy coordinated around the hospital's discharge plan.</span></li>
+        <li><i class="ico ico--people" aria-hidden="true"></i><b>Living alone</b><span>Shared dining, walking groups and familiar faces, with independence intact.</span></li>
+      </ul>
+    </div>
+    <p class="gap__close" data-split="focus">LifeHub closes that gap: at home, every day.</p>
+  </div>
+</section>
+
+<!-- ============ SCIENCE (advancements, in gist; photo / info alternating) ============ -->
+<section class="section science zz" id="science" data-sky="#0a1430,#0b2140">
+  <div class="container zz__page">
+      <article class="zz__row" data-pop>
+        <div class="zz__media "><img decoding="async" src="assets/stock/regen-body-wide.webp" alt="" loading="lazy"></div>
+        <div class="zz__copy">
+          <p class="zz__kick"><span>01</span>the core of LifeHub</p>
+          <h3 class="zz__title">Are we aware of these <span class="u-grad">advancements</span>?</h3>
+          <ul class="ticks-g"><li>Medicine now does what was out of reach a generation ago.</li><li>LifeHub brings it into daily life, and tells you what is proven.</li></ul><p class="zz__chips"><span>Peptide medicine</span><span>Exosome therapeutics</span><span>Regenerative medicine</span></p>
+        </div>
+      </article>
+      <article class="zz__row zz__row--r" data-pop>
+        <div class="zz__media "><img decoding="async" src="assets/stock/regenerative.webp" alt="" loading="lazy"></div>
+        <div class="zz__copy">
+          <p class="zz__kick"><span>02</span>the science of restoring function</p>
+          <h3 class="zz__title">Regenerative medicine</h3>
+          <ul class="ticks-g"><li>Repairs damaged tissue and restores functions lost to illness, injury or ageing.</li><li>Approved for blood disorders, burns, eye and knee repair.</li></ul><p class="zz__stat"><b>72%</b> stable eye surface a year after treatment</p>
+        </div>
+      </article>
+      <article class="zz__row" data-pop>
+        <div class="zz__media "><img decoding="async" src="assets/stock/peptides.webp" alt="" loading="lazy"></div>
+        <div class="zz__copy">
+          <p class="zz__kick"><span>03</span>harnessing the body's natural signals</p>
+          <h3 class="zz__title">Peptide therapeutics</h3>
+          <ul class="ticks-g"><li>Short amino-acid chains that copy the body's own signals.</li><li>80+ medicines today, from insulin to weight and bone care.</li></ul><p class="zz__stat"><b>US$164bn</b> global market in 2026</p>
+        </div>
+      </article>
+  </div>
+  <div class="container zz__page">
+      <article class="zz__row zz__row--r" data-pop>
+        <div class="zz__media "><img decoding="async" src="assets/stock/peptide-body.webp" alt="" loading="lazy"></div>
+        <div class="zz__copy">
+          <p class="zz__kick"><span>04</span>prevention</p>
+          <h3 class="zz__title">Peptide therapeutics for preventive care</h3>
+          <ul class="ticks-g"><li>Some already help high-risk people avoid serious complications.</li><li>Know your risks, build habits, ask what proven treatment fits.</li></ul><p class="zz__stat"><b>6.5% vs 8.0%</b> major heart events, semaglutide vs placebo</p>
+        </div>
+      </article>
+      <article class="zz__row" data-pop>
+        <div class="zz__media zz__media--graphic"><figure class="lm" data-pop aria-label="Longevity medicine: a whole-person approach to healthy ageing">
+        <svg viewBox="-150 -150 300 300" role="img">
+          <g class="lm__p" style="--i:0;--c:#243c84" transform="translate(0.0 -78.0)"><circle r="56"/><g class="lm__ic" transform="translate(0 -16)"><circle cx="0" cy="-6" r="3"/><circle cx="-7" cy="5" r="3"/><circle cx="7" cy="5" r="3"/><path d="M-1.5-3.5-5.5 2.5M1.5-3.5 5.5 2.5M-4 5h8"/></g><text y="14">Metabolic</text><text y="28">Health</text></g><g class="lm__p" style="--i:1;--c:#540c6c" transform="translate(67.5 -39.0)"><circle r="56"/><g class="lm__ic" transform="translate(0 -16)"><path d="M0-10v18M-9 8h18M-9-5h18M-9-5l-4 8h8zM9-5l-4 8h8z"/></g><text y="14">Hormonal</text><text y="28">Balance</text></g><g class="lm__p" style="--i:2;--c:#b424cc" transform="translate(67.5 39.0)"><circle r="56"/><g class="lm__ic" transform="translate(0 -16)"><path d="M-6 0h12M-10-5v10M-7-7v14M10-5v10M7-7v14"/></g><text y="14">Muscle</text><text y="28">Preservation</text></g><g class="lm__p" style="--i:3;--c:#e45484" transform="translate(0.0 78.0)"><circle r="56"/><g class="lm__ic" transform="translate(0 -16)"><path d="M5 5A8 8 0 0 1-3-8 8 8 0 1 0 5 5z"/></g><text y="14">Sleep &</text><text y="28">Recovery</text></g><g class="lm__p" style="--i:4;--c:#fc9c54" transform="translate(-67.5 39.0)"><circle r="56"/><g class="lm__ic" transform="translate(0 -16)"><rect x="-9" y="-5" width="16" height="10" rx="2"/><path d="M9-2v4M-5 0h3l-1 3 3-4h-3l1-3z"/></g><text y="14">Cellular</text><text y="28">Energy</text></g><g class="lm__p" style="--i:5;--c:#0c9ce4" transform="translate(-67.5 -39.0)"><circle r="56"/><g class="lm__ic" transform="translate(0 -16)"><path d="M-8 8C-8-2-2-8 9-9c0 11-6 17-17 17z"/><path d="M-8 8 2-2"/></g><text y="14">Nutrition &</text><text y="28">Movement</text></g>
+          <circle class="lm__hub" r="34"/>
+          <g class="lm__leaf"><path d="M0 18V-4"/><path d="M0 4C-12 2-16-8-14-18c10 0 16 8 14 22z"/><path d="M0 4C12 2 16-8 14-18c-10 0-16 8-14 22z"/><path d="M0-4C-4-10-2-18 0-22c2 4 4 12 0 18z"/></g>
+        </svg>
+        <figcaption><b>Longevity medicine</b><span>A whole-person approach to healthy ageing</span></figcaption>
+      </figure></div>
+        <div class="zz__copy">
+          <p class="zz__kick"><span>05</span>the future of healthier living</p>
+          <h3 class="zz__title">How LifeHub is the future of healthier living</h3>
+          <p class="zz__lead">A routine check reveals a risk; your doctor, chef and coach act on it together.</p><div class="zz__duo"><div><b>Preventive care at LifeHub</b><span>Know your risks, regular reviews, proven treatments where they fit.</span></div><div><b>Regenerative therapeutics at LifeHub</b><span>Specialist assessment, then recovery at home with physio and nutrition.</span></div></div>
+        </div>
+      </article>
+      <article class="zz__row zz__row--r" data-pop>
+        <div class="zz__media "><img decoding="async" src="assets/pdf/lhri-hall.webp" alt="" loading="lazy"></div>
+        <div class="zz__copy">
+          <p class="zz__kick"><span>06</span>science for everyday health</p>
+          <h3 class="zz__title">LifeHub Research Institute</h3>
+          <ul class="ticks-g"><li>A proposed nonprofit for preventive care and healthy longevity.</li><li>Researchers, doctors and residents, learning together.</li></ul>
+        </div>
+      </article>
+  </div>
+</section>
+
+<!-- ============ WELLNESS & PREVENTIVE CARE (gist, small bullets with graphics) ============ -->
+<section class="section well" id="wellness" data-sky="#0b2140,#132a2e">
+  <div class="container">
+    <div class="well__grid">
+      <div class="well__copy">
+        <p class="eyebrow" data-split="wipe">the ethos of LifeHub</p>
+        <h2 class="h1" data-split="wipe">Wellness &amp; preventive care</h2>
+        <p class="lead" data-reveal>Prevention works best when it's part of the ordinary day: food, movement, rest, connection and the place you live. Knowing walking is good for you matters more when there's a safe path and a routine you can keep.</p>
+      </div>
+      <figure class="well__img feather" data-reveal><img decoding="async" src="assets/pdf/doctor-tablet.webp" alt="A doctor reviewing results with a resident" loading="lazy"></figure>
+    </div>
+    <ol class="stages" data-reveal-group>
+      <li><i class="ico ico--shield" aria-hidden="true"></i><span class="stages__k">Before disease</span><b>Lower the risk</b><p>Nutritious meals, regular activity, vaccination, no tobacco.</p></li>
+      <li><i class="ico ico--search" aria-hidden="true"></i><span class="stages__k">When it's silent</span><b>Catch it early</b><p>The right screening at the right time, and a plan for the result.</p></li>
+      <li><i class="ico ico--heart" aria-hidden="true"></i><span class="stages__k">After diagnosis</span><b>Protect function</b><p>Treatment and rehabilitation that prevent complications.</p></li>
+    </ol>
+    <ul class="facts__grid facts__grid--3">
+      <li data-reveal><span class="facts__n"><i>US$</i><span data-num="7.5" data-dec="1">0</span><i>tn</i></span><p>global wellness economy in 2025, set to pass US$10tn by 2030.</p></li>
+      <li data-reveal><span class="facts__n"><span data-num="75">0</span><i>%</i></span><p>of non-pandemic deaths worldwide in 2021 came from chronic, noncommunicable disease: at least 43 million people.</p></li>
+      <li data-reveal><span class="facts__n"><span data-num="44">0</span><i>%</i></span><p>of adults with hypertension don't know they have it. A simple check can change that.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WELLBEING WHEEL (from Healthspan) ============ -->
+<section class="section wheel" id="wheel" data-sky="#132a2e,#1a2134">
+  <div class="container wheel__wrap">
+    <div class="wheel__copy">
+      <p class="eyebrow" data-split="wipe">whole-person living</p>
+      <h2 class="h1" data-split="wipe">Wellbeing has <em class="accent">eight sides.</em></h2>
+      <p class="lead" data-reveal>LifeHub is planned around eight dimensions of wellbeing, so you get far more than a gym and a clinic. Hover or tap the wheel.</p>
+      <div class="wheel__detail" aria-live="polite"></div>
+    </div>
+    <div class="wheel__vis">
+      <svg class="wheel__svg" viewBox="-210 -210 420 420" role="img" aria-label="Eight dimensions of wellbeing"></svg>
+      <div class="wheel__hub"><img loading="lazy" decoding="async" src="assets/brand/macaw-256.webp" alt=""><span>LifeHub</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIDHALOOR ============ -->
+<section class="section place" id="sidhaloor" data-sky="#26162c,#123033">
+  <div class="place__bg" aria-hidden="true"><img decoding="async" src="assets/img/lake-mist-sunrise.webp" alt="" loading="lazy"></div>
+  <div class="container">
+    <div class="place__head">
+      <h2 class="place__display" data-split="wipe">LifeHub Sidhaloor</h2>
+      <h3 class="place__lockup" data-split="wipe"><span class="line">the place</span><span class="line"><small>planned for</small> living well</span></h3>
+    </div>
+    <div class="place__row">
+      <p class="lead place__lead" data-reveal>Our flagship brings private Wellness Homes, a Preventive Care &amp; Wellness Centre, a Community Fitness Centre, an Ecotel and the LifeHub Research Institute onto one estate, planned as one neighbourhood and run by one team.</p>
+      <p class="lead place__lead2" data-reveal>Everything you need to live well sits a short walk from your front door, and the people who know you are part of the neighbourhood.</p>
+    </div>
+  </div>
+
+  <div class="plan" data-plan>
+    <div class="plan__stage">
+      <div class="plan__plane">
+        <img loading="lazy" decoding="async" src="assets/project/masterplan-cutout.webp" alt="Artist's impression of the LifeHub Sidhaloor master plan: rows of Wellness Homes with community buildings near the entrance road" width="552" height="991">
+        <button class="pin" style="--x:45%;--y:22%" type="button"><span class="pin__dot"></span><span class="pin__label">Wellness Homes</span></button>
+        <button class="pin pin--l" style="--x:31%;--y:63%" type="button"><span class="pin__dot"></span><span class="pin__label">Wellness &amp; community heart</span></button>
+        <button class="pin pin--l" style="--x:36%;--y:76%" type="button"><span class="pin__dot"></span><span class="pin__label">Hospitality &amp; arrival</span></button>
+        <button class="pin pin--r" style="--x:69%;--y:56%" type="button"><span class="pin__dot"></span><span class="pin__label">Shared amenities</span></button>
+      </div>
+      <div class="plan__caption caption"><span class="mark">Artist's impression</span><span>The master plan, as rendered. Indicative only.</span></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="proj zz">
+      <article class="zz__row" data-pop>
+        <figure class="zz__media proj__media"><img decoding="async" src="assets/stock/wellness-centre.webp" alt="An indoor wellness pool" loading="lazy"><span class="mark">Illustrative</span></figure>
+        <div class="zz__copy"><p class="zz__kick"><span>01</span>at Sidhaloor</p><h3 class="zz__title">Wellness Centre</h3><ul class="ticks-g"><li>Doctor-supervised preventive care, nurses and physiotherapy.</li><li>Regular reviews that adjust your plan as you change.</li><li>Community fitness: gym, courts, pool and aqua sessions.</li></ul></div>
+      </article>
+      <article class="zz__row zz__row--r" data-pop>
+        <figure class="zz__media proj__media"><img decoding="async" src="assets/pdf/lhri-hall.webp" alt="Artist's impression of the LifeHub Research Institute hall" loading="lazy"><span class="mark">Artist's impression</span></figure>
+        <div class="zz__copy"><p class="zz__kick"><span>02</span>at Sidhaloor</p><h3 class="zz__title">LifeHub Research Institute</h3><ul class="ticks-g"><li>The heart of the community: a proposed global nonprofit.</li><li>Talks, workshops and publications that turn new science into plain language.</li><li>Helps residents make informed choices with their own care teams.</li></ul></div>
+      </article>
+      <article class="zz__row" data-pop>
+        <figure class="zz__media proj__media"><img decoding="async" src="assets/stock/ecotel.webp" alt="A building with planted balconies" loading="lazy"><span class="mark">Illustrative</span></figure>
+        <div class="zz__copy"><p class="zz__kick"><span>03</span>at Sidhaloor</p><h3 class="zz__title">Ecotel</h3><ul class="ticks-g"><li>Five-star hospitality that anchors the neighbourhood.</li><li>Stay before you buy: taste the food, the service and the daily rhythm.</li><li>Its income helps offset shared upkeep for every owner.</li></ul></div>
+      </article>
+      <article class="zz__row zz__row--r" data-pop>
+        <figure class="zz__media proj__media"><img decoding="async" src="assets/stock/wellness-home.webp" alt="A home opening onto a tropical garden" loading="lazy"><span class="mark">Illustrative</span></figure>
+        <div class="zz__copy"><p class="zz__kick"><span>04</span>at Sidhaloor</p><h3 class="zz__title">Wellness Homes</h3><ul class="ticks-g"><li>Active Wellness and Family Wellness villas.</li><li>Private and independent, with the care team a short walk away.</li><li>Optional managed rentals when you're away.</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A DAY (24-hour sun-dial from Healthspan, with a bigger photo) ============ -->
+<section class="dial" id="day">
+  <div class="dial__pin">
+    <div class="dial__sky" aria-hidden="true"></div>
+    <div class="dial__stars" aria-hidden="true"></div>
+    <div class="dial__inner">
+      <header class="dial__head">
+        <p class="eyebrow">a weekday at LifeHub</p>
+        <h2 class="dial__title">Twenty-four hours,<br><em>handled.</em></h2>
+        <p class="dial__sub">Drag the sun, or keep scrolling.</p>
+      </header>
+      <div class="dial__stage">
+        <div class="dial__photos"></div>
+        <svg class="dial__arc" viewBox="0 0 600 320" aria-hidden="true">
+          <defs><linearGradient id="arcGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0c9ce4"/><stop offset=".17" stop-color="#243c84"/><stop offset=".33" stop-color="#540c6c"/><stop offset=".5" stop-color="#b424cc"/><stop offset=".67" stop-color="#e45484"/><stop offset=".83" stop-color="#fc9c54"/><stop offset="1" stop-color="#fcc860"/></linearGradient></defs>
+          <path class="dial__track" d="M 30 300 A 270 270 0 0 1 570 300"/>
+          <path class="dial__progress" d="M 30 300 A 270 270 0 0 1 570 300"/>
+          <line x1="0" y1="300" x2="600" y2="300" class="dial__horizon"/>
+          <g class="dial__ticks"></g>
+        </svg>
+        <button class="dial__sun" type="button" aria-label="Drag to change the time of day" role="slider" aria-valuemin="5.5" aria-valuemax="22.5" aria-valuenow="6"><span></span></button>
+        <div class="dial__clock"><span class="dial__time">6:00</span><span class="dial__ampm">am</span></div>
+      </div>
+      <div class="dial__card" aria-live="polite">
+        <p class="dial__when">6:00 am</p>
+        <h3 class="dial__what">Your coach comes to you</h3>
+        <p class="dial__desc">A personal coach or yoga teacher visits your villa for a walk, stretching or strength work.</p>
+      </div>
+      <ol class="dial__list" aria-label="A weekday at LifeHub"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OWNERSHIP (morning has arrived: light) ============ -->
+<section class="section own" id="ownership" data-theme="light" data-light-offset=".56" data-sky="#0c1430,#0c1430">
+  <div class="own__dawn" aria-hidden="true"><p class="accent" data-split="focus">…and tomorrow, it all begins again.</p></div>
+  <div class="container">
+    <div class="own__head">
+      <p class="eyebrow" data-split="wipe">ownership, reimagined</p>
+      <h2 class="h1" data-split="wipe">The home that helps <em class="accent">pay its own way.</em></h2>
+      <p class="lead" data-reveal>Most homes cost more every year you live in them. LifeHub is designed the other way round: hospitality income on site works for the people who live there.</p>
+    </div>
+    <div class="proj zz zz--light">
+      <article class="zz__row" data-pop>
+        <figure class="zz__media"><img decoding="async" src="assets/stock/own-managed.webp" alt="Housekeepers preparing a bedroom" loading="lazy"></figure>
+        <div class="zz__copy"><p class="zz__kick"><span>01</span>fully managed</p><h3 class="zz__title">Fully managed community</h3>
+          <ul class="ticks-g"><li>Housekeeping, laundry and meals run on your schedule.</li><li>A dietitian, chef and coach work from your doctor-guided plan.</li></ul></div>
+      </article>
+      <article class="zz__row zz__row--r" data-pop>
+        <figure class="zz__media"><img decoding="async" src="assets/stock/own-maint.webp" alt="A well-kept modern villa" loading="lazy"></figure>
+        <div class="zz__copy"><p class="zz__kick"><span>02</span>zero maintenance</p><h3 class="zz__title">Upkeep that pays for itself</h3>
+          <ul class="ticks-g"><li>Ecotel, guest stays and wellness retreats fund community upkeep.</li><li>The more they earn, the closer your charge gets to <span class="u-grad">zero</span>.</li></ul></div>
+      </article>
+      <article class="zz__row" data-pop>
+        <figure class="zz__media"><img decoding="async" src="assets/stock/own-rent.webp" alt="Hillside villas with a pool by the sea" loading="lazy"></figure>
+        <div class="zz__copy"><p class="zz__kick"><span>03</span>revenue-generating homes</p><h3 class="zz__title">Your home earns while you're away</h3>
+          <ul class="ticks-g"><li>Opt into the managed rental programme and pick your dates.</li><li>Share the net proceeds under agreed terms; your own dates stay yours.</li></ul></div>
+      </article>
+    </div>
+
+    <div class="own__grid">
+      <article class="own-card own-card--calc" data-reveal>
+        <p class="own-card__k">Maintenance, designed to disappear</p>
+        <div class="gauge">
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c9ce4"/><stop offset=".35" stop-color="#b424cc"/><stop offset=".7" stop-color="#e45484"/><stop offset="1" stop-color="#fcc860"/></linearGradient></defs>
+            <circle cx="110" cy="110" r="92" class="gauge__bg"/>
+            <circle cx="110" cy="110" r="92" class="gauge__fg"/>
+          </svg>
+          <div class="gauge__read"><span class="gauge__n">70</span><span class="gauge__u">%</span><small>of upkeep still paid by residents</small></div>
+        </div>
+        <label class="range">
+          <span class="range__lbl">Ecotel &amp; wellness net income covers <b class="range__v">30%</b> of community upkeep</span>
+          <input type="range" min="0" max="100" value="30" class="range__in" aria-label="Share of upkeep covered by Ecotel and wellness income">
+          <span class="range__ends"><span>0%</span><span>100%: near-zero maintenance</span></span>
+        </label>
+        <p class="fine">Illustrative only. Near-zero maintenance is an operating target tied to actual earnings, not a guarantee.</p>
+      </article>
+      <article class="own-card own-card--rent" data-reveal>
+        <p class="own-card__k">Revenue-generating homes</p>
+        <h3>Away for a season? <em>Your home can earn.</em></h3>
+        <p>Mark the months you're away. LifeHub handles reservations and guests from wellness retreats and corporate programmes.</p>
+        <div class="months" role="group" aria-label="Mark months you're away"></div>
+        <p class="months__sum"><b class="months__n">3</b> months in the rental pool · <span class="months__h">9</span> months at home</p>
+        <p class="fine">Expenses and the split of net proceeds are set by your rental agreement.</p>
+      </article>
+    </div>
+
+    <div class="stay" data-reveal>
+      <figure class="stay__img"><img decoding="async" src="assets/stock/ecotel.webp" alt="A building with planted balconies" loading="lazy"><figcaption class="mark">Illustrative · Ecotel</figcaption></figure>
+      <div class="stay__copy">
+        <p class="eyebrow">stay first, decide later</p>
+        <h3 class="h1">Live the life <em class="accent">first.</em></h3>
+        <p>Before you choose a home, live the rhythm. Taste the food, meet the care team and wake up to the LifeHub day. The Ecotel's income is also what helps keep everyone's upkeep low.</p>
+        <div class="stay__btns">
+          <a class="btn btn--dark" href="#contact" data-intent="stay"><span class="btn__dot"></span>Ask about a stay</a>
+          <a class="btn btn--ghost" href="#contact" data-intent="brochure"><span class="btn__dot"></span>Download brochure</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUSTAINABLE ============ -->
+<section class="section green" id="sustainable" data-theme="light" data-sky="#0c1430,#0c1430">
+  <div class="container green__grid">
+    <div class="green__copy">
+      <p class="eyebrow" data-split="wipe">sustainable LifeHub</p>
+      <h2 class="h1 green__title" data-reveal>Grown here, not <span class="struck struck--view"><em>flown in</em><span class="struck__line" aria-hidden="true"></span></span>.</h2>
+      <p class="lead" data-reveal>Healthy people need a healthy place. Dietitians and chefs plan seasonal crops with growers, so the meal on your table starts in community farms and trusted local fields.</p>
+      <ul class="green__list" data-reveal-group>
+        <li><b>Farm to fork.</b> A traceable kitchen that knows where every ingredient came from.</li>
+        <li><b>Water, harvested.</b> Rainwater harvesting and conservation, plus quality you can taste from the tap.</li>
+        <li><b>Power, renewable.</b> Clean energy keeps essentials running through disruption.</li>
+        <li><b>Nothing wasted.</b> Food scraps composted back into the soil they came from.</li>
+      </ul>
+    </div>
+    <div class="green__visual">
+      <figure class="green__photo" data-reveal><img decoding="async" src="assets/img/harvest-basket.webp" alt="A wooden basket of freshly harvested tomatoes, okra, shallots and herbs" loading="lazy"></figure>
+      <div class="sdg" data-sdg>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><g class="sdg__ring"></g></svg>
+        <div class="sdg__num"><span data-count="17">0</span><small>UN Sustainable<br>Development Goals</small></div>
+      </div>
+      <p class="sdg__note">LifeHub aims to align design and operations with all 17, tracked with real measures: local produce, water quality, renewable share, waste diverted.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIFEHUB RESEARCH INSTITUTE + PARTNERS (one page) ============ -->
+<section class="section lhri1" id="institute" data-sky="#0c1430,#101a3a">
+  <div class="lhri1__bg" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/pdf/lhri-hall.webp" alt=""></div>
+  <div class="container lhri1__wrap">
+    <header class="lhri1__head" data-pop>
+      <img loading="lazy" decoding="async" class="lhri__crest" src="assets/pdf/lhri-crest.webp" alt="LifeHub Research Institute crest" width="120" height="120">
+      <div>
+        <p class="eyebrow">science for everyday health</p>
+        <h2 class="h2">The LifeHub Research Institute</h2>
+        <p class="lhri1__lead">A proposed global nonprofit for preventive care, regenerative medicine and healthy longevity, bringing researchers, doctors and residents together.</p>
+      </div>
+    </header>
+    <div class="lhri1__grid">
+      <div class="lhri1__vm" data-pop-group>
+        <article><p class="eyebrow">vision</p><p>Medical advances reaching everyday life, so people live longer in good health and independence.</p></article>
+        <article><p class="eyebrow">mission</p><p>Research, publications and public education that make science understandable and put proven advances into practice.</p></article>
+      </div>
+      <div class="lhri1__ethos">
+        <p class="eyebrow">the ethos · from discovery to practice</p>
+        <ul data-pop-group>
+          <li>Scientific integrity</li><li>Knowledge as a public good</li><li>Prevention in daily life</li>
+          <li>Responsible innovation</li><li>Shaped by residents</li><li>Longevity in human terms</li>
+        </ul>
+      </div>
+    </div>
+    <div class="lhri1__partners">
+      <p class="eyebrow">our collaborative partners</p>
+      <div class="pcards" data-pop-group>
+        <article class="pcard"><div class="pcard__logo"><img decoding="async" src="assets/project/crest-foundation.webp" alt="CREST Foundation" loading="lazy"></div><p class="pcard__role">Sustainability partner</p><h3>CREST Foundation</h3><p>Supports LifeHub's sustainability goals, helping build every LifeHub into a sustainable, future-proof ClimateHub.</p></article>
+        <article class="pcard"><div class="pcard__logo"><img decoding="async" src="assets/project/givelife.webp" alt="GiveLife Foundation" loading="lazy"></div><p class="pcard__role">Bone-marrow transplant partner</p><h3>GiveLife Foundation</h3><p>The stem cell transplant partner, helping LifeHubs put advanced medical practice in place.</p></article>
+        <article class="pcard"><div class="pcard__logo"><img decoding="async" src="assets/project/provenir.webp" alt="Provenir Medicare" loading="lazy"></div><p class="pcard__role">Regenerative medicine partner</p><h3>Provenir Medicare</h3><p>Helps the LifeHub Research Institute put every aspect of preventive and regenerative care into practice.</p></article>
+      </div>
+    </div>
+    <a class="lhri1__link" href="https://www.lhri.us" target="_blank" rel="noopener">lhri.us →</a>
+  </div>
+</section>
+
+<!-- ============ WORLD OF DEVELOPMENTS (group structure from the brochure) ============ -->
+<section class="section devs" id="developments" data-sky="#16152e,#050508">
+  <div class="container">
+    <div class="devs__head">
+      <p class="eyebrow" data-split="wipe">our world of developments</p>
+      <h2 class="h1" data-split="wipe">From Sidhaloor to <span class="u-grad">North Carolina</span>.</h2>
+      <p class="lead" data-reveal>LifeHub Holdings brings community development and nonprofit research together. LifeHub Global Inc. in the USA oversees the US projects and LifeHub India Pvt. Ltd., and every community runs through its own local business unit.</p>
+    </div>
+    <div class="legacy" data-legacy>
+      <div class="legacy__head">
+        <p class="eyebrow" data-split="wipe">our legacy</p>
+        <h3 class="h2" data-split="wipe">From the USA to India, one LifeHub family.</h3>
+        <p class="lead" data-reveal>LifeHub Global Inc. and the LifeHub Research Institute are based in North Carolina, with US communities in Kannapolis and Gastonia. In India, LifeHub India Pvt. Ltd. leads the Sidhaloor flagship near Hyderabad and LifeHub Vizag.</p>
+      </div>
+      <figure class="legacy__fig">
+        <svg class="legacy__map" viewBox="0 0 1000 460" role="img" aria-label="Map linking LifeHub in North Carolina, USA, with LifeHub Sidhaloor and Vizag in India">
+          <defs><linearGradient id="lgArc" x1="0" x2="1"><stop offset="0" stop-color="#0c9ce4"/><stop offset=".5" stop-color="#b424cc"/><stop offset="1" stop-color="#fcc860"/></linearGradient></defs>
+          <path class="legacy__dots" d="M143 3h0M209 3h0M229 3h0M236 3h0M243 3h0M249 3h0M276 3h0M283 3h0M289 3h0M296 3h0M303 3h0M309 3h0M316 3h0M323 3h0M329 3h0M336 3h0M343 3h0M349 3h0M356 3h0M363 3h0M369 3h0M376 3h0M383 3h0M389 3h0M396 3h0M403 3h0M409 3h0M416 3h0M516 3h0M756 3h0M763 3h0M156 12h0M163 12h0M223 12h0M229 12h0M236 12h0M243 12h0M316 12h0M323 12h0M329 12h0M336 12h0M343 12h0M349 12h0M356 12h0M363 12h0M369 12h0M376 12h0M383 12h0M389 12h0M396 12h0M403 12h0M409 12h0M416 12h0M629 12h0M636 12h0M716 12h0M723 12h0M729 12h0M736 12h0M743 12h0M749 12h0M756 12h0M763 12h0M769 12h0M776 12h0M129 20h0M136 20h0M143 20h0M149 20h0M156 20h0M163 20h0M169 20h0M176 20h0M196 20h0M203 20h0M209 20h0M223 20h0M229 20h0M236 20h0M243 20h0M256 20h0M323 20h0M329 20h0M336 20h0M343 20h0M349 20h0M356 20h0M363 20h0M369 20h0M376 20h0M383 20h0M389 20h0M396 20h0M403 20h0M623 20h0M669 20h0M689 20h0M703 20h0M709 20h0M716 20h0M723 20h0M729 20h0M736 20h0M743 20h0M749 20h0M756 20h0M763 20h0M769 20h0M776 20h0M783 20h0M789 20h0M796 20h0M803 20h0M809 20h0M816 20h0M823 20h0M829 20h0M863 20h0M869 20h0M876 20h0M883 20h0M23 28h0M29 28h0M36 28h0M43 28h0M49 28h0M56 28h0M63 28h0M69 28h0M76 28h0M109 28h0M116 28h0M149 28h0M156 28h0M163 28h0M169 28h0M176 28h0M183 28h0M189 28h0M203 28h0M209 28h0M236 28h0M263 28h0M269 28h0M276 28h0M283 28h0M323 28h0M329 28h0M336 28h0M343 28h0M349 28h0M356 28h0M363 28h0M369 28h0M376 28h0M383 28h0M389 28h0M396 28h0M403 28h0M529 28h0M536 28h0M543 28h0M549 28h0M556 28h0M663 28h0M669 28h0M683 28h0M689 28h0M696 28h0M703 28h0M709 28h0M716 28h0M723 28h0M729 28h0M736 28h0M743 28h0M749 28h0M756 28h0M763 28h0M769 28h0M776 28h0M783 28h0M789 28h0M796 28h0M803 28h0M809 28h0M816 28h0M823 28h0M829 28h0M836 28h0M843 28h0M849 28h0M856 28h0M863 28h0M869 28h0M876 28h0M883 28h0M889 28h0M896 28h0M903 28h0M909 28h0M949 28h0M956 28h0M23 36h0M29 36h0M36 36h0M43 36h0M49 36h0M56 36h0M63 36h0M69 36h0M76 36h0M83 36h0M89 36h0M96 36h0M103 36h0M109 36h0M116 36h0M123 36h0M129 36h0M136 36h0M143 36h0M149 36h0M156 36h0M163 36h0M169 36h0M176 36h0M183 36h0M189 36h0M196 36h0M203 36h0M209 36h0M216 36h0M223 36h0M236 36h0M243 36h0M263 36h0M276 36h0M283 36h0M289 36h0M329 36h0M336 36h0M343 36h0M349 36h0M356 36h0M363 36h0M369 36h0M376 36h0M516 36h0M523 36h0M529 36h0M536 36h0M543 36h0M549 36h0M556 36h0M563 36h0M569 36h0M576 36h0M583 36h0M596 36h0M609 36h0M616 36h0M623 36h0M629 36h0M636 36h0M643 36h0M649 36h0M656 36h0M663 36h0M669 36h0M683 36h0M689 36h0M696 36h0M703 36h0M709 36h0M716 36h0M723 36h0M729 36h0M736 36h0M743 36h0M749 36h0M756 36h0M763 36h0M769 36h0M776 36h0M783 36h0M789 36h0M796 36h0M803 36h0M809 36h0M816 36h0M823 36h0M829 36h0M836 36h0M843 36h0M849 36h0M856 36h0M863 36h0M869 36h0M876 36h0M883 36h0M889 36h0M896 36h0M903 36h0M909 36h0M916 36h0M923 36h0M929 36h0M936 36h0M943 36h0M949 36h0M956 36h0M963 36h0M969 36h0M976 36h0M983 36h0M9 45h0M16 45h0M23 45h0M29 45h0M36 45h0M43 45h0M49 45h0M56 45h0M63 45h0M69 45h0M76 45h0M83 45h0M89 45h0M96 45h0M103 45h0M109 45h0M116 45h0M123 45h0M129 45h0M136 45h0M143 45h0M149 45h0M156 45h0M163 45h0M169 45h0M176 45h0M183 45h0M189 45h0M196 45h0M203 45h0M209 45h0M216 45h0M223 45h0M229 45h0M236 45h0M256 45h0M263 45h0M269 45h0M276 45h0M283 45h0M329 45h0M336 45h0M343 45h0M349 45h0M356 45h0M409 45h0M416 45h0M423 45h0M429 45h0M509 45h0M516 45h0M523 45h0M529 45h0M543 45h0M549 45h0M556 45h0M563 45h0M576 45h0M589 45h0M596 45h0M603 45h0M609 45h0M616 45h0M623 45h0M629 45h0M636 45h0M643 45h0M649 45h0M656 45h0M663 45h0M669 45h0M676 45h0M683 45h0M689 45h0M696 45h0M703 45h0M709 45h0M716 45h0M723 45h0M729 45h0M736 45h0M743 45h0M749 45h0M756 45h0M763 45h0M769 45h0M776 45h0M783 45h0M789 45h0M796 45h0M803 45h0M809 45h0M816 45h0M823 45h0M829 45h0M836 45h0M843 45h0M849 45h0M856 45h0M863 45h0M869 45h0M876 45h0M883 45h0M889 45h0M896 45h0M903 45h0M909 45h0M916 45h0M923 45h0M929 45h0M936 45h0M943 45h0M949 45h0M956 45h0M963 45h0M969 45h0M989 45h0M16 53h0M23 53h0M29 53h0M36 53h0M43 53h0M49 53h0M56 53h0M63 53h0M69 53h0M76 53h0M83 53h0M89 53h0M96 53h0M103 53h0M109 53h0M116 53h0M123 53h0M129 53h0M136 53h0M143 53h0M149 53h0M156 53h0M163 53h0M169 53h0M176 53h0M183 53h0M189 53h0M196 53h0M203 53h0M209 53h0M243 53h0M283 53h0M336 53h0M343 53h0M349 53h0M489 53h0M496 53h0M503 53h0M509 53h0M516 53h0M536 53h0M543 53h0M549 53h0M556 53h0M563 53h0M569 53h0M576 53h0M583 53h0M589 53h0M596 53h0M603 53h0M609 53h0M616 53h0M623 53h0M629 53h0M636 53h0M643 53h0M649 53h0M656 53h0M663 53h0M669 53h0M676 53h0M683 53h0M689 53h0M696 53h0M703 53h0M709 53h0M716 53h0M723 53h0M729 53h0M736 53h0M743 53h0M749 53h0M756 53h0M763 53h0M769 53h0M776 53h0M783 53h0M789 53h0M796 53h0M803 53h0M809 53h0M816 53h0M823 53h0M829 53h0M836 53h0M843 53h0M849 53h0M856 53h0M863 53h0M869 53h0M876 53h0M883 53h0M889 53h0M896 53h0M903 53h0M909 53h0M916 53h0M923 53h0M929 53h0M936 53h0M943 53h0M949 53h0M956 53h0M963 53h0M969 53h0M9 61h0M16 61h0M23 61h0M29 61h0M36 61h0M43 61h0M56 61h0M76 61h0M83 61h0M89 61h0M96 61h0M103 61h0M109 61h0M116 61h0M123 61h0M129 61h0M136 61h0M143 61h0M149 61h0M156 61h0M163 61h0M169 61h0M176 61h0M183 61h0M189 61h0M196 61h0M203 61h0M209 61h0M263 61h0M269 61h0M276 61h0M349 61h0M489 61h0M496 61h0M503 61h0M509 61h0M516 61h0M523 61h0M536 61h0M556 61h0M563 61h0M569 61h0M576 61h0M583 61h0M589 61h0M596 61h0M603 61h0M609 61h0M616 61h0M623 61h0M629 61h0M636 61h0M643 61h0M649 61h0M656 61h0M663 61h0M669 61h0M676 61h0M683 61h0M689 61h0M696 61h0M703 61h0M709 61h0M716 61h0M723 61h0M729 61h0M736 61h0M743 61h0M749 61h0M756 61h0M763 61h0M769 61h0M776 61h0M783 61h0M789 61h0M796 61h0M803 61h0M809 61h0M816 61h0M823 61h0M829 61h0M836 61h0M843 61h0M849 61h0M856 61h0M863 61h0M869 61h0M876 61h0M883 61h0M889 61h0M896 61h0M923 61h0M929 61h0M936 61h0M36 69h0M103 69h0M109 69h0M116 69h0M123 69h0M129 69h0M136 69h0M143 69h0M149 69h0M156 69h0M163 69h0M169 69h0M176 69h0M183 69h0M189 69h0M196 69h0M203 69h0M209 69h0M263 69h0M269 69h0M276 69h0M283 69h0M289 69h0M296 69h0M509 69h0M516 69h0M543 69h0M549 69h0M556 69h0M563 69h0M569 69h0M576 69h0M583 69h0M589 69h0M596 69h0M603 69h0M609 69h0M616 69h0M623 69h0M629 69h0M636 69h0M643 69h0M649 69h0M656 69h0M663 69h0M669 69h0M676 69h0M683 69h0M689 69h0M696 69h0M703 69h0M709 69h0M716 69h0M723 69h0M729 69h0M736 69h0M743 69h0M749 69h0M756 69h0M763 69h0M769 69h0M776 69h0M783 69h0M789 69h0M796 69h0M803 69h0M809 69h0M816 69h0M823 69h0M829 69h0M836 69h0M843 69h0M849 69h0M856 69h0M909 69h0M916 69h0M923 69h0M23 78h0M109 78h0M116 78h0M123 78h0M129 78h0M136 78h0M143 78h0M149 78h0M156 78h0M163 78h0M169 78h0M176 78h0M183 78h0M189 78h0M196 78h0M203 78h0M209 78h0M216 78h0M223 78h0M229 78h0M256 78h0M263 78h0M269 78h0M276 78h0M283 78h0M289 78h0M296 78h0M303 78h0M463 78h0M496 78h0M509 78h0M536 78h0M543 78h0M549 78h0M556 78h0M563 78h0M569 78h0M576 78h0M583 78h0M589 78h0M596 78h0M603 78h0M609 78h0M616 78h0M623 78h0M629 78h0M636 78h0M643 78h0M649 78h0M656 78h0M663 78h0M669 78h0M676 78h0M683 78h0M689 78h0M696 78h0M703 78h0M709 78h0M716 78h0M723 78h0M729 78h0M736 78h0M743 78h0M749 78h0M756 78h0M763 78h0M769 78h0M776 78h0M783 78h0M789 78h0M796 78h0M803 78h0M809 78h0M816 78h0M823 78h0M829 78h0M836 78h0M843 78h0M849 78h0M909 78h0M916 78h0M116 86h0M123 86h0M129 86h0M136 86h0M143 86h0M149 86h0M156 86h0M163 86h0M169 86h0M176 86h0M183 86h0M189 86h0M196 86h0M203 86h0M209 86h0M216 86h0M223 86h0M229 86h0M236 86h0M243 86h0M256 86h0M263 86h0M269 86h0M276 86h0M283 86h0M289 86h0M296 86h0M303 86h0M309 86h0M316 86h0M449 86h0M463 86h0M469 86h0M489 86h0M496 86h0M503 86h0M509 86h0M516 86h0M523 86h0M529 86h0M536 86h0M543 86h0M549 86h0M556 86h0M563 86h0M569 86h0M576 86h0M583 86h0M589 86h0M596 86h0M603 86h0M609 86h0M616 86h0M623 86h0M629 86h0M636 86h0M643 86h0M649 86h0M656 86h0M663 86h0M669 86h0M676 86h0M683 86h0M689 86h0M696 86h0M703 86h0M709 86h0M716 86h0M723 86h0M729 86h0M736 86h0M743 86h0M749 86h0M756 86h0M763 86h0M769 86h0M776 86h0M783 86h0M789 86h0M796 86h0M803 86h0M809 86h0M816 86h0M823 86h0M829 86h0M836 86h0M843 86h0M849 86h0M856 86h0M863 86h0M869 86h0M909 86h0M116 94h0M123 94h0M129 94h0M136 94h0M143 94h0M149 94h0M156 94h0M163 94h0M169 94h0M176 94h0M183 94h0M189 94h0M196 94h0M203 94h0M209 94h0M216 94h0M223 94h0M229 94h0M236 94h0M243 94h0M249 94h0M256 94h0M263 94h0M269 94h0M276 94h0M283 94h0M289 94h0M296 94h0M303 94h0M316 94h0M463 94h0M483 94h0M489 94h0M496 94h0M503 94h0M509 94h0M516 94h0M523 94h0M529 94h0M536 94h0M543 94h0M549 94h0M556 94h0M563 94h0M569 94h0M576 94h0M583 94h0M589 94h0M596 94h0M603 94h0M609 94h0M616 94h0M623 94h0M629 94h0M636 94h0M643 94h0M649 94h0M656 94h0M663 94h0M669 94h0M676 94h0M683 94h0M689 94h0M696 94h0M703 94h0M709 94h0M716 94h0M723 94h0M729 94h0M736 94h0M743 94h0M749 94h0M756 94h0M763 94h0M769 94h0M776 94h0M783 94h0M789 94h0M796 94h0M803 94h0M809 94h0M816 94h0M823 94h0M829 94h0M836 94h0M843 94h0M849 94h0M856 94h0M869 94h0M136 102h0M143 102h0M149 102h0M156 102h0M163 102h0M169 102h0M176 102h0M183 102h0M189 102h0M196 102h0M203 102h0M209 102h0M216 102h0M223 102h0M229 102h0M236 102h0M243 102h0M249 102h0M256 102h0M263 102h0M269 102h0M276 102h0M283 102h0M289 102h0M309 102h0M316 102h0M323 102h0M463 102h0M469 102h0M476 102h0M483 102h0M489 102h0M496 102h0M503 102h0M509 102h0M516 102h0M523 102h0M529 102h0M536 102h0M543 102h0M549 102h0M556 102h0M563 102h0M569 102h0M576 102h0M583 102h0M589 102h0M596 102h0M603 102h0M609 102h0M616 102h0M623 102h0M629 102h0M636 102h0M643 102h0M649 102h0M656 102h0M663 102h0M669 102h0M676 102h0M683 102h0M689 102h0M696 102h0M703 102h0M709 102h0M716 102h0M723 102h0M729 102h0M736 102h0M743 102h0M749 102h0M756 102h0M763 102h0M769 102h0M776 102h0M783 102h0M789 102h0M796 102h0M803 102h0M809 102h0M816 102h0M823 102h0M829 102h0M836 102h0M843 102h0M849 102h0M856 102h0M129 110h0M136 110h0M143 110h0M149 110h0M156 110h0M163 110h0M169 110h0M176 110h0M183 110h0M189 110h0M196 110h0M203 110h0M209 110h0M216 110h0M223 110h0M229 110h0M236 110h0M243 110h0M249 110h0M256 110h0M263 110h0M269 110h0M276 110h0M283 110h0M289 110h0M296 110h0M303 110h0M469 110h0M476 110h0M483 110h0M489 110h0M496 110h0M503 110h0M509 110h0M516 110h0M523 110h0M529 110h0M536 110h0M543 110h0M549 110h0M569 110h0M583 110h0M589 110h0M596 110h0M603 110h0M623 110h0M629 110h0M636 110h0M643 110h0M649 110h0M656 110h0M663 110h0M669 110h0M676 110h0M683 110h0M689 110h0M696 110h0M703 110h0M709 110h0M716 110h0M723 110h0M729 110h0M736 110h0M743 110h0M749 110h0M756 110h0M763 110h0M769 110h0M776 110h0M783 110h0M789 110h0M796 110h0M803 110h0M809 110h0M816 110h0M823 110h0M829 110h0M836 110h0M843 110h0M849 110h0M129 119h0M136 119h0M143 119h0M149 119h0M156 119h0M163 119h0M169 119h0M176 119h0M183 119h0M189 119h0M196 119h0M203 119h0M209 119h0M216 119h0M223 119h0M229 119h0M236 119h0M243 119h0M249 119h0M256 119h0M263 119h0M269 119h0M276 119h0M449 119h0M456 119h0M463 119h0M469 119h0M476 119h0M483 119h0M489 119h0M503 119h0M509 119h0M523 119h0M529 119h0M536 119h0M543 119h0M549 119h0M589 119h0M596 119h0M603 119h0M616 119h0M623 119h0M629 119h0M636 119h0M643 119h0M649 119h0M656 119h0M663 119h0M669 119h0M676 119h0M683 119h0M689 119h0M696 119h0M703 119h0M709 119h0M716 119h0M723 119h0M729 119h0M736 119h0M743 119h0M749 119h0M756 119h0M763 119h0M769 119h0M776 119h0M783 119h0M789 119h0M796 119h0M803 119h0M809 119h0M816 119h0M823 119h0M829 119h0M836 119h0M843 119h0M869 119h0M876 119h0M129 127h0M136 127h0M143 127h0M149 127h0M156 127h0M163 127h0M169 127h0M176 127h0M183 127h0M189 127h0M196 127h0M203 127h0M209 127h0M216 127h0M223 127h0M229 127h0M236 127h0M243 127h0M249 127h0M256 127h0M263 127h0M269 127h0M449 127h0M456 127h0M463 127h0M469 127h0M516 127h0M529 127h0M536 127h0M543 127h0M556 127h0M563 127h0M569 127h0M576 127h0M583 127h0M589 127h0M596 127h0M603 127h0M629 127h0M636 127h0M643 127h0M649 127h0M656 127h0M663 127h0M669 127h0M676 127h0M683 127h0M689 127h0M696 127h0M703 127h0M709 127h0M716 127h0M723 127h0M729 127h0M736 127h0M743 127h0M749 127h0M756 127h0M763 127h0M769 127h0M776 127h0M783 127h0M789 127h0M796 127h0M803 127h0M809 127h0M816 127h0M823 127h0M829 127h0M863 127h0M129 135h0M136 135h0M143 135h0M149 135h0M156 135h0M163 135h0M169 135h0M176 135h0M183 135h0M189 135h0M196 135h0M203 135h0M209 135h0M216 135h0M223 135h0M229 135h0M236 135h0M243 135h0M249 135h0M256 135h0M263 135h0M449 135h0M456 135h0M463 135h0M469 135h0M536 135h0M549 135h0M556 135h0M563 135h0M569 135h0M576 135h0M583 135h0M589 135h0M596 135h0M603 135h0M623 135h0M629 135h0M636 135h0M643 135h0M649 135h0M656 135h0M663 135h0M669 135h0M676 135h0M683 135h0M689 135h0M696 135h0M703 135h0M709 135h0M716 135h0M723 135h0M729 135h0M736 135h0M743 135h0M749 135h0M756 135h0M763 135h0M769 135h0M776 135h0M783 135h0M789 135h0M796 135h0M823 135h0M863 135h0M136 144h0M143 144h0M149 144h0M156 144h0M163 144h0M169 144h0M176 144h0M183 144h0M189 144h0M196 144h0M203 144h0M209 144h0M216 144h0M223 144h0M229 144h0M236 144h0M243 144h0M249 144h0M256 144h0M456 144h0M476 144h0M483 144h0M489 144h0M496 144h0M563 144h0M576 144h0M583 144h0M589 144h0M596 144h0M603 144h0M609 144h0M616 144h0M623 144h0M629 144h0M636 144h0M643 144h0M649 144h0M656 144h0M663 144h0M669 144h0M676 144h0M683 144h0M689 144h0M696 144h0M703 144h0M709 144h0M716 144h0M723 144h0M729 144h0M736 144h0M743 144h0M749 144h0M756 144h0M763 144h0M769 144h0M776 144h0M783 144h0M789 144h0M796 144h0M803 144h0M829 144h0M856 144h0M863 144h0M149 152h0M156 152h0M163 152h0M169 152h0M176 152h0M183 152h0M189 152h0M196 152h0M203 152h0M209 152h0M216 152h0M223 152h0M229 152h0M236 152h0M243 152h0M249 152h0M456 152h0M463 152h0M469 152h0M476 152h0M483 152h0M489 152h0M496 152h0M576 152h0M583 152h0M589 152h0M596 152h0M603 152h0M609 152h0M616 152h0M623 152h0M629 152h0M636 152h0M643 152h0M649 152h0M656 152h0M663 152h0M669 152h0M676 152h0M683 152h0M689 152h0M696 152h0M703 152h0M709 152h0M716 152h0M723 152h0M729 152h0M736 152h0M743 152h0M749 152h0M756 152h0M763 152h0M769 152h0M776 152h0M783 152h0M789 152h0M796 152h0M803 152h0M836 152h0M843 152h0M849 152h0M149 160h0M163 160h0M169 160h0M176 160h0M183 160h0M189 160h0M196 160h0M203 160h0M209 160h0M216 160h0M223 160h0M229 160h0M236 160h0M243 160h0M449 160h0M456 160h0M463 160h0M469 160h0M476 160h0M483 160h0M489 160h0M496 160h0M503 160h0M509 160h0M529 160h0M536 160h0M543 160h0M556 160h0M569 160h0M576 160h0M583 160h0M589 160h0M596 160h0M603 160h0M609 160h0M616 160h0M623 160h0M629 160h0M636 160h0M643 160h0M649 160h0M656 160h0M663 160h0M669 160h0M676 160h0M683 160h0M689 160h0M696 160h0M703 160h0M709 160h0M716 160h0M723 160h0M729 160h0M736 160h0M743 160h0M749 160h0M756 160h0M763 160h0M769 160h0M776 160h0M783 160h0M789 160h0M796 160h0M803 160h0M809 160h0M836 160h0M156 168h0M163 168h0M169 168h0M176 168h0M183 168h0M189 168h0M196 168h0M203 168h0M243 168h0M449 168h0M456 168h0M463 168h0M469 168h0M476 168h0M483 168h0M489 168h0M496 168h0M503 168h0M509 168h0M516 168h0M523 168h0M529 168h0M536 168h0M543 168h0M549 168h0M556 168h0M563 168h0M569 168h0M576 168h0M583 168h0M589 168h0M596 168h0M603 168h0M616 168h0M623 168h0M629 168h0M636 168h0M643 168h0M649 168h0M656 168h0M663 168h0M669 168h0M676 168h0M683 168h0M689 168h0M696 168h0M703 168h0M709 168h0M716 168h0M723 168h0M729 168h0M736 168h0M743 168h0M749 168h0M756 168h0M763 168h0M769 168h0M776 168h0M783 168h0M789 168h0M796 168h0M803 168h0M809 168h0M169 176h0M176 176h0M183 176h0M189 176h0M196 176h0M249 176h0M436 176h0M443 176h0M449 176h0M456 176h0M463 176h0M469 176h0M476 176h0M483 176h0M489 176h0M496 176h0M503 176h0M509 176h0M516 176h0M523 176h0M529 176h0M536 176h0M543 176h0M549 176h0M556 176h0M563 176h0M576 176h0M583 176h0M589 176h0M596 176h0M603 176h0M609 176h0M636 176h0M643 176h0M649 176h0M656 176h0M663 176h0M669 176h0M676 176h0M683 176h0M689 176h0M696 176h0M703 176h0M709 176h0M716 176h0M723 176h0M729 176h0M736 176h0M743 176h0M749 176h0M756 176h0M763 176h0M769 176h0M776 176h0M783 176h0M789 176h0M796 176h0M803 176h0M176 185h0M183 185h0M189 185h0M196 185h0M256 185h0M429 185h0M436 185h0M443 185h0M449 185h0M456 185h0M463 185h0M469 185h0M476 185h0M483 185h0M489 185h0M496 185h0M503 185h0M509 185h0M516 185h0M523 185h0M529 185h0M536 185h0M543 185h0M549 185h0M556 185h0M563 185h0M569 185h0M583 185h0M589 185h0M596 185h0M603 185h0M609 185h0M623 185h0M629 185h0M663 185h0M669 185h0M676 185h0M683 185h0M689 185h0M696 185h0M703 185h0M709 185h0M716 185h0M723 185h0M729 185h0M736 185h0M743 185h0M749 185h0M756 185h0M763 185h0M769 185h0M776 185h0M783 185h0M789 185h0M796 185h0M809 185h0M183 193h0M189 193h0M196 193h0M256 193h0M429 193h0M436 193h0M443 193h0M449 193h0M456 193h0M463 193h0M469 193h0M476 193h0M483 193h0M489 193h0M496 193h0M503 193h0M509 193h0M516 193h0M523 193h0M529 193h0M536 193h0M543 193h0M549 193h0M556 193h0M563 193h0M569 193h0M583 193h0M589 193h0M596 193h0M603 193h0M609 193h0M616 193h0M623 193h0M629 193h0M636 193h0M669 193h0M676 193h0M683 193h0M689 193h0M696 193h0M703 193h0M709 193h0M716 193h0M729 193h0M736 193h0M743 193h0M749 193h0M756 193h0M763 193h0M769 193h0M776 193h0M783 193h0M183 201h0M189 201h0M196 201h0M203 201h0M223 201h0M276 201h0M429 201h0M436 201h0M443 201h0M449 201h0M456 201h0M463 201h0M469 201h0M476 201h0M483 201h0M489 201h0M496 201h0M503 201h0M509 201h0M516 201h0M523 201h0M529 201h0M536 201h0M543 201h0M549 201h0M556 201h0M563 201h0M569 201h0M589 201h0M596 201h0M603 201h0M609 201h0M616 201h0M623 201h0M629 201h0M676 201h0M683 201h0M689 201h0M696 201h0M703 201h0M736 201h0M743 201h0M749 201h0M756 201h0M763 201h0M776 201h0M196 209h0M203 209h0M209 209h0M216 209h0M223 209h0M429 209h0M436 209h0M443 209h0M449 209h0M456 209h0M463 209h0M469 209h0M476 209h0M483 209h0M489 209h0M496 209h0M503 209h0M509 209h0M516 209h0M523 209h0M529 209h0M536 209h0M543 209h0M549 209h0M556 209h0M563 209h0M569 209h0M576 209h0M596 209h0M603 209h0M609 209h0M616 209h0M676 209h0M683 209h0M689 209h0M696 209h0M736 209h0M743 209h0M749 209h0M756 209h0M763 209h0M769 209h0M809 209h0M216 218h0M223 218h0M229 218h0M236 218h0M429 218h0M436 218h0M443 218h0M449 218h0M456 218h0M463 218h0M469 218h0M476 218h0M483 218h0M489 218h0M496 218h0M503 218h0M509 218h0M516 218h0M523 218h0M529 218h0M536 218h0M543 218h0M549 218h0M556 218h0M563 218h0M569 218h0M576 218h0M583 218h0M596 218h0M603 218h0M609 218h0M683 218h0M689 218h0M749 218h0M756 218h0M763 218h0M769 218h0M809 218h0M236 226h0M429 226h0M436 226h0M443 226h0M449 226h0M456 226h0M463 226h0M469 226h0M476 226h0M483 226h0M489 226h0M496 226h0M503 226h0M509 226h0M516 226h0M523 226h0M529 226h0M536 226h0M543 226h0M549 226h0M556 226h0M563 226h0M569 226h0M576 226h0M583 226h0M589 226h0M683 226h0M689 226h0M749 226h0M763 226h0M769 226h0M236 234h0M263 234h0M269 234h0M276 234h0M283 234h0M289 234h0M296 234h0M436 234h0M443 234h0M449 234h0M456 234h0M463 234h0M469 234h0M476 234h0M483 234h0M489 234h0M496 234h0M503 234h0M509 234h0M516 234h0M523 234h0M529 234h0M536 234h0M543 234h0M549 234h0M556 234h0M563 234h0M569 234h0M576 234h0M583 234h0M589 234h0M596 234h0M603 234h0M609 234h0M689 234h0M256 242h0M263 242h0M269 242h0M276 242h0M283 242h0M289 242h0M296 242h0M303 242h0M309 242h0M443 242h0M449 242h0M456 242h0M463 242h0M469 242h0M476 242h0M483 242h0M489 242h0M496 242h0M503 242h0M509 242h0M516 242h0M523 242h0M529 242h0M536 242h0M543 242h0M549 242h0M556 242h0M563 242h0M569 242h0M576 242h0M583 242h0M589 242h0M596 242h0M603 242h0M609 242h0M696 242h0M749 242h0M823 242h0M263 251h0M269 251h0M276 251h0M283 251h0M289 251h0M296 251h0M303 251h0M309 251h0M316 251h0M323 251h0M449 251h0M456 251h0M489 251h0M496 251h0M503 251h0M509 251h0M516 251h0M523 251h0M529 251h0M536 251h0M543 251h0M549 251h0M556 251h0M563 251h0M569 251h0M576 251h0M583 251h0M589 251h0M596 251h0M603 251h0M743 251h0M756 251h0M796 251h0M256 259h0M263 259h0M269 259h0M276 259h0M283 259h0M289 259h0M296 259h0M303 259h0M309 259h0M316 259h0M323 259h0M329 259h0M503 259h0M509 259h0M516 259h0M523 259h0M529 259h0M536 259h0M543 259h0M549 259h0M556 259h0M563 259h0M569 259h0M576 259h0M583 259h0M589 259h0M596 259h0M749 259h0M756 259h0M783 259h0M789 259h0M796 259h0M256 267h0M263 267h0M269 267h0M276 267h0M283 267h0M289 267h0M296 267h0M303 267h0M309 267h0M316 267h0M323 267h0M329 267h0M503 267h0M509 267h0M516 267h0M523 267h0M529 267h0M536 267h0M543 267h0M549 267h0M556 267h0M563 267h0M569 267h0M576 267h0M583 267h0M589 267h0M749 267h0M756 267h0M776 267h0M783 267h0M789 267h0M796 267h0M249 275h0M256 275h0M263 275h0M269 275h0M276 275h0M283 275h0M289 275h0M296 275h0M303 275h0M309 275h0M316 275h0M323 275h0M329 275h0M336 275h0M343 275h0M503 275h0M509 275h0M516 275h0M523 275h0M529 275h0M536 275h0M543 275h0M549 275h0M556 275h0M563 275h0M569 275h0M576 275h0M583 275h0M756 275h0M763 275h0M783 275h0M789 275h0M809 275h0M843 275h0M856 275h0M249 284h0M256 284h0M263 284h0M269 284h0M276 284h0M283 284h0M289 284h0M296 284h0M303 284h0M309 284h0M316 284h0M323 284h0M329 284h0M336 284h0M343 284h0M349 284h0M356 284h0M363 284h0M509 284h0M516 284h0M523 284h0M529 284h0M536 284h0M543 284h0M549 284h0M556 284h0M563 284h0M569 284h0M576 284h0M763 284h0M856 284h0M863 284h0M869 284h0M876 284h0M256 292h0M263 292h0M269 292h0M276 292h0M283 292h0M289 292h0M296 292h0M303 292h0M309 292h0M316 292h0M323 292h0M329 292h0M336 292h0M343 292h0M349 292h0M356 292h0M363 292h0M369 292h0M509 292h0M516 292h0M523 292h0M529 292h0M536 292h0M543 292h0M549 292h0M556 292h0M563 292h0M569 292h0M576 292h0M769 292h0M776 292h0M783 292h0M863 292h0M869 292h0M876 292h0M256 300h0M263 300h0M269 300h0M276 300h0M283 300h0M289 300h0M296 300h0M303 300h0M309 300h0M316 300h0M323 300h0M329 300h0M336 300h0M343 300h0M349 300h0M356 300h0M363 300h0M369 300h0M509 300h0M516 300h0M523 300h0M529 300h0M536 300h0M543 300h0M549 300h0M556 300h0M563 300h0M569 300h0M576 300h0M883 300h0M916 300h0M263 308h0M269 308h0M276 308h0M283 308h0M289 308h0M296 308h0M303 308h0M309 308h0M316 308h0M323 308h0M329 308h0M336 308h0M343 308h0M349 308h0M356 308h0M363 308h0M516 308h0M523 308h0M529 308h0M536 308h0M543 308h0M549 308h0M556 308h0M563 308h0M569 308h0M576 308h0M583 308h0M843 308h0M263 316h0M269 316h0M276 316h0M283 316h0M289 316h0M296 316h0M303 316h0M309 316h0M316 316h0M323 316h0M329 316h0M336 316h0M343 316h0M349 316h0M356 316h0M363 316h0M509 316h0M516 316h0M523 316h0M529 316h0M536 316h0M543 316h0M549 316h0M556 316h0M563 316h0M569 316h0M576 316h0M583 316h0M609 316h0M823 316h0M836 316h0M843 316h0M869 316h0M276 325h0M283 325h0M289 325h0M296 325h0M303 325h0M309 325h0M316 325h0M323 325h0M329 325h0M336 325h0M343 325h0M349 325h0M356 325h0M363 325h0M509 325h0M516 325h0M523 325h0M529 325h0M536 325h0M543 325h0M549 325h0M556 325h0M563 325h0M569 325h0M576 325h0M596 325h0M603 325h0M609 325h0M816 325h0M823 325h0M829 325h0M836 325h0M843 325h0M849 325h0M869 325h0M876 325h0M969 325h0M283 333h0M289 333h0M296 333h0M303 333h0M309 333h0M316 333h0M323 333h0M329 333h0M336 333h0M343 333h0M349 333h0M356 333h0M509 333h0M516 333h0M523 333h0M529 333h0M536 333h0M543 333h0M549 333h0M556 333h0M563 333h0M569 333h0M596 333h0M603 333h0M816 333h0M823 333h0M829 333h0M836 333h0M843 333h0M849 333h0M856 333h0M863 333h0M869 333h0M876 333h0M283 341h0M289 341h0M296 341h0M303 341h0M309 341h0M316 341h0M323 341h0M329 341h0M336 341h0M343 341h0M349 341h0M356 341h0M516 341h0M523 341h0M529 341h0M536 341h0M543 341h0M549 341h0M556 341h0M563 341h0M569 341h0M596 341h0M603 341h0M796 341h0M803 341h0M809 341h0M816 341h0M823 341h0M829 341h0M836 341h0M843 341h0M849 341h0M856 341h0M863 341h0M869 341h0M876 341h0M883 341h0M283 350h0M289 350h0M296 350h0M303 350h0M309 350h0M316 350h0M323 350h0M329 350h0M336 350h0M343 350h0M516 350h0M523 350h0M529 350h0M536 350h0M543 350h0M549 350h0M556 350h0M563 350h0M569 350h0M596 350h0M603 350h0M789 350h0M796 350h0M803 350h0M809 350h0M816 350h0M823 350h0M829 350h0M836 350h0M843 350h0M849 350h0M856 350h0M863 350h0M869 350h0M876 350h0M883 350h0M889 350h0M276 358h0M283 358h0M289 358h0M296 358h0M303 358h0M309 358h0M316 358h0M323 358h0M329 358h0M336 358h0M516 358h0M523 358h0M529 358h0M536 358h0M543 358h0M549 358h0M556 358h0M563 358h0M796 358h0M803 358h0M809 358h0M816 358h0M823 358h0M829 358h0M836 358h0M843 358h0M849 358h0M856 358h0M863 358h0M869 358h0M876 358h0M883 358h0M889 358h0M896 358h0M276 366h0M283 366h0M289 366h0M296 366h0M303 366h0M309 366h0M316 366h0M323 366h0M329 366h0M336 366h0M523 366h0M529 366h0M536 366h0M543 366h0M549 366h0M556 366h0M796 366h0M803 366h0M809 366h0M816 366h0M823 366h0M829 366h0M836 366h0M843 366h0M849 366h0M856 366h0M863 366h0M869 366h0M876 366h0M883 366h0M889 366h0M896 366h0M276 374h0M283 374h0M289 374h0M296 374h0M303 374h0M309 374h0M316 374h0M323 374h0M329 374h0M523 374h0M529 374h0M536 374h0M543 374h0M549 374h0M796 374h0M803 374h0M809 374h0M816 374h0M823 374h0M829 374h0M836 374h0M843 374h0M849 374h0M856 374h0M863 374h0M869 374h0M876 374h0M883 374h0M889 374h0M896 374h0M276 382h0M283 382h0M289 382h0M296 382h0M303 382h0M309 382h0M316 382h0M323 382h0M529 382h0M536 382h0M543 382h0M796 382h0M803 382h0M809 382h0M816 382h0M849 382h0M856 382h0M863 382h0M869 382h0M876 382h0M883 382h0M889 382h0M276 391h0M283 391h0M289 391h0M296 391h0M303 391h0M309 391h0M863 391h0M869 391h0M876 391h0M883 391h0M889 391h0M956 391h0M269 399h0M276 399h0M283 399h0M289 399h0M296 399h0M303 399h0M309 399h0M869 399h0M876 399h0M963 399h0M269 407h0M276 407h0M283 407h0M289 407h0M296 407h0M276 415h0M283 415h0M289 415h0M883 415h0M949 415h0M269 424h0M276 424h0M283 424h0M936 424h0M943 424h0M269 432h0M276 432h0M283 432h0M263 440h0M269 440h0M276 440h0M269 448h0M276 448h0M276 457h0M283 457h0M289 457h0"/>
+          <g class="legacy__arcs"><path pathLength="1" d="M247.7 146.8 Q468.9 -12.5 690.2 208.1"/><path pathLength="1" d="M248.3 145.9 Q475.8 -53.5 703.4 207.0"/><path pathLength="1" d="M690.2 208.1 Q696.8 177.6 703.4 207.0"/></g>
+          <g class="legacy__pins">
+            <g class="lp" transform="translate(247.7 146.8)"><circle r="9" class="lp__ring"/><circle r="4"/><text x="-12" y="-14" text-anchor="end">Charlotte · Kannapolis · Gastonia</text><text x="-12" y="2" text-anchor="end" class="lp__sub">North Carolina, USA</text></g>
+            <g class="lp" transform="translate(690.2 208.1)"><circle r="9" class="lp__ring"/><circle r="4"/><text x="-10" y="24" text-anchor="end">Sidhaloor · Hyderabad</text><text x="-10" y="39" text-anchor="end" class="lp__sub">Flagship, India</text></g>
+            <g class="lp" transform="translate(703.4 207.0)"><circle r="9" class="lp__ring"/><circle r="4"/><text x="12" y="-12">Vizag</text><text x="12" y="3" class="lp__sub">India</text></g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+    <ul class="devs__grid" data-reveal-group>
+      <li class="dev dev--flag"><img decoding="async" src="assets/pdf/masterplan.webp" alt="" loading="lazy"><span class="dev__c">India · Flagship</span><h3>LifeHub Sidhaloor</h3><p>Wellness Homes, Wellness Centre, Ecotel and the Research Institute on one estate.</p></li>
+      <li class="dev"><span class="dev__c">India</span><h3>LifeHub Vizag</h3><p>A strategic business unit under LifeHub India.</p></li>
+      <li class="dev"><span class="dev__c">North Carolina, USA</span><h3>LifeHub Kannapolis</h3><p>A US business unit of LifeHub Global Inc.</p></li>
+      <li class="dev"><span class="dev__c">North Carolina, USA</span><h3>LifeHub Gastonia</h3><p>A US business unit of LifeHub Global Inc.</p></li>
+    </ul>
+    <div class="org" data-reveal aria-label="LifeHub group structure">
+      <div class="org__n org__n--top">LifeHub Holdings <small>Trust</small></div>
+      <div class="org__row">
+        <div class="org__n">LifeHub Global Inc. <small>USA · holding entity</small></div>
+        <div class="org__n">LifeHub Research Institute <small>Nonprofit · USA</small></div>
+      </div>
+      <div class="org__row org__row--4">
+        <div class="org__n">LifeHub India Pvt. Ltd. <small>Sidhaloor · Vizag</small></div>
+        <div class="org__n">LifeHub Kannapolis LLC <small>USA</small></div>
+        <div class="org__n">LifeHub Gastonia LLC <small>USA</small></div>
+        <div class="org__n">Global collaborative partners</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRAFTSMEN (client: keep exactly) ============ -->
+<section class="section lead-s" id="craftsmen" data-sky="#000000,#000000">
+  <div class="lead-s__crest" aria-hidden="true"></div>
+  <div class="container lead-s__container">
+    <div class="lead-s__lockup cm__head-dim" aria-hidden="true">
+      <img loading="lazy" decoding="async" src="assets/brand/macaw-256.webp" alt="" width="128" height="127">
+      <span>LifeHub</span>
+    </div>
+    <div class="lead-s__head cm__head-dim">
+      <h2 class="h1" data-split="wipe">The Craftsmen Behind LifeHub</h2>
+      <p class="lead" data-reveal>LifeHub's founders bring decades of land, planning and construction experience, and a shared belief that the next great address will be measured in years of good health.</p>
+      <p class="lead" data-reveal>Together, they're building communities where home, care, hospitality and belonging come together as one seamless way of life.</p>
+    </div>
+    <div id="team"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" data-sky="#140d10,#0a0708">
+  <div class="contact__bg" aria-hidden="true"><img decoding="async" src="assets/img/walk-sunset.webp" alt="" loading="lazy"></div>
+  <div class="container contact__inner">
+    <div class="contact__head">
+      <h2 class="display contact__display" data-split="focus">Come and stay a while</h2>
+      <p class="lead" data-reveal>Ask about a stay at the Ecotel, book a private viewing of LifeHub Sidhaloor, or ask for the brochure.</p>
+    </div>
+    <form class="form" data-reveal novalidate>
+      <label class="field"><span>Your name</span><input name="name" autocomplete="name" placeholder="Your full name" required></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label class="field"><span>Phone <small>optional · include country code</small></span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …"></label>
+      <fieldset class="chips"><legend>What brings you here</legend>
+        <label><input type="radio" name="why" value="viewing"><span>A private viewing</span></label>
+        <label><input type="radio" name="why" value="stay"><span>A stay at the Ecotel</span></label>
+        <label><input type="radio" name="why" value="home"><span>A Wellness Home</span></label>
+        <label><input type="radio" name="why" value="invest"><span>Rental programme &amp; investment</span></label>
+        <label><input type="radio" name="why" value="brochure"><span>Send me the brochure</span></label>
+      </fieldset>
+      <label class="field"><span>Anything we should know</span><textarea name="msg" rows="3" placeholder="A date, a question, a parent you're thinking of. Whatever helps."></textarea></label>
+      <button class="btn btn--light" type="submit"><span class="btn__dot"></span>Send this</button>
+      <p class="form__note">Demo form: not connected yet.</p>
+      <div class="form__done" hidden><p class="accent">Thank you. We'll be in touch soon.</p></div>
+    </form>
+  </div>
+  <footer class="footer container">
+    <hr class="rule-grad">
+    <div class="footer__grid">
+      <div><p class="footer__k">India</p><p>#102, SN Ridge<br>Near HITEX, Izzathnagar<br>Hyderabad – 500 084</p></div>
+      <div><p class="footer__k">USA</p><p>9935-D Rea Rd., #163<br>Charlotte, NC 28277</p></div>
+      <div><p class="footer__k">Enquiries</p><p><a href="mailto:enquiries@lifehubglobal.com">enquiries@lifehubglobal.com</a><br><a href="https://www.lhri.us" target="_blank" rel="noopener">LifeHub Research Institute</a></p></div>
+      <div class="footer__brand"><img loading="lazy" decoding="async" src="assets/brand/macaw-256.webp" alt="" width="64" height="64"><div><p class="footer__name">LifeHub</p><p class="footer__tag">relive the life</p><a href="https://www.lifehubglobal.com" target="_blank" rel="noopener">www.lifehubglobal.com</a></div></div>
+    </div>
+    <p class="footer__legal">Images of buildings are artists' impressions. Plans, facilities and the maintenance model are proposed and subject to change, approvals and operating performance.</p>
+  </footer>
+</section>
+
+</main>
+
+<!-- lightbox for the photo gallery -->
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lightbox__x" type="button" aria-label="Close">×</button>
+  <button class="lightbox__nav lightbox__nav--p" type="button" aria-label="Previous">‹</button>
+  <figure class="lightbox__fig"><img loading="lazy" decoding="async" alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__nav lightbox__nav--n" type="button" aria-label="Next">›</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="js/craftsmen.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
