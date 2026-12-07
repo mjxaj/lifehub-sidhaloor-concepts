@@ -1,4 +1,4 @@
-/* LifeHub · Main site additions: gallery, 24-hour sun-dial, ownership gauge, wellbeing wheel */
+/* LifeHub Sidhaloor · gallery, 24-hour sun-dial, maintenance maths, wellbeing wheel, "Read more" pop-ups, form helpers */
 (() => {
   'use strict';
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,8 +7,9 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const vh = () => window.innerHeight;
+  const lenis = () => window.__lenis;
   const goTo = (y, opts = {}) => {
-    const l = window.__lenis;
+    const l = lenis();
     if (l && typeof l.scrollTo === 'function') l.scrollTo(y, opts);
     else window.scrollTo({ top: y, behavior: opts.immediate ? 'auto' : 'smooth' });
   };
@@ -30,15 +31,31 @@
       const p = hv.play(); if (p && p.catch) p.catch(() => {});
     };
     if (document.readyState === 'complete') setTimeout(start, 300); else addEventListener('load', () => setTimeout(start, 300), { once: true });
-    // pause when the hero is off screen, to save battery and keep scrolling smooth
     new IntersectionObserver(es => es.forEach(e => { if (!hv.src) return; e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); })).observe($('.hero'));
   }
 
   /* ---------------- buttons that preselect the enquiry type ---------------- */
   $$('[data-intent]').forEach(a => a.addEventListener('click', () => {
-    const r = $(`.form input[name="why"][value="${a.dataset.intent}"]`);
+    const r = $(`.form input[data-intent-key="${a.dataset.intent}"]`);
     if (r) r.checked = true;
   }));
+
+  /* ---------------- country code: preselect from the visitor's time zone ---------------- */
+  const cc = $('select[name="country_code"]');
+  if (cc) {
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* keep default */ }
+    const map = { 'Asia/Kolkata': '+91', 'Asia/Calcutta': '+91', 'Asia/Dubai': '+971', 'Europe/London': '+44', 'Asia/Singapore': '+65', 'Asia/Riyadh': '+966',
+      'Asia/Qatar': '+974', 'Asia/Muscat': '+968', 'Asia/Kuwait': '+965', 'Asia/Bahrain': '+973', 'Europe/Berlin': '+49', 'Europe/Paris': '+33', 'Europe/Zurich': '+41',
+      'Europe/Amsterdam': '+31', 'Europe/Dublin': '+353', 'Europe/Rome': '+39', 'Europe/Madrid': '+34', 'Asia/Tokyo': '+81', 'Asia/Shanghai': '+86', 'Asia/Hong_Kong': '+852',
+      'Asia/Kuala_Lumpur': '+60', 'Asia/Bangkok': '+66', 'Asia/Colombo': '+94', 'Asia/Kathmandu': '+977', 'Asia/Katmandu': '+977', 'Asia/Dhaka': '+880',
+      'Africa/Johannesburg': '+27', 'Africa/Nairobi': '+254', 'Pacific/Auckland': '+64', 'America/Sao_Paulo': '+55', 'America/Mexico_City': '+52' };
+    let v = map[tz];
+    if (!v && /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|Indiana|Kentucky|Boise|Adak)/.test(tz)) v = '+1';
+    if (!v && /^Pacific\/Honolulu$/.test(tz)) v = '+1';
+    if (!v && /^Australia\//.test(tz)) v = '+61';
+    if (v && cc.querySelector(`option[value="${v}"]`)) cc.value = v;
+  }
 
   /* ---------------- decimal-aware count-ups ---------------- */
   $$('[data-num]').forEach(el => onView(el, () => {
@@ -49,14 +66,56 @@
     requestAnimationFrame(tick);
   }, '0px 0px -15% 0px'));
 
-  /* ---------------- gallery: pop in left to right, then a lightbox ---------------- */
+  /* ---------------- "Read more" pop-ups ---------------- */
+  const pop = $('.pop');
+  if (pop && typeof pop.showModal === 'function') {
+    const pk = $('.pop__k', pop), pt = $('.pop__t', pop), pb = $('.pop__body', pop), ps = $('.pop__scroll', pop);
+    let opener = null;
+    const open = key => {
+      const tpl = document.getElementById('more-' + key);
+      if (!tpl) return;
+      pk.textContent = tpl.dataset.k || '';
+      pt.textContent = tpl.dataset.t || '';
+      pb.replaceChildren(tpl.content.cloneNode(true));
+      ps.scrollTop = 0;
+      opener = document.activeElement;
+      pop.classList.remove('is-closing');
+      pop.showModal();
+      $('.pop__x', pop).focus({ preventScroll: true });
+      lenis() && lenis().stop();
+    };
+    const close = () => {
+      if (!pop.open || pop.classList.contains('is-closing')) return;
+      if (RM) { pop.close(); return; }
+      pop.classList.add('is-closing');
+      setTimeout(() => { pop.classList.remove('is-closing'); pop.close(); }, 260);
+    };
+    pop.addEventListener('close', () => { lenis() && lenis().start(); if (opener && opener.focus) opener.focus({ preventScroll: true }); });
+    pop.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    pop.addEventListener('click', e => { if (e.target === pop) close(); });
+    $('.pop__x', pop).addEventListener('click', close);
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-more]');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      open(b.dataset.more);
+    });
+    // a whole advancement card opens its story
+    $$('.adv__card').forEach(card => {
+      const key = $('[data-more]', card).dataset.more;
+      card.addEventListener('click', () => open(key));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(key); } });
+    });
+  }
+
+  /* ---------------- photo mosaic: pop in, then a lightbox ---------------- */
   const grid = $('[data-gallery]');
   if (grid) {
     const tiles = $$('.tile', grid);
     const order = () => {
       const rects = tiles.map(t => t.getBoundingClientRect());
-      const sorted = tiles.map((t, i) => [t, rects[i]]).sort((a, b) => (a[1].left - b[1].left) || (a[1].top - b[1].top));
-      sorted.forEach(([t], k) => t.style.setProperty('--td', (k * 0.075).toFixed(3) + 's'));
+      tiles.map((t, i) => [t, rects[i]]).sort((a, b) => (a[1].top - b[1].top) || (a[1].left - b[1].left))
+        .forEach(([t], k) => t.style.setProperty('--td', (k * 0.08).toFixed(3) + 's'));
     };
     order();
     onView(grid, () => grid.classList.add('is-in'), '0px 0px -18% 0px');
@@ -70,10 +129,10 @@
       lbCap.textContent = $('figcaption', tiles[cur]).textContent;
       lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
     };
-    const open = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; window.__lenis && window.__lenis.stop(); $('.lightbox__x').focus(); };
-    const close = () => { lb.hidden = true; window.__lenis && window.__lenis.start(); lastFocus && lastFocus.focus(); };
+    const open = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; lenis() && lenis().stop(); $('.lightbox__x').focus(); };
+    const close = () => { lb.hidden = true; lenis() && lenis().start(); lastFocus && lastFocus.focus({ preventScroll: true }); };
     tiles.forEach((t, i) => {
-      t.tabIndex = 0; t.setAttribute('role', 'button');
+      t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-label', 'Open photo: ' + $('figcaption', t).textContent);
       t.addEventListener('click', () => open(i));
       t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
     });
@@ -92,19 +151,19 @@
     lb.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
   }
 
-  /* ---------------- 24-hour sun-dial ---------------- */
+  /* ---------------- 24-hour sun-dial (the brochure's daily routine) ---------------- */
   const DAY = [
-    { h: 6, t: '6:00 am', s: 'Coach', what: 'Your coach comes to you', d: 'A personal coach or yoga teacher visits your villa for a walk, stretching or strength work. Start with water and anything in your care plan.', img: 'b-coach', lbl: '6 am' },
-    { h: 8, t: '8:00 am', s: 'Breakfast', what: 'Breakfast, delivered', d: 'From the community kitchen: pesarattu, sambar, curd and fresh fruit. Protein and fibre, cooked the way you like it.', img: 'b-produce' },
-    { h: 9, t: '9:00 am – 12:30 pm', s: 'Work', what: 'Deep work, with a pause', d: 'Work from home, with an 11 o’clock stretch break and an unsweetened cucumber, lime and mint cooler.', img: 'b-desk', lbl: '9 am' },
-    { h: 13, t: '1:00 pm', s: 'Lunch', what: 'Lunch with neighbours', d: 'Seasonal vegetables, dal and millet roti, with fish, paneer or tofu. At home, or at the long table with friends.', img: 'b-chef', lbl: '1 pm' },
-    { h: 13.5, t: '1:30 pm', s: 'Rest', what: 'Quiet time', d: 'A power nap, or half an hour with nothing on the agenda.', img: 'b-rest' },
-    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'The afternoon stretch', d: 'Back to it. A protein shake is on hand if it’s part of your nutrition plan.', img: 'b-swing' },
-    { h: 17.5, t: '5:30 pm', s: 'Play', what: 'Play something', d: 'Badminton, the gym, aqua Zumba or an easy walk, with your trainer at your side.', img: 'b-yoga', lbl: '5:30' },
-    { h: 18.5, t: '6:30 pm', s: 'Unwind', what: 'Unwind', d: 'An optional foot massage, then dinner at seven. Early, light and unhurried.', img: 'b-hands' },
-    { h: 19.5, t: '7:30 pm', s: 'Breathe', what: 'Breathe out', d: 'Guided meditation, breathing practice or quiet reflection as the day settles.', img: 'b-chakra', lbl: '7:30' },
-    { h: 20.5, t: '8:30 pm', s: 'Talk', what: 'An evening talk', d: 'On selected evenings, a guest teacher or speaker on purpose and wellbeing.', img: 'b-hall' },
-    { h: 22, t: '10:00 pm', s: 'Sleep', what: 'Lights out, on time', d: 'A regular bedtime: the quiet foundation everything else is built on.', img: 'b-grass', lbl: '10 pm' }
+    { h: 6, t: '6:00 am', s: 'Coach', what: 'Your coach comes to you', d: 'A personal coach or yoga teacher visits your villa for a walk, stretching or strength work. Start with water and any supplements in your care plan.', img: 'coach', lbl: '6 am' },
+    { h: 8, t: '8:00 am', s: 'Breakfast', what: 'Breakfast, delivered', d: 'Breakfast arrives from the community kitchen: pesarattu, sambar, curd and fresh fruit for protein and fibre.', img: 'produce' },
+    { h: 9, t: '9:00 am – 12:30 pm', s: 'Work', what: 'Focused work, with a pause', d: 'Work time, with an 11:00 am stretch break and an unsweetened cucumber, lime and mint cooler.', img: 'desk', lbl: '9 am' },
+    { h: 13, t: '1:00 pm', s: 'Lunch', what: 'Lunch with neighbours', d: 'Lunch at home or with neighbours: seasonal vegetables, dal, millet roti and a choice of fish, paneer or tofu.', img: 'chef', lbl: '1 pm' },
+    { h: 13.5, t: '1:30 – 2:00 pm', s: 'Rest', what: 'Quiet time', d: 'A power nap, or quiet time.', img: 'forest' },
+    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'The afternoon stretch', d: 'Afternoon work. A protein shake or creatine is available if included in your nutrition plan.', img: 'swing' },
+    { h: 17.5, t: '5:30 pm', s: 'Play', what: 'Play something', d: 'Join your trainer for badminton, a gym workout, aqua Zumba or a relaxed walk.', img: 'yoga', lbl: '5:30' },
+    { h: 18.5, t: '6:30 – 7:30 pm', s: 'Unwind', what: 'Unwind', d: 'Unwind with an optional foot massage, followed by dinner at 7:00 pm.', img: 'hands' },
+    { h: 19.5, t: '7:30 – 8:30 pm', s: 'Breathe', what: 'Breathe out', d: 'Guided meditation, breathing practice or quiet reflection.', img: 'chakra', lbl: '7:30' },
+    { h: 20.5, t: '8:30 – 9:00 pm', s: 'Talk', what: 'An evening talk', d: 'On selected evenings, join a guest spiritual teacher or speaker for a talk on purpose and wellbeing.', img: 'hall' },
+    { h: 22, t: '10:00 pm', s: 'Sleep', what: 'Lights out, on time', d: 'Settle in for a regular bedtime.', img: 'meadow', lbl: '10 pm' }
   ];
   const H0 = 5.5, H1 = 22.5, SPAN = H1 - H0;
   const SKY = [
@@ -130,7 +189,7 @@
     const ARC_LEN = prog.getTotalLength();
     prog.style.strokeDasharray = `${ARC_LEN} ${ARC_LEN}`;
     const arcPt = (t, r = 270) => ({ x: 300 - r * Math.cos(Math.PI * t), y: 300 - r * Math.sin(Math.PI * t) });
-    photos.innerHTML = DAY.map((d, i) => `<img data-i="${i}" src="assets/img/${d.img}.webp" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
+    photos.innerHTML = DAY.map((d, i) => `<img data-i="${i}" src="assets/img/${d.img}.webp" alt="" decoding="async" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
     ticksG.innerHTML = DAY.map((d, i) => {
       const t = (d.h - H0) / SPAN, p = arcPt(t), q = arcPt(t, 296);
       return `<g data-i="${i}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"/>${d.lbl ? `<text x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${d.lbl}</text>` : ''}</g>`;
@@ -162,6 +221,10 @@
         imgs.forEach((im, i) => im.classList.toggle('is-on', i === idx));
         tickEls.forEach((g, i) => g.classList.toggle('is-on', i === idx));
         listBtns.forEach((b, i) => b.classList.toggle('is-on', i === idx));
+        if (list.scrollWidth > list.clientWidth + 4) {
+          const b = listBtns[idx].parentElement;
+          list.scrollTo({ left: Math.max(0, b.offsetLeft - list.clientWidth / 2 + b.offsetWidth / 2), behavior: RM ? 'auto' : 'smooth' });
+        }
       }
     };
     setHour(6);
@@ -207,38 +270,52 @@
     listBtns.forEach((b, i) => b.addEventListener('click', () => goTo(hourToY(DAY[i].h + .05), { duration: 1.4 })));
   }
 
-  /* ---------------- ownership: gauge + months ---------------- */
-  const rangeIn = $('.range__in');
-  if (rangeIn) {
-    const rv = $('.range__v'), gN = $('.gauge__n'), gFg = $('.gauge__fg'), gauge = $('.gauge'), gSmall = $('.gauge__read small'), gU = $('.gauge__u');
-    const C = 2 * Math.PI * 92;
+  /* ---------------- maintenance, designed to disappear: gauge + ledger + slider ---------------- */
+  const maths = $('[data-maths]');
+  if (maths) {
+    const rangeIn = $('.range__in', maths), track = $('.range__track', maths), rv = $('.range__v', maths), bubble = $('.range__bubble', maths);
+    const gN = $('.gauge__n', maths), gFg = $('.gauge__fg', maths), gauge = $('.gauge', maths), gSmall = $('.gauge__read small', maths);
+    const fIn = $('.ledger__fill--income', maths), fYou = $('.ledger__fill--you', maths);
+    const vIn = $('.ledger__v--in', maths), vYou = $('.ledger__v--you', maths), pct = $('.maths__pct', maths);
+    const C = 2 * Math.PI * 94;
     gFg.style.strokeDasharray = `${C} ${C}`;
     let shown = 70, anim = 0;
     const setCover = c => {
-      rv.textContent = c + '%';
-      rangeIn.style.setProperty('--p', c + '%');
-      gFg.style.strokeDashoffset = (C * (1 - c / 100)).toFixed(1);
-      const to = 100 - c, from = shown, t0 = performance.now();
+      const you = 100 - c, zero = c >= 97;
+      rv.textContent = bubble.textContent = c + '%';
+      rangeIn.style.setProperty('--p', c + '%'); track.style.setProperty('--pn', (c / 100).toFixed(3));
+      gFg.style.strokeDashoffset = (C * c / 100).toFixed(1);
+      gFg.style.opacity = you < 1 ? '0' : '';
+      fIn.style.setProperty('--w', c + '%'); fYou.style.setProperty('--w', you + '%');
+      vIn.textContent = c + '%';
+      vYou.textContent = pct.textContent = zero ? '≈0%' : you + '%';
+      const to = you, from = shown, t0 = performance.now();
       cancelAnimationFrame(anim);
-      const step = t => { const p = RM ? 1 : clamp((t - t0) / 600); shown = lerp(from, to, 1 - Math.pow(1 - p, 3)); gN.textContent = c >= 97 ? '≈0' : Math.round(shown); if (p < 1) anim = requestAnimationFrame(step); };
+      const step = t => {
+        const p = RM ? 1 : clamp((t - t0) / 600); shown = lerp(from, to, 1 - Math.pow(1 - p, 3));
+        gN.innerHTML = (zero ? '≈0' : Math.round(shown)) + '<i>%</i>';
+        if (p < 1) anim = requestAnimationFrame(step);
+      };
       anim = requestAnimationFrame(step);
-      gauge.classList.toggle('is-zero', c >= 97);
-      gU.style.display = c >= 97 ? 'none' : '';
-      gSmall.textContent = c >= 97 ? 'Near-zero maintenance: the operating target' : 'of upkeep still paid by residents';
+      gauge.classList.toggle('is-zero', zero);
+      gSmall.textContent = zero ? 'near-zero maintenance: the operating target' : 'of upkeep still paid by residents';
     };
     let touched = false;
     rangeIn.addEventListener('input', () => { touched = true; setCover(+rangeIn.value); });
     setCover(+rangeIn.value);
-    onView($('.own-card--calc'), () => {
+    onView(maths, () => {
       if (RM || touched) return;
       const t0 = performance.now();
-      const sweep = t => { if (touched) return; const p = clamp((t - t0) / 2200); const v = Math.round(lerp(0, 65, p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2)); rangeIn.value = v; setCover(v); if (p < 1) requestAnimationFrame(sweep); };
+      const sweep = t => { if (touched) return; const p = clamp((t - t0) / 2400); const v = Math.round(lerp(0, 70, p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2)); rangeIn.value = v; setCover(v); if (p < 1) requestAnimationFrame(sweep); };
       requestAnimationFrame(sweep);
     }, '0px 0px -30% 0px');
+  }
 
+  /* ---------------- revenue-generating homes: months away ---------------- */
+  const mWrap = $('.months');
+  if (mWrap) {
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const away = new Set([4, 5, 6]);
-    const mWrap = $('.months');
     mWrap.innerHTML = MONTHS.map((m, i) => `<button type="button" aria-pressed="${away.has(i)}" data-m="${i}">${m}</button>`).join('');
     const mSum = () => { $('.months__n').textContent = away.size; $('.months__h').textContent = 12 - away.size; };
     $$('button', mWrap).forEach(b => b.addEventListener('click', () => {
@@ -248,7 +325,7 @@
     mSum();
   }
 
-  /* ---------------- wellbeing wheel ---------------- */
+  /* ---------------- wellbeing wheel: eight dimensions, the hub pops open on each ---------------- */
   const WHEEL = [
     { s: ['Nutrition'], t: 'Nutrition & dietary supplements', d: 'Dietitian-planned menus from the community kitchen, with supplements only where your care plan calls for them.', c: '#0c9ce4' },
     { s: ['Organic'], t: 'Organic & natural products', d: 'Seasonal produce from community farms and trusted local growers, traceable from field to plate.', c: '#243c84' },
@@ -261,6 +338,7 @@
   ];
   const wsvg = $('.wheel__svg'), wd = $('.wheel__detail');
   if (wsvg) {
+    const hub = $('.wheel__hub'), hn = $('.wheel__hn'), ht = $('.wheel__ht'), hpop = $('.wheel__hubface--pop');
     const R0 = 104, R1 = 204, GAP = 1.2;
     const pol = (r, a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)];
     wsvg.innerHTML = WHEEL.map((w, i) => {
@@ -274,19 +352,22 @@
     }).join('');
     const segs = $$('.wseg', wsvg);
     let wCur = -1, wUser = false;
-    const setW = i => {
+    const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    const setW = (i, popHub = true) => {
       if (i === wCur) return; wCur = i;
       segs.forEach((g, j) => { g.classList.toggle('is-on', j === i); g.querySelector('path').style.transform = j === i ? `translate(${g.dataset.nx}px,${g.dataset.ny}px)` : ''; });
-      const w = WHEEL[i];
-      wd.innerHTML = `<p class="wheel__dn">${String(i + 1).padStart(2, '0')} / 08</p><h3 class="wheel__dt">${w.t}</h3><p class="wheel__dd">${w.d}</p>`;
-      wd.classList.remove('is-swap'); void wd.offsetWidth; wd.classList.add('is-swap');
+      const w = WHEEL[i], n = String(i + 1).padStart(2, '0');
+      wd.innerHTML = `<p class="wheel__dn">${n} / 08</p><h3 class="wheel__dt">${w.t}</h3><p class="wheel__dd">${w.d}</p>`;
+      restart(wd, 'is-swap');
+      hub.style.setProperty('--hc', w.c); hn.textContent = n; ht.textContent = w.t;
+      if (popHub) { hub.classList.add('is-pop'); restart(hub, 'is-pulse'); restart(hpop, 'is-swap'); }
     };
     segs.forEach((g, i) => {
       const go = () => { wUser = true; setW(i); };
       g.addEventListener('pointerenter', go); g.addEventListener('click', go); g.addEventListener('focus', go);
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
-    setW(6);
+    setW(6, false);
     const wheel = $('.wheel');
     let wTimer = null;
     new IntersectionObserver(es => es.forEach(e => {

@@ -97,11 +97,12 @@
       const el = e.target;
       el.classList.add('is-in');
       if (el.hasAttribute('data-reveal')) setTimeout(() => el.classList.add('is-done'), 1500);
+      if (el.hasAttribute('data-reveal-group') || el.hasAttribute('data-pop-group')) setTimeout(() => el.classList.add('is-settled'), 1900);
       io.unobserve(el);
       el.dispatchEvent(new CustomEvent('inview'));
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  $$('[data-split], [data-reveal], [data-reveal-group], [data-pop], [data-pop-group], [data-legacy], [data-sdg], .struck--view').forEach(el => {
+  $$('[data-split], [data-reveal], [data-reveal-group], [data-pop], [data-pop-group], [data-legacy], [data-sdg], [data-plan], [data-org], .struck--view').forEach(el => {
     if (el.closest('.hero')) return;
     if (RM) { el.classList.add('is-in', 'is-done'); return; }
     io.observe(el);
@@ -191,18 +192,6 @@
   };
   sizeMotes(); requestAnimationFrame(drawMotes);
 
-  /* ---------------- story scrubs ---------------- */
-  const manifesto = $('.story__manifesto');
-  const strucks = $$('.story .struck');
-  const verbs = $$('.verb');
-  const hair = $('.story__hair');
-  const LANES = [[.1, .24], [.18, .32], [.26, .4]];
-  const lane = (p, a, b) => clamp((p - a) / (b - a));
-
-  /* ---------------- plan, day, ledger ---------------- */
-  const plan = $('[data-plan]'), plane = $('.plan__plane');
-  const ledger = $('[data-ledger]');
-
   /* ---------------- master scroll loop ---------------- */
   let lastY = -1;
   function frame() {
@@ -241,40 +230,6 @@
       heroImg.style.setProperty('--hy', (y * .28).toFixed(1) + 'px');
     }
 
-    // story manifesto scrubs
-    if (manifesto) {
-      const r = manifesto.getBoundingClientRect();
-      const p = clamp((H - r.top) / (H + r.height));
-      strucks.forEach((s, i) => { const [a, b] = LANES[Math.min(i, 2)]; const v = lane(p, a, b); s.style.setProperty('--strike', v.toFixed(3)); s.style.setProperty('--noun', v.toFixed(3)); });
-      verbs.forEach((v, i) => { const m = Math.min(.24 + i * .045, .88); v.style.setProperty('--verb', lane(p, m, m + .12).toFixed(3)); });
-      hair.style.setProperty('--hair', lane(p, 0, .14).toFixed(3));
-    }
-
-    // place background + plan plane
-    const pb = $('.place__bg img'); const pr = $('#sidhaloor').getBoundingClientRect();
-    if (pr.bottom > 0 && pr.top < H) pb.style.setProperty('--py', (pr.top * -.12).toFixed(1) + 'px');
-    if (plan) {
-      const r = plan.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - H));
-      const pre = clamp((H - r.top) / H);                       // approach: rise into view
-      const flat = easeOut(clamp(p / .6));
-      plane.style.setProperty('--rx', lerp(54, 0, flat).toFixed(2) + 'deg');
-      plane.style.setProperty('--rz', lerp(45, 0, flat).toFixed(2) + 'deg');
-      plane.style.setProperty('--ps', lerp(.5 + .12 * pre, 1, flat).toFixed(3));
-      plan.style.setProperty('--pins', clamp((p - .62) / .18).toFixed(3));
-    }
-
-    // ledger
-    if (ledger) {
-      const r = ledger.getBoundingClientRect();
-      const p = clamp((H * .9 - r.top) / (H * .55));
-      const up = easeOut(clamp(p / .35)), inc = easeOut(clamp((p - .3) / .6)) * .92;
-      ledger.style.setProperty('--l-up', up.toFixed(3));
-      ledger.style.setProperty('--l-in', inc.toFixed(3));
-      ledger.style.setProperty('--l-you', (up * (1 - inc)).toFixed(3));
-      ledger.style.setProperty('--l-arrow', clamp((inc - .6) / .3).toFixed(3));
-    }
-
     // contact background drift
     const cb = $('.contact__bg img'), cr = $('#contact').getBoundingClientRect();
     if (cr.top < H && cr.bottom > 0) cb.style.setProperty('--cy', (cr.top * -.1).toFixed(1) + 'px');
@@ -289,13 +244,30 @@
   /* ---------------- craftsmen ---------------- */
   if (window.LifeHubCraftsmen) LifeHubCraftsmen.mount($('#team'), { imgBase: 'assets/team/', ext: '.webp' });
 
-  /* ---------------- form ---------------- */
+  /* ---------------- form (Netlify Forms, with an email fallback) ---------------- */
   const form = $('.form');
+  const err = $('.form__err', form);
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const ok = form.name.value.trim() && /\S+@\S+\.\S+/.test(form.email.value);
-    if (!ok) { (form.name.value.trim() ? form.email : form.name).focus(); return; }
-    [...form.children].forEach(c => { if (!c.classList.contains('form__done')) c.style.display = 'none'; });
-    $('.form__done', form).hidden = false;
+    const name = form.elements.name, email = form.elements.email;
+    const okName = !!name.value.trim(), okMail = /\S+@\S+\.\S+/.test(email.value);
+    name.setAttribute('aria-invalid', String(!okName)); email.setAttribute('aria-invalid', String(!okMail));
+    if (!okName || !okMail) { (okName ? email : name).focus(); return; }
+    const data = new FormData(form);
+    const done = () => {
+      [...form.children].forEach(c => { if (!c.classList.contains('form__done')) c.style.display = 'none'; });
+      $('.form__done', form).hidden = false;
+    };
+    const fallback = () => {
+      const body = ['name', 'email', 'country_code', 'phone', 'interest', 'message'].map(k => `${k.replace('_', ' ')}: ${data.get(k) || ''}`).join('\n');
+      err.hidden = false;
+      err.querySelector('a').href = `mailto:enquiries@lifehubglobal.com?subject=${encodeURIComponent('LifeHub Sidhaloor enquiry')}&body=${encodeURIComponent(body)}`;
+    };
+    form.classList.add('is-sending'); err.hidden = true;
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
+      .then(r => { if (!r.ok) throw new Error(r.status); done(); })
+      .catch(fallback)
+      .finally(() => form.classList.remove('is-sending'));
   });
+  form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
 })();
