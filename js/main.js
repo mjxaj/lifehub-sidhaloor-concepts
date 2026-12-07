@@ -94,17 +94,17 @@
 
   /* ---------------- 24-hour sun-dial ---------------- */
   const DAY = [
-    { h: 6, t: '6:00 am', s: 'Coach', what: 'Your coach comes to you', d: 'A personal coach or yoga teacher visits your villa for a walk, stretching or strength work. Start with water and anything in your care plan.', img: 'yoga-mountain-sunrise', lbl: '6 am' },
-    { h: 8, t: '8:00 am', s: 'Breakfast', what: 'Breakfast, delivered', d: 'From the community kitchen: pesarattu, sambar, curd and fresh fruit. Protein and fibre, cooked the way you like it.', img: 'breakfast-bowls' },
-    { h: 9, t: '9:00 am – 12:30 pm', s: 'Work', what: 'Deep work, with a pause', d: 'Work from home, with an 11 o’clock stretch break and an unsweetened cucumber, lime and mint cooler.', img: 'glass-house-trees', lbl: '9 am' },
-    { h: 13, t: '1:00 pm', s: 'Lunch', what: 'Lunch with neighbours', d: 'Seasonal vegetables, dal and millet roti, with fish, paneer or tofu. At home, or at the long table with friends.', img: 'fruit-salad', lbl: '1 pm' },
-    { h: 13.5, t: '1:30 pm', s: 'Rest', what: 'Quiet time', d: 'A power nap, or half an hour with nothing on the agenda.', img: 'bench-mountain' },
-    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'The afternoon stretch', d: 'Back to it. A protein shake is on hand if it’s part of your nutrition plan.', img: 'glass-house-pool' },
-    { h: 17.5, t: '5:30 pm', s: 'Play', what: 'Play something', d: 'Badminton, the gym, aqua Zumba or an easy walk, with your trainer at your side.', img: 'pool-palms', lbl: '5:30' },
-    { h: 18.5, t: '6:30 pm', s: 'Unwind', what: 'Unwind', d: 'An optional foot massage, then dinner at seven. Early, light and unhurried.', img: 'resort-pool-sunset' },
-    { h: 19.5, t: '7:30 pm', s: 'Breathe', what: 'Breathe out', d: 'Guided meditation, breathing practice or quiet reflection as the day settles.', img: 'yoga-silhouette', lbl: '7:30' },
-    { h: 20.5, t: '8:30 pm', s: 'Talk', what: 'An evening talk', d: 'On selected evenings, a guest teacher or speaker on purpose and wellbeing.', img: 'hilltop-sunset' },
-    { h: 22, t: '10:00 pm', s: 'Sleep', what: 'Lights out, on time', d: 'A regular bedtime: the quiet foundation everything else is built on.', img: 'water-lily', lbl: '10 pm' }
+    { h: 6, t: '6:00 am', s: 'Coach', what: 'Your coach comes to you', d: 'A personal coach or yoga teacher visits your villa for a walk, stretching or strength work. Start with water and anything in your care plan.', img: 'b-coach', lbl: '6 am' },
+    { h: 8, t: '8:00 am', s: 'Breakfast', what: 'Breakfast, delivered', d: 'From the community kitchen: pesarattu, sambar, curd and fresh fruit. Protein and fibre, cooked the way you like it.', img: 'b-produce' },
+    { h: 9, t: '9:00 am – 12:30 pm', s: 'Work', what: 'Deep work, with a pause', d: 'Work from home, with an 11 o’clock stretch break and an unsweetened cucumber, lime and mint cooler.', img: 'b-desk', lbl: '9 am' },
+    { h: 13, t: '1:00 pm', s: 'Lunch', what: 'Lunch with neighbours', d: 'Seasonal vegetables, dal and millet roti, with fish, paneer or tofu. At home, or at the long table with friends.', img: 'b-chef', lbl: '1 pm' },
+    { h: 13.5, t: '1:30 pm', s: 'Rest', what: 'Quiet time', d: 'A power nap, or half an hour with nothing on the agenda.', img: 'b-rest' },
+    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'The afternoon stretch', d: 'Back to it. A protein shake is on hand if it’s part of your nutrition plan.', img: 'b-swing' },
+    { h: 17.5, t: '5:30 pm', s: 'Play', what: 'Play something', d: 'Badminton, the gym, aqua Zumba or an easy walk, with your trainer at your side.', img: 'b-yoga', lbl: '5:30' },
+    { h: 18.5, t: '6:30 pm', s: 'Unwind', what: 'Unwind', d: 'An optional foot massage, then dinner at seven. Early, light and unhurried.', img: 'b-hands' },
+    { h: 19.5, t: '7:30 pm', s: 'Breathe', what: 'Breathe out', d: 'Guided meditation, breathing practice or quiet reflection as the day settles.', img: 'b-chakra', lbl: '7:30' },
+    { h: 20.5, t: '8:30 pm', s: 'Talk', what: 'An evening talk', d: 'On selected evenings, a guest teacher or speaker on purpose and wellbeing.', img: 'b-hall' },
+    { h: 22, t: '10:00 pm', s: 'Sleep', what: 'Lights out, on time', d: 'A regular bedtime: the quiet foundation everything else is built on.', img: 'b-grass', lbl: '10 pm' }
   ];
   const H0 = 5.5, H1 = 22.5, SPAN = H1 - H0;
   const SKY = [
