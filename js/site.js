@@ -227,7 +227,7 @@
       grid.style.opacity = String(1 - u);
       grid.style.filter = u ? `blur(${(26 * u).toFixed(2)}px)` : '';
       grid.style.transform = u ? `scale(${(1 - .04 * u).toFixed(4)})` : '';
-      heroImg.style.setProperty('--hy', (y * .28).toFixed(1) + 'px');
+      heroImg.parentElement.style.setProperty('--hy', (y * .28).toFixed(1) + 'px');
     }
 
     // contact background drift
