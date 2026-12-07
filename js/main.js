@@ -153,17 +153,17 @@
 
   /* ---------------- 24-hour sun-dial (the brochure's daily routine) ---------------- */
   const DAY = [
-    { h: 6, t: '6:00 am', s: 'Coach', what: 'Your coach comes to you', d: 'A personal coach or yoga teacher visits your villa for a walk, stretching or strength work. Start with water and any supplements in your care plan.', img: 'coach', lbl: '6 am' },
-    { h: 8, t: '8:00 am', s: 'Breakfast', what: 'Breakfast, delivered', d: 'Breakfast arrives from the community kitchen: pesarattu, sambar, curd and fresh fruit for protein and fibre.', img: 'produce' },
-    { h: 9, t: '9:00 am – 12:30 pm', s: 'Work', what: 'Focused work, with a pause', d: 'Work time, with an 11:00 am stretch break and an unsweetened cucumber, lime and mint cooler.', img: 'desk', lbl: '9 am' },
-    { h: 13, t: '1:00 pm', s: 'Lunch', what: 'Lunch with neighbours', d: 'Lunch at home or with neighbours: seasonal vegetables, dal, millet roti and a choice of fish, paneer or tofu.', img: 'chef', lbl: '1 pm' },
-    { h: 13.5, t: '1:30 – 2:00 pm', s: 'Rest', what: 'Quiet time', d: 'A power nap, or quiet time.', img: 'forest' },
-    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'The afternoon stretch', d: 'Afternoon work. A protein shake or creatine is available if included in your nutrition plan.', img: 'swing' },
-    { h: 17.5, t: '5:30 pm', s: 'Play', what: 'Play something', d: 'Join your trainer for badminton, a gym workout, aqua Zumba or a relaxed walk.', img: 'yoga', lbl: '5:30' },
-    { h: 18.5, t: '6:30 – 7:30 pm', s: 'Unwind', what: 'Unwind', d: 'Unwind with an optional foot massage, followed by dinner at 7:00 pm.', img: 'hands' },
-    { h: 19.5, t: '7:30 – 8:30 pm', s: 'Breathe', what: 'Breathe out', d: 'Guided meditation, breathing practice or quiet reflection.', img: 'chakra', lbl: '7:30' },
-    { h: 20.5, t: '8:30 – 9:00 pm', s: 'Talk', what: 'An evening talk', d: 'On selected evenings, join a guest spiritual teacher or speaker for a talk on purpose and wellbeing.', img: 'hall' },
-    { h: 22, t: '10:00 pm', s: 'Sleep', what: 'Lights out, on time', d: 'Settle in for a regular bedtime.', img: 'meadow', lbl: '10 pm' }
+    { h: 6, t: '6:00 am', s: 'Coach', what: 'A personal coach or yoga teacher visits your villa', d: 'A personal coach or yoga teacher visits your villa for a walk, stretching or strength work. Start with water and any supplements in your care plan.', img: 'coach', lbl: '6 am' },
+    { h: 8, t: '8:00 am', s: 'Breakfast', what: 'Breakfast arrives from the community kitchen', d: 'Breakfast arrives from the community kitchen: pesarattu, sambar, curd and fresh fruit for protein and fibre.', img: 'produce' },
+    { h: 9, t: '9:00 am – 12:30 pm', s: 'Work', what: 'Work time', d: 'Work time, with an 11:00 am stretch break and an unsweetened cucumber, lime and mint cooler.', img: 'desk', lbl: '9 am' },
+    { h: 13, t: '1:00 pm', s: 'Lunch', what: 'Lunch at home or with neighbours', d: 'Lunch at home or with neighbours: seasonal vegetables, dal, millet roti and a choice of fish, paneer or tofu.', img: 'chef', lbl: '1 pm' },
+    { h: 13.5, t: '1:30 – 2:00 pm', s: 'Nap', what: 'Power nap or quiet time', d: 'Power nap or quiet time.', img: 'forest' },
+    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'Afternoon work', d: 'Afternoon work. A protein shake or creatine is available if included in your nutrition plan.', img: 'swing' },
+    { h: 17.5, t: '5:30 pm', s: 'Trainer', what: 'Join your trainer', d: 'Join your trainer for badminton, a gym workout, aqua Zumba or a relaxed walk.', img: 'yoga', lbl: '5:30' },
+    { h: 18.5, t: '6:30 – 7:30 pm', s: 'Unwind', what: 'Unwind with an optional foot massage', d: 'Unwind with an optional foot massage, followed by dinner at 7:00 pm.', img: 'hands' },
+    { h: 19.5, t: '7:30 – 8:30 pm', s: 'Meditation', what: 'Guided meditation', d: 'Guided meditation, breathing practice or quiet reflection.', img: 'chakra', lbl: '7:30' },
+    { h: 20.5, t: '8:30 – 9:00 pm', s: 'Talk', what: 'A talk on purpose and wellbeing', d: 'On selected evenings, join a guest spiritual teacher or speaker for a talk on purpose and wellbeing.', img: 'hall' },
+    { h: 22, t: '10:00 pm', s: 'Bedtime', what: 'Settle in for a regular bedtime', d: 'Settle in for a regular bedtime.', img: 'meadow', lbl: '10 pm' }
   ];
   const H0 = 5.5, H1 = 22.5, SPAN = H1 - H0;
   const SKY = [
@@ -298,7 +298,7 @@
       };
       anim = requestAnimationFrame(step);
       gauge.classList.toggle('is-zero', zero);
-      gSmall.textContent = zero ? 'near-zero maintenance: the operating target' : 'of upkeep still paid by residents';
+      gSmall.textContent = zero ? 'near-zero maintenance: an operating target' : 'residents\u2019 maintenance charges';
     };
     let touched = false;
     rangeIn.addEventListener('input', () => { touched = true; setCover(+rangeIn.value); });
@@ -327,14 +327,14 @@
 
   /* ---------------- wellbeing wheel: eight dimensions, the hub pops open on each ---------------- */
   const WHEEL = [
-    { s: ['Nutrition'], t: 'Nutrition & dietary supplements', d: 'Dietitian-planned menus from the community kitchen, with supplements only where your care plan calls for them.', c: '#0c9ce4' },
-    { s: ['Organic'], t: 'Organic & natural products', d: 'Seasonal produce from community farms and trusted local growers, traceable from field to plate.', c: '#243c84' },
-    { s: ['Fitness'], t: 'Fitness & wellness services', d: 'Coaches, yoga teachers and physiotherapists who come to you, plus the pool, courts and gym.', c: '#540c6c' },
-    { s: ['Healthcare'], t: 'Healthcare services', d: 'Doctor-guided plans, weekly nurse check-ins and hospital-linked support when you’re recovering.', c: '#b424cc' },
-    { s: ['Mind'], t: 'Mental wellness & stress management', d: 'Guided breathing, meditation and a daily rhythm that protects time to unwind and sleep well.', c: '#e45484' },
-    { s: ['Personal', 'care'], t: 'Personal care & beauty', d: 'Massage and personal-care rituals woven into the week, as part of the hospitality rather than another errand.', c: '#fc9c54' },
-    { s: ['Preventive'], t: 'Preventive health solutions', d: 'Know your risks early, act on them daily, and review them together with your doctor.', c: '#d9a23a' },
-    { s: ['Sustain-', 'able'], t: 'Sustainable & eco-friendly products', d: 'Renewable energy, harvested water and composting, built into everyday life rather than bolted on.', c: '#5e7a63' }
+    { s: ['Nutrition'], t: 'Nutrition & dietary supplements', d: 'A dietitian would plan menus with the community chef around each resident\u2019s nutritional needs, food preferences and appetite.', c: '#0c9ce4' },
+    { s: ['Organic'], t: 'Organic & natural products', d: 'Dietitians and chefs would work with growers to plan seasonal crops around residents\u2019 nutritional needs, bringing fresh produce from community farms and trusted local suppliers into meals served at home.', c: '#243c84' },
+    { s: ['Fitness'], t: 'Fitness & wellness services', d: 'Walking, strength training, sport and pool sessions would offer choices suited to the resident\u2019s ability and interests.', c: '#540c6c' },
+    { s: ['Healthcare'], t: 'Healthcare services', d: 'The on-site team would offer weekly nurse check-ins, weekend doctor appointments and home sample collection when prescribed tests are due.', c: '#b424cc' },
+    { s: ['Mental'], t: 'Mental wellness & stress management', d: 'At LifeHub, guided breathing and yoga would help residents notice how their breathing and heart rate respond to stress.', c: '#e45484' },
+    { s: ['Personal', 'care'], t: 'Personal care & beauty', d: 'Unwind with an optional foot massage, followed by dinner at 7:00 pm.', c: '#fc9c54' },
+    { s: ['Preventive'], t: 'Preventive health solutions', d: 'Preventive care at LifeHub begins with knowing your health risks and having the support to act on them.', c: '#d9a23a' },
+    { s: ['Sustain-', 'able'], t: 'Sustainable & eco-friendly products', d: 'Renewable energy, water harvesting and conservation would help keep essential services running when extreme weather or conflict disrupts supplies.', c: '#5e7a63' }
   ];
   const wsvg = $('.wheel__svg'), wd = $('.wheel__detail');
   if (wsvg) {
