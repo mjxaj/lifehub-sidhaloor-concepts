@@ -801,3 +801,6 @@
   .places .pl__img { order: 0 !important; aspect-ratio: 16 / 10; min-height: 0; }
   .pcards .pcard { grid-template-columns: 1fr; align-content: start; }
 }
+/* places: the "0X at Sidhaloor" label stays on one line, also in the small boxes */
+.pl__k { white-space: nowrap; }
+@media (min-width: 62rem) { .pl:is(:nth-child(2), :nth-child(3)) .pl__k { letter-spacing: .14em; } }
