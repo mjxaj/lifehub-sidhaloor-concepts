@@ -257,6 +257,7 @@
       [email, /^\S+@\S+\.\S+$/.test(email.value.trim()), 'a valid email address'],
       [phone, digits.length >= 6 && digits.length <= 15, 'a valid mobile number'],
       [chips, !!form.elements.interest.value, 'what brings you here'],
+      [form.elements.message, !!form.elements.message.value.trim(), 'a short message'],
     ];
     checks.forEach(([el, ok]) => el.setAttribute('aria-invalid', String(!ok)));
     const bad = checks.filter(c => !c[1]);
