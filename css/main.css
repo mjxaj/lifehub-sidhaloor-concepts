@@ -915,3 +915,17 @@
 .pnews h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.2rem, 1rem + .9vw, 1.7rem); line-height: 1.25; color: #fff; }
 .pnews__who { margin: 0; color: var(--ink-2); font-size: .95rem; }
 @media (min-width: 52rem) { .pnews { grid-template-columns: 1.1fr 1fr; } .pnews__photos img { aspect-ratio: auto; min-height: 20rem; } }
+
+/* news pop-up: one photo at a time, sliding automatically */
+.news__photos { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 3.6; }
+.news__track { display: flex; width: 200%; height: 100%; animation: newsSlide 9s cubic-bezier(.7, 0, .2, 1) infinite; }
+.news__track img { flex: 0 0 50%; width: 50%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: 50% 62%; }
+.news__track img + img { object-position: 50% 30%; }
+@keyframes newsSlide { 0%, 42% { transform: translateX(0); } 50%, 92% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+.news__dots { position: absolute; left: 50%; bottom: .7rem; translate: -50% 0; display: flex; gap: .4rem; }
+.news__dots i { width: .45rem; height: .45rem; border-radius: 50%; background: #fff; opacity: .45; animation: newsDot 9s infinite; }
+.news__dots i + i { animation-delay: -4.5s; }
+@keyframes newsDot { 0%, 46% { opacity: 1; } 50%, 96% { opacity: .4; } 100% { opacity: 1; } }
+@media (min-width: 52rem) { .news__photos { aspect-ratio: auto; min-height: 26rem; } .news__track { position: absolute; inset: 0; } }
+.news__link { color: var(--sun); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.news__link:hover, .news__link:focus-visible { color: #fff; }

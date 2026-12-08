@@ -76,7 +76,7 @@
     news.querySelectorAll('.news__x, .news__close').forEach(b => b.addEventListener('click', shut));
     news.addEventListener('click', e => { if (e.target === news) shut(); });
     news.addEventListener('close', () => { try { sessionStorage.setItem('lh-news', '1'); } catch (e) {} });
-    if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 2600);
+    if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 700);
   }
 
   if (pop && typeof pop.showModal === 'function') {
