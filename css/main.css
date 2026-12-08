@@ -875,3 +875,6 @@
 /* paradigm cards -> wheel: close the gap */
 .paradigm { padding-bottom: .75rem; }
 .wheel { padding-top: 1.5rem; }
+/* stats -> Scientific Advancements: close the gap */
+.story { padding-bottom: .75rem; }
+.science { padding-top: 1.75rem; }
