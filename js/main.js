@@ -74,7 +74,16 @@
     const shut = () => { if (news.open) news.close(); };
     news.querySelectorAll('.news__x, .news__close').forEach(b => b.addEventListener('click', shut));
     news.addEventListener('click', e => { if (e.target === news) shut(); });
-    setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 700);
+    /* wait for the hero's opening animation to finish, then let it settle for a moment */
+    const root = document.documentElement;
+    let shown = false;
+    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 900); };
+    if (root.dataset.entry === 'done') show();
+    else {
+      const mo = new MutationObserver(() => { if (root.dataset.entry === 'done') { mo.disconnect(); show(); } });
+      mo.observe(root, { attributes: true, attributeFilter: ['data-entry'] });
+      setTimeout(show, 6000);
+    }
   }
 
   if (pop && typeof pop.showModal === 'function') {
