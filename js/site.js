@@ -275,9 +275,7 @@
       $('.form__done', form).hidden = false;
     };
     const fallback = () => {
-      const body = ['name', 'email', 'country_code', 'phone', 'interest', 'message'].map(k => `${k.replace('_', ' ')}: ${data.get(k) || ''}`).join('\n');
       err.hidden = false;
-      err.querySelector('a').href = `mailto:enquiries@lifehubglobal.com?subject=${encodeURIComponent('LifeHub Sidhaloor enquiry')}&body=${encodeURIComponent(body)}`;
     };
     form.classList.add('is-sending'); err.hidden = true;
     data.set('company', data.get('lh_hp') || ''); data.delete('lh_hp'); /* spam trap, under a name browsers do not autofill */
