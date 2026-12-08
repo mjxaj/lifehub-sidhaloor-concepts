@@ -778,3 +778,18 @@
   .life { padding-bottom: 24vh; }
   .life::after { height: 46vh; }
 }
+
+/* phones: every card group swipes sideways, the same way as the Advancements cards */
+@media (max-width: 40rem) {
+  .trio, .why__grid, .stages, .places, .lhri__vm, .pcards {
+    grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 82%; align-items: stretch;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    padding-bottom: .6rem; width: auto; }
+  .trio::-webkit-scrollbar, .why__grid::-webkit-scrollbar, .stages::-webkit-scrollbar,
+  .places::-webkit-scrollbar, .lhri__vm::-webkit-scrollbar, .pcards::-webkit-scrollbar { display: none; }
+  .trio > *, .why__grid > *, .stages > *, .places > *, .lhri__vm > *, .pcards > * { scroll-snap-align: start; min-width: 0; }
+  .places .pl { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .places .pl__img { order: 0 !important; aspect-ratio: 16 / 10; min-height: 0; }
+  .pcards .pcard { grid-template-columns: 1fr; align-content: start; }
+}
