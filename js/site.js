@@ -245,7 +245,7 @@
   if (window.LifeHubCraftsmen) LifeHubCraftsmen.mount($('#team'), { imgBase: 'assets/team/', ext: '.webp' });
 
   /* ---------------- form (Netlify Forms, with an email fallback) ---------------- */
-  const SHEET_URL = ''; /* paste the Apps Script web-app address here */
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz9p0snQx_EU8bVQQm7OkkweAdNirsUgbGQDeIxyqQ1S9-gDaHlCX0RkaXeo_-JxFA/exec'; /* paste the Apps Script web-app address here */
   const form = $('.form');
   const err = $('.form__err', form);
   form.addEventListener('submit', e => {
