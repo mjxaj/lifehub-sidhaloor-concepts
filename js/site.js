@@ -245,6 +245,7 @@
   if (window.LifeHubCraftsmen) LifeHubCraftsmen.mount($('#team'), { imgBase: 'assets/team/', ext: '.webp' });
 
   /* ---------------- form (Netlify Forms, with an email fallback) ---------------- */
+  const SHEET_URL = ''; /* paste the Apps Script web-app address here */
   const form = $('.form');
   const err = $('.form__err', form);
   form.addEventListener('submit', e => {
@@ -279,8 +280,12 @@
       err.querySelector('a').href = `mailto:enquiries@lifehubglobal.com?subject=${encodeURIComponent('LifeHub Sidhaloor enquiry')}&body=${encodeURIComponent(body)}`;
     };
     form.classList.add('is-sending'); err.hidden = true;
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
-      .then(r => { if (!r.ok) throw new Error(r.status); done(); })
+    const body = new URLSearchParams(data).toString();
+    /* Google Sheet (Apps Script web app) when its address is set; otherwise Netlify Forms */
+    const send = SHEET_URL
+      ? fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(() => done())
+      : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(r => { if (!r.ok) throw new Error(r.status); done(); });
+    send
       .catch(fallback)
       .finally(() => form.classList.remove('is-sending'));
   });
