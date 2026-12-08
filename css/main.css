@@ -930,3 +930,6 @@
 .news__link { color: var(--sun); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .news__link:hover, .news__link:focus-visible { color: #fff; }
 @media (min-width: 56rem) { .why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* "Driving Science-led Lifestyle" now closes the science section */
+.science .why { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.story { padding-bottom: var(--section-y); }
