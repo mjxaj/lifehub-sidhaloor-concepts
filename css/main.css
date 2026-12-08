@@ -857,3 +857,10 @@
 .lhri { padding-bottom: 2.5rem; }
 .life { padding-bottom: 5vh; }
 @media (max-width: 40rem) { .life { padding-bottom: 10vh; } }
+/* science background: no visible edge — fade out on every side */
+.science__bg img {
+  -webkit-mask-image: radial-gradient(65% 60% at 70% 45%, #000 0%, #0008 45%, transparent 78%), linear-gradient(180deg, transparent 0, #000 30%, #000 70%, transparent 100%), linear-gradient(90deg, transparent 0, #000 30%);
+  -webkit-mask-composite: source-in;
+          mask-image: radial-gradient(65% 60% at 70% 45%, #000 0%, #0008 45%, transparent 78%), linear-gradient(180deg, transparent 0, #000 30%, #000 70%, transparent 100%), linear-gradient(90deg, transparent 0, #000 30%);
+          mask-composite: intersect;
+}
