@@ -759,3 +759,7 @@
             mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent); }
   .storybox__bg { top: -4%; left: -6%; width: 112%; height: 104%; }
 }
+
+/* the sustainability section was removed; keep only the night-to-morning band */
+.green--dawn { padding-top: 46vh; padding-bottom: 6vh; min-height: 0;
+  background: linear-gradient(180deg, #04050b 0, #0d1024 14%, #3a2347 36%, #b45a5a 56%, #f0a46e 72%, #f6d3a4 86%, #f4efe3 100%); }
