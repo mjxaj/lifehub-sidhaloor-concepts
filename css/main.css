@@ -979,3 +979,16 @@
 /* operating-target box and rental/Ecotel row now sit in the Sidhaloor section, after the four places */
 .place .maths { margin-top: clamp(1rem, 1.8vw, 1.4rem); }
 .eco .group { margin-top: 0; }
+
+/* announcements: three photos */
+.news__track { width: 300%; animation: newsSlide3 13.5s cubic-bezier(.7, 0, .2, 1) infinite; }
+.news__track img { flex: 0 0 33.3334%; width: 33.3334%; }
+.news__track img:nth-child(3) { object-position: 50% 40%; }
+@keyframes newsSlide3 { 0%, 27% { transform: translateX(0); } 33.3%, 60.3% { transform: translateX(-33.3334%); } 66.6%, 93.6% { transform: translateX(-66.6667%); } 100% { transform: translateX(0); } }
+.news__dots i { animation: newsDot3 13.5s infinite; }
+.news__dots i + i { animation-delay: -9s; }
+.news__dots i + i + i { animation-delay: -4.5s; }
+@keyframes newsDot3 { 0%, 30% { opacity: 1; } 33.3%, 97% { opacity: .4; } 100% { opacity: 1; } }
+.pnews__photos { grid-template-columns: 1fr 1fr 1.5fr; }
+.pnews__photos img:nth-child(3) { object-position: 50% 40%; }
+@media (min-width: 52rem) { .pnews { grid-template-columns: 1.35fr 1fr; } }
