@@ -864,3 +864,11 @@
           mask-image: radial-gradient(65% 60% at 70% 45%, #000 0%, #0008 45%, transparent 78%), linear-gradient(180deg, transparent 0, #000 30%, #000 70%, transparent 100%), linear-gradient(90deg, transparent 0, #000 30%);
           mask-composite: intersect;
 }
+/* phones: the four "new paradigm" cards swipe sideways too */
+@media (max-width: 40rem) {
+  .stand { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; align-items: stretch;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); padding-block: .9rem .6rem; }
+  .stand::-webkit-scrollbar { display: none; }
+  .stand li { scroll-snap-align: start; min-width: 0; }
+}
