@@ -77,12 +77,12 @@
     /* wait for the hero's opening animation to finish, then let it settle for a moment */
     const root = document.documentElement;
     let shown = false;
-    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 900); };
+    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 2400); };
     if (root.dataset.entry === 'done') show();
     else {
       const mo = new MutationObserver(() => { if (root.dataset.entry === 'done') { mo.disconnect(); show(); } });
       mo.observe(root, { attributes: true, attributeFilter: ['data-entry'] });
-      setTimeout(show, 6000);
+      setTimeout(show, 8000);
     }
   }
 
