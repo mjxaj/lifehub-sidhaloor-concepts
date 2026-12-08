@@ -948,3 +948,30 @@
 /* the sunrise line is gone: a short, quiet fade from the night dial into the cream section */
 .green--dawn { padding: 0; height: 9rem; min-height: 0; background: linear-gradient(180deg, rgb(13,16,36) 0.0%, rgb(13,16,36) 2.5%, rgb(14,17,38) 5.0%, rgb(15,18,40) 7.5%, rgb(16,19,43) 10.0%, rgb(17,21,47) 12.5%, rgb(19,23,52) 15.0%, rgb(21,26,57) 17.5%, rgb(23,29,63) 20.0%, rgb(26,32,70) 22.5%, rgb(30,36,77) 25.0%, rgb(35,41,83) 27.5%, rgb(41,47,90) 30.0%, rgb(48,53,98) 32.5%, rgb(56,59,105) 35.0%, rgb(64,66,114) 37.5%, rgb(73,74,123) 40.0%, rgb(83,83,131) 42.5%, rgb(95,92,139) 45.0%, rgb(107,102,147) 47.5%, rgb(119,113,154) 50.0%, rgb(131,124,161) 52.5%, rgb(144,136,168) 55.0%, rgb(158,147,175) 57.5%, rgb(170,159,181) 60.0%, rgb(181,169,187) 62.5%, rgb(192,179,192) 65.0%, rgb(201,188,196) 67.5%, rgb(210,196,201) 70.0%, rgb(217,204,205) 72.5%, rgb(223,210,208) 75.0%, rgb(228,216,212) 77.5%, rgb(231,221,215) 80.0%, rgb(234,225,217) 82.5%, rgb(237,228,220) 85.0%, rgb(239,231,222) 87.5%, rgb(240,234,224) 90.0%, rgb(242,236,225) 92.5%, rgb(243,238,226) 95.0%, rgb(244,239,227) 97.5%, rgb(244,239,227) 100.0%); }
 .green--dawn::before { display: none; }
+
+/* enquiry sent: the LifeHub bird flies in, settles, and the thank-you follows */
+.contact--visit .form__done { text-align: center; padding: 1.5rem .5rem 2rem; display: grid; justify-items: center; gap: .6rem; overflow: hidden; }
+.contact--visit .form__done[hidden] { display: none; }
+.thanks__sky { position: relative; width: 100%; height: 10.5rem; }
+.thanks__bird { position: absolute; left: 50%; top: 50%; width: 7rem; height: 7rem; margin: -3.5rem 0 0 -3.5rem; object-fit: contain; filter: drop-shadow(0 10px 26px #e4548466);
+  animation: birdFly 2.6s cubic-bezier(.3, .7, .25, 1) both, birdHover 3.2s ease-in-out 2.6s infinite; }
+@keyframes birdFly {
+  0%   { transform: translate(-190%, 70%) rotate(-24deg) scale(.45); opacity: 0; }
+  18%  { opacity: 1; }
+  38%  { transform: translate(-70%, -42%) rotate(-12deg) scale(.8); }
+  62%  { transform: translate(55%, -30%) rotate(10deg) scale(.95); }
+  82%  { transform: translate(12%, 10%) rotate(4deg) scale(1.04); }
+  100% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+}
+@keyframes birdHover { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(-2deg); } }
+.thanks__sky i { position: absolute; left: 50%; top: 50%; width: .4rem; height: .4rem; border-radius: 50%; background: var(--grad-line); opacity: 0; animation: birdSpark 1.4s ease-out 2.3s both; }
+.thanks__sky i:nth-child(2) { --dx: -4.6rem; --dy: -2.6rem; }
+.thanks__sky i:nth-child(3) { --dx: 4.8rem; --dy: -2.2rem; animation-delay: 2.4s; }
+.thanks__sky i:nth-child(4) { --dx: -3.6rem; --dy: 2.8rem; animation-delay: 2.45s; }
+.thanks__sky i:nth-child(5) { --dx: 3.9rem; --dy: 3rem; animation-delay: 2.5s; }
+.thanks__sky i:nth-child(6) { --dx: 0rem; --dy: -4.4rem; animation-delay: 2.35s; }
+@keyframes birdSpark { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
+.thanks__t { margin: 0; font-size: 2.2rem; animation: thanksIn .9s var(--ease) 2.2s both; }
+.thanks__d { margin: 0; max-width: 26rem; color: var(--ink-2); line-height: 1.55; animation: thanksIn .9s var(--ease) 2.5s both; }
+@keyframes thanksIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .thanks__bird, .thanks__sky i, .thanks__t, .thanks__d { animation: none; } .thanks__sky i { display: none; } }
