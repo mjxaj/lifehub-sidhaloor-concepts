@@ -40,7 +40,7 @@ html.lenis, html.lenis body { height: auto; }
 html, body { overflow-x: clip; max-width: 100%; }
 body { margin: 0; color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 button { font: inherit; }
 ::selection { background: #e4548455; }
