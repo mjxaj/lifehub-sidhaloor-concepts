@@ -280,6 +280,7 @@
       err.querySelector('a').href = `mailto:enquiries@lifehubglobal.com?subject=${encodeURIComponent('LifeHub Sidhaloor enquiry')}&body=${encodeURIComponent(body)}`;
     };
     form.classList.add('is-sending'); err.hidden = true;
+    data.set('company', data.get('lh_hp') || ''); data.delete('lh_hp'); /* spam trap, under a name browsers do not autofill */
     const body = new URLSearchParams(data).toString();
     /* Google Sheet (Apps Script web app) when its address is set; otherwise Netlify Forms */
     const send = SHEET_URL
