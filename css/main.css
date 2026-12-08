@@ -821,3 +821,6 @@
 .contact--visit .chips span { padding: .7rem .85rem; }
 .contact--visit .chips input:checked + span { border-color: transparent; background: linear-gradient(#0b0d12, #0b0d12) padding-box, var(--grad-line) border-box; }
 .contact--visit .form__done { text-align: left; padding: .5rem 0; }
+/* day dial: keep the subject of tall photos inside the half-circle */
+.dial__photos img[src*="forest"] { object-position: 50% 74%; }
+.dial__photos img[src*="chakra"] { object-position: 50% 36%; }
