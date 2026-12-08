@@ -282,7 +282,7 @@ html[data-entry="done"] .hero__cue { opacity: 1; }
 /* LifeHub bird cursor (desktop / mouse only) */
 @media (hover: hover) and (pointer: fine) {
   html, body { cursor: url("../assets/brand/cursor-bird.png") 2 15, auto; }
-  a, button, [role="button"], label, summary, select, .tile, .wseg, .pin, .dial__sun, .months button, .chips span, .range__in, .cm-p, .adv__card {
+  a, button, [role="button"], label, summary, select, .wseg, .pin, .dial__sun, .months button, .chips span, .range__in, .cm-p, .adv__card {
     cursor: url("../assets/brand/cursor-bird-hover.png") 2 18, pointer; }
   input[type="text"], input[type="email"], input[type="tel"], input:not([type]), textarea { cursor: text; }
 }

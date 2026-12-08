@@ -108,7 +108,7 @@
     });
   }
 
-  /* ---------------- photo mosaic: pop in, then a lightbox ---------------- */
+  /* ---------------- photo mosaic: pop in (hover only, no click-to-open) ---------------- */
   const grid = $('[data-gallery]');
   if (grid) {
     const tiles = $$('.tile', grid);
@@ -120,35 +120,6 @@
     order();
     onView(grid, () => grid.classList.add('is-in'), '0px 0px -18% 0px');
 
-    const lb = $('.lightbox'), lbImg = $('.lightbox__fig img'), lbCap = $('.lightbox__fig figcaption');
-    let cur = 0, lastFocus = null;
-    const show = i => {
-      cur = (i + tiles.length) % tiles.length;
-      const im = $('img', tiles[cur]);
-      lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
-      lbCap.textContent = $('figcaption', tiles[cur]).textContent;
-      lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
-    };
-    const open = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; lenis() && lenis().stop(); $('.lightbox__x').focus(); };
-    const close = () => { lb.hidden = true; lenis() && lenis().start(); lastFocus && lastFocus.focus({ preventScroll: true }); };
-    tiles.forEach((t, i) => {
-      t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-label', 'Open photo: ' + $('figcaption', t).textContent);
-      t.addEventListener('click', () => open(i));
-      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
-    });
-    $('.lightbox__x').addEventListener('click', close);
-    $('.lightbox__nav--p').addEventListener('click', () => show(cur - 1));
-    $('.lightbox__nav--n').addEventListener('click', () => show(cur + 1));
-    lb.addEventListener('click', e => { if (e.target === lb) close(); });
-    addEventListener('keydown', e => {
-      if (lb.hidden) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(cur - 1);
-      if (e.key === 'ArrowRight') show(cur + 1);
-    });
-    let sx = null;
-    lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
   }
 
   /* ---------------- 24-hour sun-dial (the brochure's daily routine) ---------------- */

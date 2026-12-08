@@ -284,7 +284,7 @@
   .mosaic__lead { grid-area: lead; align-content: center; padding: 0 clamp(1rem, 3vw, 3rem) 0 0; }
   .t-fam { grid-area: fam; } .t-farm { grid-area: farm; } .t-doc { grid-area: doc; } .t-lab { grid-area: lab; } .t-green { grid-area: green; } .t-walk { grid-area: walk; }
 }
-.tile { margin: 0; position: relative; border-radius: 20px; overflow: hidden; cursor: zoom-in; isolation: isolate; box-shadow: 0 30px 60px -40px #000;
+.tile { margin: 0; position: relative; border-radius: 20px; overflow: hidden; cursor: default; isolation: isolate; box-shadow: 0 30px 60px -40px #000;
   opacity: 0; transform: translateY(30px) scale(.9); filter: blur(6px);
   transition: opacity .9s var(--ease-entry) var(--td, 0s), transform 1.1s var(--ease-pop) var(--td, 0s), filter .9s var(--ease-entry) var(--td, 0s); }
 .mosaic.is-in .tile { opacity: 1; transform: none; filter: none; }
