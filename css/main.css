@@ -94,7 +94,7 @@
 .trio .more { margin-top: .3rem; }
 
 /* why LifeHub */
-.why { width: 100%; margin-top: clamp(4rem, 8vw, 6rem); text-align: left; display: grid; gap: clamp(1.4rem, 3vw, 2.2rem); }
+.why { width: 100%; margin-top: clamp(2.2rem, 4.5vw, 3.5rem); text-align: left; display: grid; gap: clamp(1.4rem, 3vw, 2.2rem); }
 .why__head { display: grid; max-width: 46rem; }
 .why__head .eyebrow { margin-bottom: .7rem; }
 .why__grid { display: grid; gap: 1rem clamp(1.5rem, 3vw, 2.6rem); }
@@ -140,7 +140,7 @@
 .gaps span { color: var(--ink-3); font-size: .85rem; line-height: 1.45; }
 
 /* advancements: four square cards; number + title on the photo, the detail rises on hover */
-.adv { margin-top: clamp(4.5rem, 9vw, 7rem); }
+.adv { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .adv__head { display: grid; gap: 1.2rem 3rem; align-items: end; margin-bottom: clamp(1.8rem, 3vw, 2.6rem); }
 @media (min-width: 62rem) { .adv__head { grid-template-columns: 1fr 1fr; } }
 .adv__head .eyebrow { margin-bottom: .7rem; }
@@ -173,7 +173,7 @@
 }
 
 /* wellness & preventive care: one screen */
-.well { display: grid; gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(4.5rem, 9vw, 7rem); align-items: center; }
+.well { display: grid; gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: center; }
 @media (min-width: 62rem) { .well { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
 .well__copy { display: grid; gap: 1.1rem; justify-items: start; }
 .well__copy .eyebrow { margin-bottom: -.2rem; }
@@ -603,7 +603,7 @@
 .stay__btns { display: flex; flex-wrap: wrap; gap: .6rem; }
 @media (max-width: 33.99rem) { .stay { grid-template-columns: 1fr; } .stay__img { min-height: 0; aspect-ratio: 4 / 3; } }
 /* group structure */
-.group { margin-top: clamp(4.5rem, 9vw, 7rem); display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.group { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: clamp(2rem, 4vw, 3rem); }
 .group__top { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 62rem) { .group__top { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } }
 .group__copy { display: grid; gap: 1rem; }
@@ -783,8 +783,8 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .lead-s__crest { display: none; }
 @media (max-width: 40rem) {
-  .life { padding-bottom: 24vh; }
-  .life::after { height: 46vh; }
+  .life { padding-bottom: 10vh; }
+  .life::after { height: 36vh; }
 }
 
 /* phones: every card group swipes sideways, the same way as the Advancements cards */
@@ -855,3 +855,5 @@
 /* Sidhaloor -> Institute: no empty stretch between the two */
 .lhri { padding-top: 2.5rem; }
 .lhri { padding-bottom: 2.5rem; }
+.life { padding-bottom: 5vh; }
+@media (max-width: 40rem) { .life { padding-bottom: 10vh; } }

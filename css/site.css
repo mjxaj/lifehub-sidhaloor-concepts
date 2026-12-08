@@ -29,7 +29,7 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --maxw: 80rem;
   --nav-h: 5.25rem;
-  --section-y: clamp(5rem, 12vh, 9rem);
+  --section-y: clamp(2.5rem, 6vh, 4.5rem);
   --r: 14px;
 }
 *, *::before, *::after { box-sizing: border-box; }
