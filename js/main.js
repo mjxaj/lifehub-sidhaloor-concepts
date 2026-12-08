@@ -68,15 +68,13 @@
 
   /* ---------------- "Read more" pop-ups ---------------- */
   const pop = $('.pop');
-  /* ---------------- news pop-up: opens once per visit, closes with the X, the button, Esc or a click outside ---------------- */
+  /* ---------------- news pop-up: opens every time the page loads, closes with the X, the button, Esc or a click outside ---------------- */
   const news = document.querySelector('.news');
   if (news && typeof news.showModal === 'function') {
-    let seen = false; try { seen = sessionStorage.getItem('lh-news') === '1'; } catch (e) {}
-    const shut = () => { try { sessionStorage.setItem('lh-news', '1'); } catch (e) {} if (news.open) news.close(); };
+    const shut = () => { if (news.open) news.close(); };
     news.querySelectorAll('.news__x, .news__close').forEach(b => b.addEventListener('click', shut));
     news.addEventListener('click', e => { if (e.target === news) shut(); });
-    news.addEventListener('close', () => { try { sessionStorage.setItem('lh-news', '1'); } catch (e) {} });
-    if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 700);
+    setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 700);
   }
 
   if (pop && typeof pop.showModal === 'function') {
