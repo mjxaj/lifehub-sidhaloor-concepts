@@ -74,15 +74,16 @@
     const shut = () => { if (news.open) news.close(); };
     news.querySelectorAll('.news__x, .news__close').forEach(b => b.addEventListener('click', shut));
     news.addEventListener('click', e => { if (e.target === news) shut(); });
-    /* wait for the hero's opening animation to finish, then let it settle for a moment */
+    /* open soon after the hero's opening animation has started; the pop-up itself eases in slowly (CSS) */
     const root = document.documentElement;
     let shown = false;
-    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 2400); };
-    if (root.dataset.entry === 'done') show();
+    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 1300); };
+    const started = () => root.dataset.entry === 'run' || root.dataset.entry === 'done';
+    if (started()) show();
     else {
-      const mo = new MutationObserver(() => { if (root.dataset.entry === 'done') { mo.disconnect(); show(); } });
+      const mo = new MutationObserver(() => { if (started()) { mo.disconnect(); show(); } });
       mo.observe(root, { attributes: true, attributeFilter: ['data-entry'] });
-      setTimeout(show, 8000);
+      setTimeout(show, 4000);
     }
   }
 

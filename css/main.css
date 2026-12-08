@@ -935,3 +935,9 @@
 .story { padding-bottom: var(--section-y); }
 /* org chart -> Craftsmen: shorter hand-over */
 .lead-s { --cover: 7rem; padding-top: calc(var(--cover) + 1.5rem); }
+/* news pop-up eases in slowly */
+.news[open] { animation: newsIn 1.7s cubic-bezier(.22, .8, .24, 1) both; }
+.news[open]::backdrop { animation: newsVeil 1.6s ease both; }
+@keyframes newsIn { from { opacity: 0; transform: translateY(26px) scale(.965); } to { opacity: 1; transform: none; } }
+@keyframes newsVeil { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .news[open], .news[open]::backdrop { animation-duration: .01s; } }
