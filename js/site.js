@@ -283,12 +283,18 @@
     data.set('company', data.get('lh_hp') || ''); data.delete('lh_hp'); /* spam trap, under a name browsers do not autofill */
     const body = new URLSearchParams(data).toString();
     /* Google Sheet (Apps Script web app) when its address is set; otherwise Netlify Forms */
-    const send = SHEET_URL
-      ? fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(() => done())
-      : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(r => { if (!r.ok) throw new Error(r.status); done(); });
-    send
-      .catch(fallback)
-      .finally(() => form.classList.remove('is-sending'));
+    const undo = () => { [...form.children].forEach(c => { c.style.display = ''; }); $('.form__done', form).hidden = true; };
+    let send;
+    if (SHEET_URL) {
+      /* show the thank-you at once; the sheet is written in the background (Google takes a few seconds to answer) */
+      done();
+      send = fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .catch(() => { undo(); fallback(); });
+    } else {
+      send = fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .then(r => { if (!r.ok) throw new Error(r.status); done(); }).catch(fallback);
+    }
+    send.finally(() => form.classList.remove('is-sending'));
   });
   form.addEventListener('input', e => { const t = e.target.type === 'radio' ? e.target.closest('.chips') : e.target; if (t.getAttribute('aria-invalid') === 'true') t.setAttribute('aria-invalid', 'false'); });
 })();

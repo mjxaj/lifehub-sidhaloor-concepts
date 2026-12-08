@@ -975,3 +975,4 @@
 .thanks__d { margin: 0; max-width: 26rem; color: var(--ink-2); line-height: 1.55; animation: thanksIn .9s var(--ease) 2.5s both; }
 @keyframes thanksIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .thanks__bird, .thanks__sky i, .thanks__t, .thanks__d { animation: none; } .thanks__sky i { display: none; } }
+.form__hp { display: none !important; }
