@@ -836,3 +836,18 @@
 @media (max-width: 40rem) {
   .trio, .why__grid, .stages, .places, .lhri__vm, .pcards, .gaps, .adv__row { padding-top: .9rem; }
 }
+
+/* enquiry form: full form with required marks, inside the closing section */
+@media (min-width: 60rem) { .contact--visit .contact__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); } }
+.contact--visit .chips { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.contact--visit .chips span::before { display: block; }
+.contact--visit .chips input:checked + span { border-color: var(--sun); background: #f3b8621a; }
+.req { font-style: normal; color: #ff8fa6; margin-left: .15rem; }
+.form__note { margin: 0 0 -.3rem; font-size: .78rem; color: var(--ink-3); }
+.form__miss { margin: 0; font-size: .88rem; color: #ffb3c4; }
+.form__miss[hidden] { display: none; }
+.field textarea[aria-invalid="true"], .phone select[aria-invalid="true"] { border-color: var(--g-5); }
+.chips[aria-invalid="true"] span { border-color: #e4548499; }
+.phone { grid-template-columns: minmax(0, 12.5rem) 1fr; }
+.phone select { text-overflow: ellipsis; }
+@media (max-width: 30rem) { .phone { grid-template-columns: 1fr; } }

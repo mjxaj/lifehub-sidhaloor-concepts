@@ -249,10 +249,24 @@
   const err = $('.form__err', form);
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const name = form.elements.name, email = form.elements.email;
-    const okName = !!name.value.trim(), okMail = /\S+@\S+\.\S+/.test(email.value);
-    name.setAttribute('aria-invalid', String(!okName)); email.setAttribute('aria-invalid', String(!okMail));
-    if (!okName || !okMail) { (okName ? email : name).focus(); return; }
+    const name = form.elements.name, email = form.elements.email, phone = form.elements.phone;
+    const chips = $('.chips', form), miss = $('.form__miss', form);
+    const digits = phone.value.replace(/\D/g, '');
+    const checks = [
+      [name, !!name.value.trim(), 'your name'],
+      [email, /^\S+@\S+\.\S+$/.test(email.value.trim()), 'a valid email address'],
+      [phone, digits.length >= 6 && digits.length <= 15, 'a valid mobile number'],
+      [chips, !!form.elements.interest.value, 'what brings you here'],
+    ];
+    checks.forEach(([el, ok]) => el.setAttribute('aria-invalid', String(!ok)));
+    const bad = checks.filter(c => !c[1]);
+    if (bad.length) {
+      miss.textContent = 'Please add ' + bad.map(c => c[2]).join(', ').replace(/, ([^,]*)$/, bad.length > 1 ? ' and $1' : ', $1') + '.';
+      miss.hidden = false;
+      const first = bad[0][0]; (first === chips ? $('input', chips) : first).focus();
+      return;
+    }
+    miss.hidden = true;
     const data = new FormData(form);
     const done = () => {
       [...form.children].forEach(c => { if (!c.classList.contains('form__done')) c.style.display = 'none'; });
@@ -269,5 +283,5 @@
       .catch(fallback)
       .finally(() => form.classList.remove('is-sending'));
   });
-  form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
+  form.addEventListener('input', e => { const t = e.target.type === 'radio' ? e.target.closest('.chips') : e.target; if (t.getAttribute('aria-invalid') === 'true') t.setAttribute('aria-invalid', 'false'); });
 })();
