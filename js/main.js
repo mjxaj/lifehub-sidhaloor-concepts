@@ -129,7 +129,7 @@
     { h: 9, t: '9:00 am – 12:30 pm', s: 'Work', what: 'Work time', d: 'Work time, with an 11:00 am stretch break and an unsweetened cucumber, lime and mint cooler.', img: 'desk', lbl: '9 am' },
     { h: 13, t: '1:00 pm', s: 'Lunch', what: 'Lunch at home or with neighbours', d: 'Lunch at home or with neighbours: seasonal vegetables, dal, millet roti and a choice of fish, paneer or tofu.', img: 'chef', lbl: '1 pm' },
     { h: 13.5, t: '1:30 – 2:00 pm', s: 'Nap', what: 'Power nap or quiet time', d: 'Power nap or quiet time.', img: 'swing' },
-    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'Afternoon work', d: 'Afternoon work. A protein shake or creatine is available if included in your nutrition plan.', img: 'desk' },
+    { h: 14, t: '2:00 – 5:00 pm', s: 'Work', what: 'Afternoon work', d: 'Afternoon work. A protein shake or creatine is available if included in your nutrition plan.', img: 'planter' },
     { h: 17.5, t: '5:30 pm', s: 'Trainer', what: 'Join your trainer', d: 'Join your trainer for badminton, a gym workout, aqua Zumba or a relaxed walk.', img: 'coach', lbl: '5:30' },
     { h: 18.5, t: '6:30 – 7:30 pm', s: 'Unwind', what: 'Unwind with an optional foot massage', d: 'Unwind with an optional foot massage, followed by dinner at 7:00 pm.', img: 'forest' },
     { h: 19.5, t: '7:30 – 8:30 pm', s: 'Meditation', what: 'Guided meditation', d: 'Guided meditation, breathing practice or quiet reflection.', img: 'chakra', lbl: '7:30' },
