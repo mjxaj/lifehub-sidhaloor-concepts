@@ -244,13 +244,13 @@
 .wheel__vis { position: relative; width: min(100%, 600px); aspect-ratio: 1; justify-self: center; }
 .wheel__svg { width: 100%; height: 100%; overflow: visible; }
 .wseg { cursor: pointer; outline: none; }
-.wseg path { fill: #ffffff0d; stroke: #0b1020; stroke-width: 3; transition: fill .6s var(--ease), transform .6s var(--ease-pop); }
+.wseg path { fill: #ffffff0d; stroke: url(#wseg-line); stroke-width: 0; stroke-linejoin: round; transition: fill .6s var(--ease), transform .6s var(--ease-pop), stroke-width .35s var(--ease); }
 .wseg text { font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; fill: var(--ink-2); text-anchor: middle; dominant-baseline: middle; pointer-events: none; transition: fill .5s; }
 .wseg .wseg__i { font-size: 20px; font-weight: 400; font-family: var(--font-display); }
-.wseg:hover path { fill: #ffffff1c; }
+.wseg:hover path { fill: #ffffff1c; stroke-width: 2.5; }
 .wseg.is-on path { fill: var(--c); }
 .wseg.is-on text { fill: #fff; }
-.wseg:focus-visible path { stroke: var(--sun); }
+.wseg:focus-visible path { stroke-width: 2.5; }
 /* the hub pops open with the dimension you are on */
 .wheel__hub { --hc: #b424cc; position: absolute; inset: 33%; border-radius: 50%; display: grid; place-items: center; pointer-events: none; isolation: isolate;
   background: radial-gradient(circle at 40% 30%, #1d2440, #0d1124); box-shadow: 0 30px 60px -30px #000, inset 0 0 0 1px #ffffff1a; transition: box-shadow .6s; }

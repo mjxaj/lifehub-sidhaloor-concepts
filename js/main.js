@@ -341,7 +341,7 @@
     const hub = $('.wheel__hub'), hn = $('.wheel__hn'), ht = $('.wheel__ht'), hpop = $('.wheel__hubface--pop');
     const R0 = 104, R1 = 204, GAP = 1.2;
     const pol = (r, a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)];
-    wsvg.innerHTML = WHEEL.map((w, i) => {
+    wsvg.innerHTML = '<defs><linearGradient id="wseg-line" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c9ce4"/><stop offset=".3" stop-color="#b424cc"/><stop offset=".6" stop-color="#e45484"/><stop offset="1" stop-color="#fcc860"/></linearGradient></defs>' + WHEEL.map((w, i) => {
       const a0 = -90 - 22.5 + i * 45 + GAP, a1 = a0 + 45 - GAP * 2, am = (a0 + a1) / 2;
       const [x0, y0] = pol(R1, a0), [x1, y1] = pol(R1, a1), [x2, y2] = pol(R0, a1), [x3, y3] = pol(R0, a0);
       const [lx, ly] = pol((R0 + R1) / 2, am), [nx, ny] = pol(9, am);
