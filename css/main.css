@@ -445,7 +445,7 @@
 .pl h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.45rem, 1.1rem + .9vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em; }
 .pl p { margin: 0; color: var(--day-ink-2); font-size: .93rem; line-height: 1.55; }
 .pl--r2 .pl__img img { object-position: 50% 30%; }
-@media (min-width: 62rem) { .pl:nth-child(n+3) .pl__img { order: 2; } }
+@media (min-width: 62rem) { .pl:is(:nth-child(2), :nth-child(3)) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); } .pl:is(:nth-child(2), :nth-child(3)) .pl__img { order: 2; } }
 @media (min-width: 34rem) and (max-width: 61.99rem) { .pl:nth-child(even) .pl__img { order: 2; } }
 @media (max-width: 33.99rem) { .pl { grid-template-columns: 1fr; } .pl__img { aspect-ratio: 16 / 10; min-height: 0; } }
 
