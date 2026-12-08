@@ -615,53 +615,31 @@
 </section>
 
 <!-- ============ 8 · GET IN TOUCH ============ -->
-<section class="section contact" id="contact" data-sky="#140d10,#0a0708">
-  <div class="contact__bg" aria-hidden="true"><img decoding="async" src="assets/img/sunset.webp" alt="" loading="lazy"></div>
+<section class="section contact contact--visit" id="contact" data-sky="#0b0d12,#07080b">
+  <div class="contact__bg" aria-hidden="true"><img decoding="async" src="assets/img/lake.webp" alt="" loading="lazy"></div>
   <div class="container contact__inner">
     <div class="contact__head">
-      <h2 class="display contact__display" data-split="focus">Relive the life</h2>
-      <p class="lead" data-reveal>Ultimately, the dream of LifeHub is the freedom to make plans for the years ahead — to travel, to host family, to take up something new — and to come home to people who know you and can help you stay active enough to enjoy those plans.</p>
-      <a class="btn btn--glass" href="assets/LifeHub-Brochure.pdf" download="LifeHub-Sidhaloor-Brochure.pdf" data-reveal><span class="btn__dot"></span>Download the brochure <small>PDF · 5 MB</small></a>
+      <p class="eyebrow" data-reveal>Visit LifeHub Sidhaloor</p>
+      <h2 class="contact__title" data-reveal>Come and watch it <span class="contact__u">rise</span>.</h2>
+      <p class="lead" data-reveal>Book a site visit, ask about an Ecotel stay, or talk to us about a Wellness Home. We reply personally.</p>
     </div>
     <form class="form" name="enquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="company" data-reveal novalidate>
       <input type="hidden" name="form-name" value="enquiry">
       <p class="form__hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-      <div class="form__row">
-        <label class="field"><span>Your name</span><input name="name" autocomplete="name" placeholder="Full name" required></label>
-        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="name@email.com" required></label>
-      </div>
-      <div class="field field--phone">
-        <span id="phone-lbl">Phone <small>optional</small></span>
-        <div class="phone">
-          <label class="phone__cc"><span class="sr">Country code</span>
-            <select name="country_code" autocomplete="tel-country-code" aria-labelledby="phone-lbl">
-              <option value="+91">🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+971">🇦🇪 +971</option><option value="+44">🇬🇧 +44</option>
-              <option value="+65">🇸🇬 +65</option><option value="+61">🇦🇺 +61</option><option value="+966">🇸🇦 +966</option><option value="+974">🇶🇦 +974</option>
-              <option value="+968">🇴🇲 +968</option><option value="+965">🇰🇼 +965</option><option value="+973">🇧🇭 +973</option><option value="+49">🇩🇪 +49</option>
-              <option value="+33">🇫🇷 +33</option><option value="+41">🇨🇭 +41</option><option value="+31">🇳🇱 +31</option><option value="+353">🇮🇪 +353</option>
-              <option value="+39">🇮🇹 +39</option><option value="+34">🇪🇸 +34</option><option value="+81">🇯🇵 +81</option><option value="+86">🇨🇳 +86</option>
-              <option value="+852">🇭🇰 +852</option><option value="+60">🇲🇾 +60</option><option value="+66">🇹🇭 +66</option><option value="+94">🇱🇰 +94</option>
-              <option value="+977">🇳🇵 +977</option><option value="+880">🇧🇩 +880</option><option value="+27">🇿🇦 +27</option><option value="+254">🇰🇪 +254</option>
-              <option value="+64">🇳🇿 +64</option><option value="+55">🇧🇷 +55</option><option value="+52">🇲🇽 +52</option>
-            </select>
-          </label>
-          <input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" aria-labelledby="phone-lbl">
-        </div>
-      </div>
-      <fieldset class="chips"><legend>What brings you here</legend>
-        <label><input type="radio" name="interest" value="Private viewing"><span>A private viewing</span></label>
-        <label><input type="radio" name="interest" value="Stay at the Ecotel" data-intent-key="stay"><span>A stay at the Ecotel</span></label>
-        <label><input type="radio" name="interest" value="Wellness Home"><span>A Wellness Home</span></label>
-        <label><input type="radio" name="interest" value="Managed rental programme"><span>The managed rental programme</span></label>
-        <label><input type="radio" name="interest" value="Investment and partnership" data-intent-key="invest"><span>Investment &amp; partnership</span></label>
-        <label><input type="radio" name="interest" value="Research Institute"><span>The Research Institute</span></label>
+      <label class="field"><span>Your name</span><input name="name" autocomplete="name" placeholder="Full name" required></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label class="field"><span>Phone <small>optional</small></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 …"></label>
+      <fieldset class="chips"><legend>I'm interested in</legend>
+        <label><input type="radio" name="interest" value="A site visit" checked><span>A site visit</span></label>
+        <label><input type="radio" name="interest" value="An Ecotel stay" data-intent-key="stay"><span>An Ecotel stay</span></label>
+        <label><input type="radio" name="interest" value="A Wellness Home"><span>A Wellness Home</span></label>
+        <label><input type="radio" name="interest" value="Something else"><span>Something else</span></label>
       </fieldset>
-      <label class="field"><span>Anything we should know</span><textarea name="message" rows="3" placeholder="Your message"></textarea></label>
       <div class="form__foot">
-        <button class="btn btn--light" type="submit"><span class="btn__dot"></span>Send enquiry</button>
+        <button class="btn btn--light" type="submit"><span class="btn__dot"></span>Send</button>
         <p class="form__err" role="alert" hidden>Something went wrong. Please write to <a href="mailto:enquiries@lifehubglobal.com">enquiries@lifehubglobal.com</a>.</p>
       </div>
-      <div class="form__done" hidden><p class="accent">Thank you. We'll be in touch soon.</p></div>
+      <div class="form__done" hidden><p class="accent">Thank you. We'll be in touch shortly.</p></div>
     </form>
   </div>
   <footer class="footer container">

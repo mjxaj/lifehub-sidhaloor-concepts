@@ -804,3 +804,20 @@
 /* places: the "0X at Sidhaloor" label stays on one line, also in the small boxes */
 .pl__k { white-space: nowrap; }
 @media (min-width: 62rem) { .pl:is(:nth-child(2), :nth-child(3)) .pl__k { letter-spacing: .14em; } }
+
+/* closing section: "Come and watch it rise" — copy on the left, enquiry form on the right */
+.contact--visit { padding-top: clamp(6rem, 14vh, 10rem); }
+.contact--visit .contact__bg img { object-position: 50% 60%; filter: brightness(.58) saturate(.9); }
+.contact--visit .contact__bg::after { background: linear-gradient(180deg, #000 0%, #00000059 30%, #07080b80 75%, #07080b 100%); }
+.contact--visit .contact__inner { grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); justify-items: stretch; align-items: start; }
+@media (min-width: 60rem) { .contact--visit .contact__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); } }
+.contact--visit .contact__head { text-align: left; justify-items: start; max-width: 36rem; padding-top: 0; gap: 1rem; }
+.contact__title { margin: 0; max-width: 12ch; font-family: var(--font-display); font-weight: 300; font-size: clamp(2.8rem, 1.6rem + 4.4vw, 5.2rem); line-height: 1.02; letter-spacing: -.01em; color: #fff; }
+.contact__u { background: var(--grad-line) no-repeat 0 100% / 0% 2px; padding-bottom: .04em; transition: background-size 1.4s var(--ease) .35s; }
+.is-in .contact__u, .contact__title.is-in .contact__u { background-size: 100% 2px; }
+.contact--visit .form { width: 100%; gap: 1rem; padding: 1.8rem; border-radius: 1.2rem; background: #0b0d12cc; }
+.contact--visit .chips { grid-template-columns: 1fr 1fr; }
+.contact--visit .chips span::before { display: none; }
+.contact--visit .chips span { padding: .7rem .85rem; }
+.contact--visit .chips input:checked + span { border-color: transparent; background: linear-gradient(#0b0d12, #0b0d12) padding-box, var(--grad-line) border-box; }
+.contact--visit .form__done { text-align: left; padding: .5rem 0; }
