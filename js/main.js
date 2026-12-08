@@ -24,7 +24,7 @@
   const hv = $('.hero__video');
   if (hv && !RM && !(navigator.connection && navigator.connection.saveData)) {
     const V = 'assets/video/';
-    const pick = () => (Math.min(screen.width, innerWidth) * (devicePixelRatio || 1) > 1000 ? 'hero-720.mp4' : 'hero-480.mp4');
+    const pick = () => (Math.min(screen.width, innerWidth) >= 700 ? 'hero-720.mp4' : 'hero-480.mp4'); /* phones get the light file */
     const start = () => {
       hv.src = V + pick(); hv.preload = 'auto';
       hv.addEventListener('playing', () => hv.classList.add('is-on'), { once: true });
@@ -181,7 +181,7 @@
     const arcPt = (t, r = 270) => ({ x: 300 - r * Math.cos(Math.PI * t), y: 300 - r * Math.sin(Math.PI * t) });
     const DW = {"yoga":[480,800,1200,1600],"produce":[480,800,1200,1600],"desk":[480,800,1200],"chef":[480,800,1200,1600],"swing":[480,800,1200,1600],"planter":[480,800,1400],"coach":[480,800,1040],"forest":[480,1000],"chakra":[1100],"hall":[480,800,1200,1600],"home":[480,800,1040]};
     const dset = n => (DW[n] || []).map((w, k, a) => `assets/img/${n}${k < a.length - 1 ? '-' + w : ''}.webp ${w}w`).join(', ');
-    photos.innerHTML = DAY.map((d, i) => `<img data-i="${i}" src="assets/img/${d.img}.webp" srcset="${dset(d.img)}" sizes="(max-width: 40rem) 55vw, 58vw" alt="" decoding="async" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
+    photos.innerHTML = DAY.map((d, i) => `<img data-i="${i}" src="assets/img/${d.img}.webp" srcset="${dset(d.img)}" sizes="(max-width: 40rem) 55vw, 58vw" alt="" decoding="async" loading="lazy">`).join('');
     ticksG.innerHTML = DAY.map((d, i) => {
       const t = (d.h - H0) / SPAN, p = arcPt(t), q = arcPt(t, 296);
       return `<g data-i="${i}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"/>${d.lbl ? `<text x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${d.lbl}</text>` : ''}</g>`;

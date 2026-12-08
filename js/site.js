@@ -85,7 +85,7 @@
         heroImg.complete ? Promise.resolve() : new Promise(r => { heroImg.onload = r; heroImg.onerror = r; }),
         document.fonts ? document.fonts.ready : Promise.resolve()
       ]),
-      new Promise(r => setTimeout(r, 1800))
+      new Promise(r => setTimeout(r, 1000))
     ]);
     ready.then(() => setTimeout(startEntry, 120));
   }
