@@ -340,6 +340,12 @@
   if (wsvg) {
     const hub = $('.wheel__hub'), hn = $('.wheel__hn'), ht = $('.wheel__ht'), hpop = $('.wheel__hubface--pop');
     const R0 = 104, R1 = 204, GAP = 1.2;
+    // a wheel piece with softly rounded corners (rc = corner radius)
+    const roundSeg = (a0, a1, rc = 14) => {
+      const f = n => n.toFixed(1), P = (r, a) => pol(r, a).map(f).join(' ');
+      const dO = rc / R1 * 180 / Math.PI, dI = rc / R0 * 180 / Math.PI;
+      return `M${P(R1, a0 + dO)} A${R1} ${R1} 0 0 1 ${P(R1, a1 - dO)} Q${P(R1, a1)} ${P(R1 - rc, a1)} L${P(R0 + rc, a1)} Q${P(R0, a1)} ${P(R0, a1 - dI)} A${R0} ${R0} 0 0 0 ${P(R0, a0 + dI)} Q${P(R0, a0)} ${P(R0 + rc, a0)} L${P(R1 - rc, a0)} Q${P(R1, a0)} ${P(R1, a0 + dO)}Z`;
+    };
     const pol = (r, a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)];
     wsvg.innerHTML = '<defs><linearGradient id="wseg-line" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c9ce4"/><stop offset=".3" stop-color="#b424cc"/><stop offset=".6" stop-color="#e45484"/><stop offset="1" stop-color="#fcc860"/></linearGradient></defs>' + WHEEL.map((w, i) => {
       const a0 = -90 - 22.5 + i * 45 + GAP, a1 = a0 + 45 - GAP * 2, am = (a0 + a1) / 2;
@@ -347,7 +353,7 @@
       const [lx, ly] = pol((R0 + R1) / 2, am), [nx, ny] = pol(9, am);
       const lines = w.s.map((s, k) => `<text x="${lx.toFixed(1)}" y="${(ly + 9 + k * 15 - (w.s.length - 1) * 6).toFixed(1)}">${s}</text>`).join('');
       return `<g class="wseg" tabindex="0" role="button" aria-label="${w.t}" data-i="${i}" data-nx="${nx.toFixed(1)}" data-ny="${ny.toFixed(1)}" style="--c:${w.c}">
-        <path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R1} ${R1} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${R0} ${R0} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z"/>
+        <path d="${roundSeg(a0, a1)}"/>
         <text class="wseg__i" x="${lx.toFixed(1)}" y="${(ly - 12 - (w.s.length - 1) * 6).toFixed(1)}">${String(i + 1).padStart(2, '0')}</text>${lines}</g>`;
     }).join('');
     const segs = $$('.wseg', wsvg);
