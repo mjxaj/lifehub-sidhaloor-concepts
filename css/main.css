@@ -872,3 +872,6 @@
   .stand::-webkit-scrollbar { display: none; }
   .stand li { scroll-snap-align: start; min-width: 0; }
 }
+/* paradigm cards -> wheel: close the gap */
+.paradigm { padding-bottom: .75rem; }
+.wheel { padding-top: 1.5rem; }
