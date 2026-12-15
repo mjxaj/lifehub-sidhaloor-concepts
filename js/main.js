@@ -21,8 +21,14 @@
   };
 
   /* ---------------- hero: live background video (starts after the page has loaded) ---------------- */
+  const NC = navigator.connection || {};
+  const SLOW = !!NC.saveData || /(^|-)2g|^3g$/.test(NC.effectiveType || '') || (NC.downlink > 0 && NC.downlink < 1.6)
+    || performance.now() > 3500; /* the page itself took long to arrive */
+  document.documentElement.classList.toggle('is-slow', SLOW);
+  /* slow links: photos still to load come in their lighter version, so each screen fills quickly */
+  if (SLOW) document.querySelectorAll('img[srcset][loading="lazy"]').forEach(im => { if (!im.complete) im.sizes = '(max-width: 40rem) 150px, 300px'; });
   const hv = $('.hero__video');
-  if (hv && !RM && !(navigator.connection && navigator.connection.saveData)) {
+  if (hv && !RM && !SLOW) { /* slow links keep the still photo: the video would starve the page */
     const V = 'assets/video/';
     const nc = navigator.connection || {};
     const slow = /2g|3g/.test(nc.effectiveType || '') || (nc.downlink && nc.downlink < 3); /* slow links get the light file so photos are not starved */
@@ -84,7 +90,22 @@
     /* open soon after the hero's opening animation has started; the pop-up itself eases in slowly (CSS) */
     const root = document.documentElement;
     let shown = false;
-    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 2000); }; /* after the opening words and logo have settled */
+    /* photos are fetched now; the pop-up opens once the first one is ready, so it never appears empty */
+    const pics = [...news.querySelectorAll('img[data-src]')];
+    const firstPic = new Promise(r => {
+      pics.forEach((im, k) => {
+        if (k === 0) { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }
+        if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+        im.src = im.dataset.src;
+      });
+      if (!pics.length || (pics[0].complete && pics[0].naturalWidth)) r();
+    });
+    const show = () => {
+      if (shown) return; shown = true;
+      const t0 = performance.now();
+      firstPic.then(() => setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); },
+        Math.max(0, 2000 - (performance.now() - t0)))); /* after the opening words and logo have settled */
+    };
     const started = () => root.dataset.entry === 'run' || root.dataset.entry === 'done';
     if (started()) show();
     else {
@@ -205,11 +226,12 @@
       sun.setAttribute('aria-valuenow', h.toFixed(2)); sun.setAttribute('aria-valuetext', fmt(h).join(' '));
       prog.style.strokeDashoffset = (ARC_LEN * (1 - t)).toFixed(1);
       const [tm, ap] = fmt(h); clockT.textContent = tm; clockA.textContent = ap;
-      const [top, bot] = skyAt(h);
+      const [top, bot] = skyAt(Math.round(h * 12) / 12); /* colours move in 5-minute steps: far fewer full repaints */
       day.style.setProperty('--sky-top', top); day.style.setProperty('--sky-bot', bot);
       const night = clamp((h - 18.9) / .9);
       day.style.setProperty('--night', night.toFixed(3));
-      day.style.setProperty('--sun-x', (p.x / 6) + '%'); day.style.setProperty('--sun-y', (p.y / 3.2) + '%');
+      const sx = (Math.round(p.x / 3) / 2) + '%', sy = (Math.round(p.y / 1.6) / 2) + '%';
+      if (day.__sx !== sx || day.__sy !== sy) { day.__sx = sx; day.__sy = sy; day.style.setProperty('--sun-x', sx); day.style.setProperty('--sun-y', sy); }
       day.classList.toggle('is-night', night > .5);
       let idx = 0; DAY.forEach((d, i) => { if (h >= d.h - .01) idx = i; });
       if (idx !== curIdx) {
@@ -228,7 +250,12 @@
     };
     setHour(6);
 
-    const range = () => { const top = day.getBoundingClientRect().top + window.scrollY; return [top, top + day.offsetHeight - vh()]; };
+    /* the dial's scroll range is measured on resize / size changes only, never inside the scroll loop */
+    let rng = [0, 1];
+    const measure = () => { const top = day.getBoundingClientRect().top + window.scrollY; rng = [top, top + day.offsetHeight - vh()]; };
+    const range = () => rng;
+    measure(); addEventListener('resize', measure); addEventListener('load', measure);
+    if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(measure)).observe(document.body);
     let dragging = false, lastY = -1;
     const tick = () => {
       const y = window.scrollY;
@@ -396,6 +423,7 @@
    so nothing is still loading when the visitor scrolls to it. */
 (() => {
   const warm = () => {
+    if (document.documentElement.classList.contains('is-slow')) return; /* slow links: load photos only as they come near */
     const q = [...document.querySelectorAll('img[loading="lazy"]')];
     let live = 0;
     const next = () => {

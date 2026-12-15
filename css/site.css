@@ -49,9 +49,9 @@ button { font: inherit; }
 
 /* ---------- sky ---------- */
 .sky { position: fixed; inset: 0; z-index: -2; background: linear-gradient(180deg, #070a14 0%, #121530 100%); }
-.sky__sun { position: absolute; left: 50%; top: calc(108% - var(--sun-rise, 0) * 70%); width: 120vmax; height: 120vmax; translate: -50% -50%;
+.sky__sun { position: absolute; left: 50%; top: 108%; transform: translateY(calc(var(--sun-rise, 0) * -70vh)); will-change: transform; width: 120vmax; height: 120vmax; translate: -50% -50%;
   background: radial-gradient(closest-side, #ffcf8a55, #f39a5a22 35%, transparent 70%); opacity: var(--sun-o, 0); pointer-events: none; }
-.sky__grain { position: absolute; inset: -50%; opacity: .07; pointer-events: none; mix-blend-mode: overlay;
+.sky__grain { position: absolute; inset: -50%; opacity: .032; pointer-events: none; /* plain blending: a blended full-screen layer is re-composited on every scroll frame */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* ---------- type ---------- */
@@ -291,3 +291,9 @@ html[data-entry="done"] .hero__cue { opacity: 1; }
   [data-split] .w, [data-reveal], [data-reveal-group] > *, [data-pop], [data-pop-group] > *, .hero__lockup { opacity: 1 !important; filter: none !important; transform: none !important; clip-path: none !important; }
   .hero__video { display: none; }
 }
+
+/* ---- safety net for very slow or failed script loads: 3.5s after the styles arrive, show the page as a static, readable page ---- */
+@keyframes lhShow { to { opacity: 1; transform: none; clip-path: none; filter: none; } }
+html:not([data-js]) :is([data-split] .w, [data-reveal], [data-reveal-group] > *, [data-pop], [data-pop-group] > *, .hero__lockup, .hero__img, .hero__cue) { animation: lhShow .8s ease 3.5s forwards; }
+html:not([data-js]) .hero__rule { animation: lhShow .8s ease 3.5s forwards; }
+html.lh-static :is([data-split] .w, [data-reveal], [data-reveal-group] > *, [data-pop], [data-pop-group] > *, .hero__lockup, .hero__img, .hero__cue, .hero__rule) { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }

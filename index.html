@@ -25,6 +25,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" id="webfonts">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="css/craftsmen.css">
+<link rel="preload" as="style" href="css/site.css?v=1215o">
+<link rel="preload" as="style" href="css/main.css?v=1215o">
 <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/brand/macaw-256.webp">
 <style>
@@ -40,14 +43,15 @@ html[data-entry="run"] .boot,html[data-entry="done"] .boot{opacity:0;visibility:
 @media (prefers-reduced-motion: reduce){.boot img,.boot__bar::after{animation:none}}
 </style>
 <noscript><style>.boot{display:none}</style></noscript>
-<link rel="stylesheet" href="css/craftsmen.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="css/site.css?v=1215i">
-<link rel="stylesheet" href="css/main.css?v=1215i">
 </head>
 <body>
 <div class="boot" aria-hidden="true"><img src="assets/brand/macaw-256.webp" alt="" width="76" height="76"><span class="boot__bar"></span></div>
+<!-- stylesheets after the welcome screen, so it paints before they arrive on a slow link -->
+<link rel="stylesheet" href="css/craftsmen.css">
+<link rel="stylesheet" href="css/site.css?v=1215o">
+<link rel="stylesheet" href="css/main.css?v=1215o">
 
 <!-- fixed sky: its colours follow the sunrise as you scroll -->
 <div class="sky" aria-hidden="true"><div class="sky__sun"></div><div class="sky__grain"></div></div>
@@ -83,7 +87,7 @@ html[data-entry="run"] .boot,html[data-entry="done"] .boot{opacity:0;visibility:
 <header class="hero">
   <div class="hero__media" aria-hidden="true">
     <img class="hero__img" src="assets/img/hero.webp" alt="" fetchpriority="high" width="1280" height="720">
-    <video class="hero__video" muted loop playsinline preload="none" poster="assets/video/poster.webp" aria-hidden="true" tabindex="-1"></video>
+    <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <canvas class="hero__motes"></canvas>
   </div>
   <div class="hero__scrim" aria-hidden="true"></div>
@@ -96,7 +100,7 @@ html[data-entry="run"] .boot,html[data-entry="done"] .boot{opacity:0;visibility:
       <p class="accent hero__accent" data-split="wipe" data-entry-delay="0.55">A fully managed, science-led community for the years you want to live.</p>
     </div>
     <div class="hero__lockup" data-entry-block data-entry-delay="0.85">
-      <img src="assets/brand/macaw-512.webp" alt="" width="256" height="254">
+      <img src="assets/brand/macaw-256.webp" alt="" width="256" height="254">
       <span class="hero__wordmark">LifeHub</span>
       <span class="hero__tagline">relive the life</span>
     </div>
@@ -714,9 +718,9 @@ html[data-entry="run"] .boot,html[data-entry="done"] .boot{opacity:0;visibility:
   <div class="news__plate">
     <button class="news__x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <div class="news__photos"><div class="news__track">
-      <img src="assets/img/news-signing.webp?v=3" alt="Dr. Bart Fisher and Gangadhar Gouri signing the partnership documents at the National Press Club, Washington" width="960" height="1280" decoding="async" srcset="assets/img/news-signing-480.webp?v=3 480w, assets/img/news-signing.webp?v=3 960w" sizes="(max-width: 40rem) 93vw, 31vw">
-      <img src="assets/img/news-handover.webp?v=3" alt="Dr. Bart Fisher and Gangadhar Gouri exchanging the signed documents at the National Press Club, Washington" width="960" height="1280" decoding="async" srcset="assets/img/news-handover-480.webp?v=3 480w, assets/img/news-handover.webp?v=3 960w" sizes="(max-width: 40rem) 93vw, 31vw">
-      <img src="assets/img/news-brochure.webp?v=3" alt="Dr. Bart Fisher and Gangadhar Gouri holding copies of the LifeHub Relive brochure at the National Press Club, Washington" width="1280" height="1272" decoding="async" srcset="assets/img/news-brochure-480.webp?v=3 480w, assets/img/news-brochure-800.webp?v=3 800w, assets/img/news-brochure.webp?v=3 1280w" sizes="(max-width: 40rem) 93vw, 33vw">
+      <img data-src="assets/img/news-signing.webp?v=3" alt="Dr. Bart Fisher and Gangadhar Gouri signing the partnership documents at the National Press Club, Washington" width="960" height="1280" decoding="async" data-srcset="assets/img/news-signing-480.webp?v=3 480w, assets/img/news-signing.webp?v=3 960w" sizes="(max-width: 40rem) 93vw, 31vw">
+      <img data-src="assets/img/news-handover.webp?v=3" alt="Dr. Bart Fisher and Gangadhar Gouri exchanging the signed documents at the National Press Club, Washington" width="960" height="1280" decoding="async" data-srcset="assets/img/news-handover-480.webp?v=3 480w, assets/img/news-handover.webp?v=3 960w" sizes="(max-width: 40rem) 93vw, 31vw">
+      <img data-src="assets/img/news-brochure.webp?v=3" alt="Dr. Bart Fisher and Gangadhar Gouri holding copies of the LifeHub Relive brochure at the National Press Club, Washington" width="1280" height="1272" decoding="async" data-srcset="assets/img/news-brochure-480.webp?v=3 480w, assets/img/news-brochure-800.webp?v=3 800w, assets/img/news-brochure.webp?v=3 1280w" sizes="(max-width: 40rem) 93vw, 33vw">
     </div><span class="news__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <div class="news__copy">
       <p class="news__k"><i class="news__dot" aria-hidden="true"></i>Announcements</p>
@@ -995,8 +999,8 @@ html[data-entry="run"] .boot,html[data-entry="done"] .boot{opacity:0;visibility:
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/craftsmen.js" defer></script>
-<script src="js/site.js?v=1215i" defer></script>
-<script src="js/main.js?v=1215i" defer></script>
+<script src="js/craftsmen.js?v=1215o" defer></script>
+<script src="js/site.js?v=1215o" defer></script>
+<script src="js/main.js?v=1215o" defer></script>
 </body>
 </html>

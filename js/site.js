@@ -3,6 +3,10 @@
   'use strict';
   const root = document.documentElement;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lk = document.querySelector('.hero__lockup');
+  const LATE = !!lk && +getComputedStyle(lk).opacity > 0.05; /* the CSS safety net has already shown the page */
+  if (LATE) document.documentElement.classList.add('lh-static');
+  document.documentElement.dataset.js = '1';
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeOut = t => 1 - Math.pow(1 - t, 3);
@@ -87,7 +91,7 @@
     wf.media = 'all';
     if (wf.sheet) ok();
   });
-  if (RM) { startEntry(); }
+  if (RM || LATE) { startEntry(); if (LATE) root.dataset.entry = 'done'; }
   else {
     const ready = Promise.race([
       Promise.all([
@@ -159,7 +163,15 @@
   const skyEl = $('.sky');
   const skySections = $$('[data-sky]');
   let skyStops = [];
+  let lay = { story: 0, place: 1, light: [], nav: [], contact: Infinity, contactH: 0 };
+  const contactImg = $('.contact__bg img');
   const measureSky = () => {
+    const Y = window.scrollY, abs = el => el ? el.getBoundingClientRect().top + Y : Infinity;
+    lay = {
+      story: abs($('#story')), place: abs($('#sidhaloor')),
+      light: lightSections.map(el => ({ top: abs(el), h: el.offsetHeight, off: parseFloat(el.dataset.lightOffset) || 0 })),
+      nav: navTargets.map(abs), contact: abs($('#contact')), contactH: $('#contact').offsetHeight
+    };
     skyStops = [{ y: 0, a: '#070a14', b: '#14162e' }];
     skySections.forEach(s => {
       const [a, b] = s.dataset.sky.split(',');
@@ -171,7 +183,7 @@
   const paintSky = y => {
     let i = 0; while (i < skyStops.length - 2 && y > skyStops[i + 1].y) i++;
     const A = skyStops[i], B = skyStops[i + 1] || A;
-    const t = B === A ? 0 : easeInOut(clamp((y - A.y) / (B.y - A.y)));
+    const t = B === A ? 0 : Math.round(easeInOut(clamp((y - A.y) / (B.y - A.y))) * 48) / 48;
     const ca = mix(A.a, B.a, t), cb = mix(A.b, B.b, t);
     if (ca !== skyEl.__a || cb !== skyEl.__b) { skyEl.__a = ca; skyEl.__b = cb; skyEl.style.background = `linear-gradient(180deg, ${ca} 0%, ${cb} 100%)`; }
   };
@@ -204,6 +216,7 @@
 
   /* ---------------- master scroll loop ---------------- */
   let lastY = -1;
+  const BIG = matchMedia('(min-width: 62rem) and (pointer: fine)').matches;
   function frame() {
     const y = window.scrollY;
     if (y !== lastY) { lastY = y; onScroll(y); }
@@ -216,14 +229,13 @@
     setD('scrolled', y > 4 ? 'true' : 'false');
     setD('condensed', y > 160 ? 'true' : 'false');
     const probe = 36;
-    setD('light', lightSections.some(s => { const r = s.getBoundingClientRect(); const off = (parseFloat(s.dataset.lightOffset) || 0) * H; return r.top + off <= probe && r.bottom >= probe; }) ? 'true' : 'false');
-    let cur = -1; navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < H * .45) cur = i; });
+    setD('light', lay.light.some(s => { const top = s.top - y; return top + s.off * H <= probe && top + s.h >= probe; }) ? 'true' : 'false');
+    let cur = -1; lay.nav.forEach((t, i) => { if (t - y < H * .45) cur = i; });
     navLinks.forEach((a, i) => { const v = i === cur ? 'true' : 'false'; if (a.getAttribute('aria-current') !== v) a.setAttribute('aria-current', v); });
 
     // sky + sun glow
     paintSky(y);
-    const storyTop = $('#story').offsetTop, placeTop = $('#sidhaloor').offsetTop;
-    const rise = clamp((y - storyTop + H) / (placeTop - storyTop + H));
+    const rise = clamp((y - lay.story + H) / (lay.place - lay.story + H));
     skyEl.style.setProperty('--sun-rise', rise.toFixed(3));
     skyEl.style.setProperty('--sun-o', (Math.sin(rise * Math.PI) * .9).toFixed(3));
 
@@ -235,20 +247,21 @@
       const u = clamp((y / H - .04) / (.45 - .04));
       const grid = $('.hero__grid');
       grid.style.opacity = String(1 - u);
-      grid.style.filter = u ? `blur(${(26 * u).toFixed(2)}px)` : '';
+      if (BIG) grid.style.filter = u ? `blur(${(26 * u).toFixed(2)}px)` : '';
       grid.style.transform = u ? `scale(${(1 - .04 * u).toFixed(4)})` : '';
       heroImg.parentElement.style.setProperty('--hy', (y * .28).toFixed(1) + 'px');
     }
 
     // contact background drift
-    const cb = $('.contact__bg img'), cr = $('#contact').getBoundingClientRect();
-    if (cr.top < H && cr.bottom > 0) cb.style.setProperty('--cy', (cr.top * -.1).toFixed(1) + 'px');
+    const ct = lay.contact - y;
+    if (ct < H && ct + lay.contactH > 0) contactImg.style.setProperty('--cy', (ct * -.1).toFixed(1) + 'px');
   }
 
   const refresh = () => { measureSky(); sizeMotes(); lastY = -1; };
   addEventListener('resize', refresh);
   addEventListener('load', refresh);
   measureSky();
+  if (window.ResizeObserver) { let rq = 0; new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => { measureSky(); lastY = -1; }); }).observe(document.body); }
   requestAnimationFrame(frame);
 
   /* ---------------- craftsmen ---------------- */

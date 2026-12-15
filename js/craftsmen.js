@@ -139,7 +139,9 @@
         li.style.transform = moves ? `translateY(${y.toFixed(2)}px)` : '';
       });
     };
-    const onScroll = () => { if (!parallaxRaf) parallaxRaf = requestAnimationFrame(parallax); };
+    let near = true; /* only track scrolling while the team is on or near the screen */
+    if (window.IntersectionObserver) new IntersectionObserver(es => { near = es[0].isIntersecting; if (near) onScroll(); }, { rootMargin: '50% 0px' }).observe(list);
+    const onScroll = () => { if (near && !parallaxRaf) parallaxRaf = requestAnimationFrame(parallax); };
     addEventListener('scroll', onScroll, { passive: true });
     parallax();
 
