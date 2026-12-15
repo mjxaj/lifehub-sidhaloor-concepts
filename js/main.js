@@ -73,7 +73,12 @@
   /* ---------------- news pop-up: opens every time the page loads, closes with the X, the button, Esc or a click outside ---------------- */
   const news = document.querySelector('.news');
   if (news && typeof news.showModal === 'function') {
-    const shut = () => { if (news.open) news.close(); };
+    const shut = () => {
+      if (!news.open || news.classList.contains('is-closing')) return;
+      news.classList.add('is-closing');
+      setTimeout(() => { news.classList.remove('is-closing'); news.close(); }, RM ? 0 : 360);
+    };
+    news.addEventListener('cancel', e => { e.preventDefault(); shut(); }); /* Esc closes with the same soft exit */
     news.querySelectorAll('.news__x, .news__close').forEach(b => b.addEventListener('click', shut));
     news.addEventListener('click', e => { if (e.target === news) shut(); });
     /* open soon after the hero's opening animation has started; the pop-up itself eases in slowly (CSS) */
