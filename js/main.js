@@ -414,3 +414,43 @@
   const go = () => setTimeout(warm, 600);
   document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
 })();
+
+/* Flying-bird cursor: a small bird that follows the mouse. Mouse devices only; the plain bird
+   cursor stays for touch, reduced motion, text fields and while a pop-up is open. */
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  const bird = document.createElement('div');
+  bird.className = 'birdcur'; bird.setAttribute('aria-hidden', 'true');
+  bird.innerHTML = '<span class="birdcur__turn"><img src="assets/brand/macaw-256.webp" alt="" width="44" height="44"></span>';
+  document.body.appendChild(bird);
+  const HOT = 'a, button, [role="button"], label, summary, select, .wseg, .pin, .dial__sun, .chips span, .range__in, .cm-p, .adv__card';
+  const TEXT = 'input[type="text"], input[type="email"], input[type="tel"], input:not([type]), textarea';
+  let tx = -100, ty = -100, x = -100, y = -100, px = 0, raf = 0, idle = 0, on = false, tilt = 0;
+  const show = v => { if (v === on) return; on = v; bird.classList.toggle('is-on', v); root.classList.toggle('birdcur-on', v); };
+  const tick = () => {
+    const dx = tx - x, dy = ty - y;
+    x += dx * 0.34; y += dy * 0.34;
+    bird.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    const speed = Math.hypot(dx, dy);
+    if (speed > 1.2) {
+      bird.classList.add('is-flying'); clearTimeout(idle);
+      idle = setTimeout(() => bird.classList.remove('is-flying'), 260);
+      if (Math.abs(tx - px) > 3) { bird.classList.toggle('is-right', tx > px); px = tx; }
+      tilt += (Math.max(-16, Math.min(16, dy * 0.9)) - tilt) * 0.2;
+    } else tilt *= 0.85;
+    bird.style.setProperty('--tilt', (bird.classList.contains('is-right') ? -tilt : tilt).toFixed(1) + 'deg');
+    raf = speed > 0.15 || Math.abs(tilt) > 0.2 ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('mousemove', e => {
+    tx = e.clientX; ty = e.clientY;
+    if (!on && x < 0) { x = tx; y = ty; px = tx; }
+    const t = e.target;
+    const plain = (t.closest && t.closest(TEXT)) || document.querySelector('dialog:modal');
+    show(!plain);
+    bird.classList.toggle('is-hot', !!(t.closest && t.closest(HOT)));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => show(false));
+  addEventListener('blur', () => show(false));
+})();

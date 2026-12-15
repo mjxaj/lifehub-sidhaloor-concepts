@@ -1046,3 +1046,16 @@
 @media (prefers-reduced-motion: reduce) {
   .news[open], .news[open]::backdrop, .news[open] .news__photos, .news[open] .news__track img, .news[open] .news__copy > *, .news[open] :is(.news__x, .news__dots), .news.is-closing { animation-duration: .01s; animation-delay: 0s; }
 }
+
+/* ---- flying-bird cursor (mouse only): follows the pointer, beats its wings while moving, glides when still ---- */
+.birdcur { position: fixed; left: 0; top: 0; z-index: 2147483000; width: 44px; height: 44px; margin: -17px 0 0 -2px; pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform; }
+.birdcur.is-on { opacity: 1; }
+.birdcur__turn { display: block; width: 100%; height: 100%; transform-origin: 5% 40%; transform: rotate(var(--tilt, 0deg)) scale(var(--grow, 1)); transition: transform .25s ease; }
+.birdcur.is-right .birdcur__turn { transform: scaleX(-1) rotate(var(--tilt, 0deg)) scale(var(--grow, 1)); }
+.birdcur img { display: block; width: 100%; height: 100%; transform-origin: 30% 62%; animation: birdGlide 2.6s ease-in-out infinite; filter: drop-shadow(0 4px 8px #0006); }
+.birdcur.is-flying img { animation: birdBeat .3s ease-in-out infinite alternate; }
+.birdcur.is-hot { --grow: 1.22; }
+@keyframes birdBeat { from { transform: scaleY(1) rotate(-5deg) translateY(-1px); } to { transform: scaleY(.7) rotate(7deg) translateY(2px); } }
+@keyframes birdGlide { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+html.birdcur-on, html.birdcur-on * { cursor: none !important; }
+html.birdcur-on :is(input[type="text"], input[type="email"], input[type="tel"], input:not([type]), textarea) { cursor: text !important; }
