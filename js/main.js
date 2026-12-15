@@ -79,7 +79,7 @@
     /* open soon after the hero's opening animation has started; the pop-up itself eases in slowly (CSS) */
     const root = document.documentElement;
     let shown = false;
-    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 1300); };
+    const show = () => { if (shown) return; shown = true; setTimeout(() => { if (!document.querySelector('dialog[open]')) news.showModal(); }, 2000); }; /* after the opening words and logo have settled */
     const started = () => root.dataset.entry === 'run' || root.dataset.entry === 'done';
     if (started()) show();
     else {

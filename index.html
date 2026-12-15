@@ -26,13 +26,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" id="webfonts">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/brand/macaw-256.webp">
+<style>
+/* welcome screen: shown from the first instant, lifts when the opening picture and fonts are ready */
+.boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:1.15rem;background:#070a14;transition:opacity .8s ease,visibility 0s linear .8s;animation:bootOut .6s ease 6s forwards}
+.boot img{width:76px;height:76px;animation:bootPulse 1.8s ease-in-out infinite}
+.boot__bar{width:104px;height:2px;border-radius:2px;overflow:hidden;background:#ffffff1f;position:relative}
+.boot__bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c9ce4,#b424cc,#fc9c54);transform-origin:left;animation:bootBar 1.5s ease-in-out infinite}
+html[data-entry="run"] .boot,html[data-entry="done"] .boot{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes bootPulse{0%,100%{transform:scale(.94);opacity:.82}50%{transform:scale(1);opacity:1}}
+@keyframes bootBar{0%{transform:scaleX(0)}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes bootOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion: reduce){.boot img,.boot__bar::after{animation:none}}
+</style>
+<noscript><style>.boot{display:none}</style></noscript>
 <link rel="stylesheet" href="css/craftsmen.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="css/site.css?v=1215e">
-<link rel="stylesheet" href="css/main.css?v=1215e">
+<link rel="stylesheet" href="css/site.css?v=1215f">
+<link rel="stylesheet" href="css/main.css?v=1215f">
 </head>
 <body>
+<div class="boot" aria-hidden="true"><img src="assets/brand/macaw-256.webp" alt="" width="76" height="76"><span class="boot__bar"></span></div>
 
 <!-- fixed sky: its colours follow the sunrise as you scroll -->
 <div class="sky" aria-hidden="true"><div class="sky__sun"></div><div class="sky__grain"></div></div>
@@ -980,7 +995,7 @@
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/craftsmen.js" defer></script>
-<script src="js/site.js?v=1215e" defer></script>
-<script src="js/main.js?v=1215e" defer></script>
+<script src="js/site.js?v=1215f" defer></script>
+<script src="js/main.js?v=1215f" defer></script>
 </body>
 </html>

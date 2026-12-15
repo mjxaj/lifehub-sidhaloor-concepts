@@ -94,9 +94,10 @@
         heroImg.complete ? Promise.resolve() : new Promise(r => { heroImg.onload = r; heroImg.onerror = r; }),
         fontsIn
       ]),
-      new Promise(r => setTimeout(r, 1000))
+      new Promise(r => setTimeout(r, 2500))
     ]);
-    ready.then(() => setTimeout(startEntry, 120));
+    /* hold the welcome screen briefly so it never just flickers, then start everything together */
+    ready.then(() => setTimeout(startEntry, Math.max(120, 750 - performance.now())));
   }
 
   /* ---------------- in-view reveals ---------------- */
