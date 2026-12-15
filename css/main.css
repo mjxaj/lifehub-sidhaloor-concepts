@@ -1007,3 +1007,12 @@
   :is([data-reveal-group], [data-pop-group]).is-in > *:nth-child(n+2) { transition-delay: .05s; }
   :is([data-reveal-group], [data-pop-group]).is-in > *:nth-child(n+4) { transition-delay: .1s; }
 }
+
+/* ---- phones: the legacy map is framed on the three places, labels kept inside the screen ---- */
+@media (max-width: 40rem) {
+  .legacy__map { width: 150%; margin-left: -27%; margin-top: -6%; margin-bottom: -22%; }
+  .lp text { font-size: 19px; } .lp .lp__sub { font-size: 14.5px; }
+  .lp:nth-child(1) text { text-anchor: start; transform: translate(-34px, 36px); }
+  .lp:nth-child(1) .lp__sub { transform: translate(-34px, 40px); }
+  .lp:nth-child(2) .lp__sub { transform: translate(0, 3px); }
+}
