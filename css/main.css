@@ -992,3 +992,18 @@
 .pnews__photos { grid-template-columns: 1fr 1fr 1.5fr; }
 .pnews__photos img:nth-child(3) { object-position: 50% 40%; }
 @media (min-width: 52rem) { .pnews { grid-template-columns: 1.35fr 1fr; } }
+
+
+/* ---- phones: the day dial fills the screen even when the browser bar hides ---- */
+.dial__pin { height: 100vh; height: 100lvh; }
+.dial__inner { height: 100vh; height: 100svh; }
+
+/* ---- phones: content settles quickly while scrolling, so nothing looks half-loaded ---- */
+@media (max-width: 40rem) {
+  [data-split].is-in .w { transition-duration: .45s; transition-delay: calc(var(--wd) * .35); }
+  [data-split="focus"] .w { filter: blur(5px); }
+  [data-reveal].is-in { transition-duration: .45s, .45s, .5s; }
+  [data-reveal-group].is-in > *, [data-pop-group] > *, [data-pop] { transition-duration: .4s, .45s; }
+  :is([data-reveal-group], [data-pop-group]).is-in > *:nth-child(n+2) { transition-delay: .05s; }
+  :is([data-reveal-group], [data-pop-group]).is-in > *:nth-child(n+4) { transition-delay: .1s; }
+}

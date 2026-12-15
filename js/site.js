@@ -78,12 +78,21 @@
     });
     setTimeout(() => { root.dataset.entry = 'done'; }, 2600);
   };
+  /* web fonts load without holding up the first paint; the hero waits for them briefly */
+  const wf = document.getElementById('webfonts');
+  const fontsIn = new Promise(r => {
+    const ok = () => requestAnimationFrame(() => (document.fonts ? document.fonts.ready.then(r) : r()));
+    if (!wf) return ok();
+    wf.addEventListener('load', ok, { once: true }); wf.addEventListener('error', r, { once: true });
+    wf.media = 'all';
+    if (wf.sheet) ok();
+  });
   if (RM) { startEntry(); }
   else {
     const ready = Promise.race([
       Promise.all([
         heroImg.complete ? Promise.resolve() : new Promise(r => { heroImg.onload = r; heroImg.onerror = r; }),
-        document.fonts ? document.fonts.ready : Promise.resolve()
+        fontsIn
       ]),
       new Promise(r => setTimeout(r, 1000))
     ]);
@@ -101,7 +110,7 @@
       io.unobserve(el);
       el.dispatchEvent(new CustomEvent('inview'));
     });
-  }, { rootMargin: '0px 0px -12% 0px' });
+  }, { rootMargin: innerWidth < 700 ? '0px 0px 12% 0px' : '0px 0px -12% 0px' } /* phones: start just before the block scrolls in */);
   $$('[data-split], [data-reveal], [data-reveal-group], [data-pop], [data-pop-group], [data-legacy], [data-sdg], [data-plan], [data-org], .struck--view').forEach(el => {
     if (el.closest('.hero')) return;
     if (RM) { el.classList.add('is-in', 'is-done'); return; }
