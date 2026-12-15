@@ -1016,3 +1016,8 @@
   .lp:nth-child(1) .lp__sub { transform: translate(-34px, 40px); }
   .lp:nth-child(2) .lp__sub { transform: translate(0, 3px); }
 }
+
+/* ---- the legacy map shows its places at once; only the arcs draw in ---- */
+.lp { transition: opacity .5s ease .15s; }
+.legacy__arcs path { transition-duration: 1.5s; }
+.legacy__arcs path:nth-child(2) { transition-delay: .25s; }

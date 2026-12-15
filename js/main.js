@@ -24,7 +24,9 @@
   const hv = $('.hero__video');
   if (hv && !RM && !(navigator.connection && navigator.connection.saveData)) {
     const V = 'assets/video/';
-    const pick = () => (Math.min(screen.width, innerWidth) >= 700 ? 'hero-720.mp4' : 'hero-480.mp4'); /* phones get the light file */
+    const nc = navigator.connection || {};
+    const slow = /2g|3g/.test(nc.effectiveType || '') || (nc.downlink && nc.downlink < 3); /* slow links get the light file so photos are not starved */
+    const pick = () => (Math.min(screen.width, innerWidth) >= 700 && !slow ? 'hero-720.mp4' : 'hero-480.mp4'); /* phones get the light file */
     const start = () => {
       hv.src = V + pick(); hv.preload = 'auto';
       hv.addEventListener('playing', () => hv.classList.add('is-on'), { once: true });
@@ -392,7 +394,7 @@
     const q = [...document.querySelectorAll('img[loading="lazy"]')];
     let live = 0;
     const next = () => {
-      while (live < 3 && q.length) {
+      while (live < 4 && q.length) {
         const im = q.shift();
         im.loading = 'eager';
         if (im.complete) continue;
