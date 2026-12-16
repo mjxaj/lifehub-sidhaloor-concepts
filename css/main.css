@@ -822,8 +822,7 @@
 .contact--visit .chips input:checked + span { border-color: transparent; background: linear-gradient(#0b0d12, #0b0d12) padding-box, var(--grad-line) border-box; }
 .contact--visit .form__done { text-align: left; padding: .5rem 0; }
 /* day dial: keep the subject of tall photos inside the half-circle */
-.dial__photos img[src*="forest"] { object-position: 50% 74%; }
-.dial__photos img[src*="chakra"] { object-position: 50% 36%; }
+.dial__photos img[src*="forest"] { object-position: 50% 40%; }
 /* phones: the ten gaps swipe sideways too, two rows at a time */
 @media (max-width: 40rem) {
   .gaps { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 82%; align-items: stretch;
