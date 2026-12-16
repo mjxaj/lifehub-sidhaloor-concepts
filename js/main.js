@@ -22,7 +22,7 @@
 
   /* ---------------- hero: live background video (starts after the page has loaded) ---------------- */
   const NC = navigator.connection || {};
-  const SLOW = !!NC.saveData || /(^|-)2g|^3g$/.test(NC.effectiveType || '') || (NC.downlink > 0 && NC.downlink < 1.6)
+  const SLOW = !!NC.saveData || /(^|-)2g$/.test(NC.effectiveType || '') || (NC.downlink > 0 && NC.downlink < 1)
     || performance.now() > 3500; /* the page itself took long to arrive */
   document.documentElement.classList.toggle('is-slow', SLOW);
   /* slow links: photos still to load come in their lighter version, so each screen fills quickly */
