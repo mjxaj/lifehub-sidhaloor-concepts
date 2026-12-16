@@ -270,23 +270,18 @@
 
       if (reduced()) { content.classList.add('is-shown'); busy = false; return; }
 
-      dialog.setAttribute('data-morphing', '');
-      dPortrait.classList.add('is-hidden');
-      content.style.opacity = '0';
-      setYield(i, true);
-      morphPlate(panelRect, DUR, false);
-      flyPortrait(frameEl, dPortrait, DUR).then(fly => {
-        dPortrait.classList.remove('is-hidden');
-        fly.remove();
-      });
-      // body copy comes in as the plate settles
-      setTimeout(() => {
-        dialog.removeAttribute('data-morphing');
-        content.style.transition = 'opacity .35s ease';
-        content.style.opacity = '1';
-        content.classList.add('is-shown');
-      }, DUR * 0.45);
-      setTimeout(() => { busy = false; }, DUR);
+      /* a calm entrance: the card rises into place (a sheet slides up on phones), the portrait settles,
+         then the words follow line by line. No morphing from the small card, which stretched the photo. */
+      const sheet = matchMedia('(max-width: 47.99rem)').matches;
+      plate.getAnimations().forEach(a => a.cancel());
+      plate.animate(sheet
+        ? [{ transform: 'translateY(100%)' }, { transform: 'none' }]
+        : [{ opacity: 0, transform: 'translateY(28px) scale(.965)' }, { opacity: 1, transform: 'none' }],
+        { duration: sheet ? 680 : 820, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'both' });
+      dPortrait.animate([{ opacity: 0, transform: 'scale(1.05)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+        { duration: 1000, delay: 160, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'both' });
+      setTimeout(() => content.classList.add('is-shown'), 280);
+      setTimeout(() => { busy = false; }, 820);
     }
 
     function close() {
@@ -309,28 +304,12 @@
       if (reduced()) return finish();
 
       dialog.classList.remove('is-open');
-      const card = items[from];
-      if (!navigated && index === from) {
-        const content = stage.firstElementChild;
-        const dPortrait = content.querySelector('.cm-dossier__portrait');
-        const frameEl = card.querySelector('.cm-p__frame');
-        const panelRect = card.querySelector('.cm-p__panel').getBoundingClientRect();
-        // portrait flies home while the plate folds back into the card
-        flyPortrait(dPortrait, frameEl, DUR * 0.8).then(fly => { setYield(from, false); fly.remove(); finish(); });
-        dPortrait.classList.add('is-hidden');
-        content.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
-        dialog.setAttribute('data-morphing', '');
-        const b = plate.getBoundingClientRect();
-        plate.getAnimations().forEach(a => a.cancel());
-        plate.animate([
-          { transform: 'none' },
-          { transform: `translate(${panelRect.left - b.left}px, ${panelRect.top - b.top}px) scale(${panelRect.width / b.width}, ${panelRect.height / b.height})` }
-        ], { duration: DUR * 0.8, easing: EASE, fill: 'forwards' });
-        setTimeout(() => dialog.removeAttribute('data-morphing'), DUR);
-      } else {
-        plate.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR * DOSSIER.exitRatio, easing: EASE, fill: 'forwards' })
-          .finished.then(finish);
-      }
+      const sheet = matchMedia('(max-width: 47.99rem)').matches;
+      plate.getAnimations().forEach(a => a.cancel());
+      plate.animate(sheet
+        ? [{ transform: 'none' }, { transform: 'translateY(100%)' }]
+        : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(16px) scale(.98)' }],
+        { duration: sheet ? 380 : 320, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.then(finish, finish);
     }
 
     function step(dir) {
