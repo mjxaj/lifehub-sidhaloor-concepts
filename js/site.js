@@ -1,4 +1,25 @@
 /* LifeHub · Main site (Relive base) */
+/* Photo safety net: a photo whose download fails (a dropped connection, a busy network) is fetched
+   again, up to 3 times with a growing pause, instead of staying as a broken-image icon. */
+(() => {
+  const tries = new WeakMap();
+  const retry = img => {
+    const n = (tries.get(img) || 0) + 1;
+    if (n > 3) return;
+    tries.set(img, n);
+    setTimeout(() => {
+      const fix = u => { const [path, query = ''] = u.split('?'); const qs = query.split('&').filter(p => p && !/^r=/.test(p)); qs.push('r=' + n); return path + '?' + qs.join('&'); };
+      if (img.srcset) img.srcset = img.srcset.split(',').map(c => { const [u, w] = c.trim().split(/\s+/); return fix(u) + (w ? ' ' + w : ''); }).join(', ');
+      if (img.getAttribute('src')) img.src = fix(img.getAttribute('src'));
+    }, 700 * n * n);
+  };
+  /* while it is being fetched again, hide the browser's broken-image icon and alt text */
+  document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && !t.dataset.noRetry) { t.style.visibility = 'hidden'; retry(t); } }, true);
+  document.addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.style.visibility === 'hidden') t.style.visibility = ''; }, true);
+  const sweep = () => document.querySelectorAll('img').forEach(i => { if (i.complete && !i.naturalWidth && i.getAttribute('src') && i.getAttribute('src') !== '#') retry(i); });
+  addEventListener('load', sweep, { once: true });
+  addEventListener('online', sweep);
+})();
 (() => {
   'use strict';
   const root = document.documentElement;
